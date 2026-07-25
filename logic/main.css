@@ -449,6 +449,9 @@ input:checked + .slider:before {
 	display: -webkit-box;
 	display: -ms-flexbox;
 	display: flex;
+	-webkit-box-align: start;
+	    -ms-flex-align: start;
+	        align-items: flex-start;
 }
 
 .row {
@@ -576,6 +579,33 @@ input:checked + .slider:before {
 }
 
 
+.keyboardControls {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-orient: vertical;
+	-webkit-box-direction: normal;
+	    -ms-flex-direction: column;
+	        flex-direction: column;
+	gap: 1vmin;
+	margin-left: 1vmin;
+}
+
+.keyboardDisplayToggle {
+	background-color: var(--menu-background-color);
+	border: .2vh solid var(--accent-color);
+	color: var(--text-color);
+	cursor: pointer;
+	font-size: 1.2vmin;
+	height: 2.5vmax;
+	min-width: 8vmax;
+}
+
+.keyboardDisplayToggle:hover {
+	border-color: var(--secondary-accent-color);
+	color: var(--secondary-accent-color);
+}
+
 .openUIButton {
 	background-image: url('https://upload.wikimedia.org/wikipedia/commons/c/cc/Edit_Notepad_Icon.svg');
 	background-size: cover;
@@ -584,7 +614,7 @@ input:checked + .slider:before {
 
 	position: relative;
 	top: -.3vmax;
-	margin: 0 0 0 1vmin;
+	margin: 0;
 
 	border: none;
 
@@ -823,7 +853,6 @@ input:checked + .slider:before {
 		opacity: 0;
 	}
 }
-
 
 
 

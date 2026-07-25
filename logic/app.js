@@ -42,6 +42,8 @@ saveButton 		 = document.querySelector('.saveButton'),
 discardButton 		 = document.querySelector('.discardButton'),
 // open button for the custom layout ui
 openUIButton 		 = document.querySelector('.openUIButton'),
+// hide/show button for the keyboard display
+keyboardDisplayToggle = document.querySelector('.keyboardDisplayToggle'),
 // custom ui input field for custom keys
 customUIKeyInput = document.querySelector('#customUIKeyInput');
 
@@ -114,6 +116,19 @@ function isSpecialKey(e) {
 	return specialKeyCodes.includes(e.keyCode) || specialKeyNames.includes(e.key) || /^F\d+$/.test(e.key);
 }
 
+function updateCheatsheetVisibility() {
+	if(showCheatsheet){
+		document.querySelector('.cheatsheet').classList.remove('noDisplay');
+		keyboardDisplayToggle.innerText = 'Hide Keyboard';
+		keyboardDisplayToggle.setAttribute('aria-pressed', 'true');
+	}else{
+		document.querySelector('.cheatsheet').classList.add('noDisplay');
+		keyboardDisplayToggle.innerText = 'Show Keyboard';
+		keyboardDisplayToggle.setAttribute('aria-pressed', 'false');
+	}
+	showCheatsheetButton.checked = showCheatsheet;
+}
+
 start();
 init();
 
@@ -161,9 +176,7 @@ function start() {
 		openMenu();
 	}
 
-	if (!showCheatsheet) {
-		document.querySelector('.cheatsheet').classList.add('noDisplay');
-	}
+	updateCheatsheetVisibility();
 
 	switchLevel(currentLevel);
 
@@ -414,16 +427,16 @@ punctuationModeButton.addEventListener('click', ()=> {
 
 // show cheatsheet toggle
 showCheatsheetButton.addEventListener('click', ()=> {
-	if(showCheatsheet){
-		// hide display for cheatsheet
-		document.querySelector('.cheatsheet').classList.add('noDisplay');
-	}else{
-		// show display for cheatsheet
-		document.querySelector('.cheatsheet').classList.remove('noDisplay');
-	}
-
-	showCheatsheet = !showCheatsheet
+	showCheatsheet = !showCheatsheet;
 	localStorage.setItem('showCheatsheet', showCheatsheet);
+	updateCheatsheetVisibility();
+});
+
+keyboardDisplayToggle.addEventListener('click', ()=> {
+	showCheatsheet = !showCheatsheet;
+	localStorage.setItem('showCheatsheet', showCheatsheet);
+	updateCheatsheetVisibility();
+	input.focus();
 });
 
 // play sound on click toggle
