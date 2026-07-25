@@ -1404,7 +1404,7 @@ function updateCheatsheetStyling(level) {
 			}
 
 			let lettersToCheck = state.letterDictionary[objKeys[i]]+state.punctuation;
-			let displayLetter = lettersToCheck.includes(letter) ? letter : shiftLetter;
+			let displayLetter = getDisplayLetter(letter, shiftLetter, lettersToCheck);
 
 			if(lettersToCheck.includes(letter) || lettersToCheck.includes(shiftLetter)){
 				if(showOnlyCurrentLevelKeys && i < level-1) {
@@ -1431,6 +1431,16 @@ function updateCheatsheetStyling(level) {
 		}
 
 	}
+}
+
+function getDisplayLetter(letter: string, shiftLetter: string, lettersToCheck: string): string {
+	if(lettersToCheck.includes(letter)) {
+		return letter;
+	}
+	if(shiftLetter && lettersToCheck.includes(shiftLetter)) {
+		return shiftLetter;
+	}
+	return '';
 }
 
 // listener for keyboard mapping toggle switch
