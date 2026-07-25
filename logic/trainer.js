@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 // generates a single line to be appended to the answer array
 // if a line with a maximum number of words is desired, pass it in as a parameter
 function generateLine(maxWords) {

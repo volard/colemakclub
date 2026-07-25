@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 var ansiDivs = `
 	<div class=row>
 		<div class="key" id='Backquote'><span class="letter"></span></div>

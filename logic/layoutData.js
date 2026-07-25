@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 var alphabet = "abcdefghijklmnopqrstuvwxyz";
 var armenianAlphabet = "աբգդեզէըթժիլխծկհձղճմյնշոչպջռսվտրցւփքևօ";
 

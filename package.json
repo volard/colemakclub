@@ -1,0 +1,12 @@
+{
+	"name": "colemakclub",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"typecheck": "tsc --noEmit",
+		"check": "npm run typecheck"
+	},
+	"devDependencies": {
+		"typescript": "^7.0.2"
+	}
+}

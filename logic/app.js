@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 /*_____________dom elements_________*/
 
 // the string of text that shows the words for the user to type
