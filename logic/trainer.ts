@@ -1,88 +1,88 @@
 // generates a single line to be appended to the answer array
 // if a line with a maximum number of words is desired, pass it in as a parameter
 function getPromptElement(): HTMLElement {
-	return prompt as unknown as HTMLElement;
+	return promptElement as unknown as HTMLElement;
 }
 
 function generateLine(maxWords: number): string {
 	let str = '';
 
-	if(fullSentenceMode) {
+	if(state.fullSentenceMode) {
 		// let rand = Math.floor(Math.random()*35);
 		let rand = 0;
-		if(sentenceStartIndex == -1) {
-			sentenceStartIndex = getPosition(sentence, '.', rand)+1;
-			sentenceEndIndex = sentence.substring(sentenceStartIndex + lineLength+2).indexOf(" ") + 
-								sentenceStartIndex +lineLength+1;
-			str = sentence.substring(sentenceStartIndex, sentenceEndIndex+1);
+		if(state.sentenceStartIndex == -1) {
+			state.sentenceStartIndex = getPosition(sentence, '.', rand)+1;
+			state.sentenceEndIndex = sentence.substring(state.sentenceStartIndex + state.lineLength+2).indexOf(" ") +
+								state.sentenceStartIndex +state.lineLength+1;
+			str = sentence.substring(state.sentenceStartIndex, state.sentenceEndIndex+1);
 		}else{
 
-			sentenceStartIndex = sentenceEndIndex+1;
-			sentenceEndIndex = sentence.substring(sentenceStartIndex + lineLength+2).indexOf(" ") + 
-								sentenceStartIndex +lineLength+1;
-			str = sentence.substring(sentenceStartIndex, sentenceEndIndex+1);
-			console.log(sentenceStartIndex);
-			console.log(sentenceEndIndex);
+			state.sentenceStartIndex = state.sentenceEndIndex+1;
+			state.sentenceEndIndex = sentence.substring(state.sentenceStartIndex + state.lineLength+2).indexOf(" ") +
+								state.sentenceStartIndex +state.lineLength+1;
+			str = sentence.substring(state.sentenceStartIndex, state.sentenceEndIndex+1);
+			console.log(state.sentenceStartIndex);
+			console.log(state.sentenceEndIndex);
 		}
 		str = str.substring(1);
 		return str;
 	}
 
 
-	if(wordLists['lvl'+currentLevel].length > 0){
-		let startingLetters = levelDictionaries[currentLayout]['lvl'+currentLevel]+punctuation;
+	if(wordLists['lvl'+state.currentLevel].length > 0){
+		let startingLetters = levelDictionaries[state.currentLayout]['lvl'+state.currentLevel]+state.punctuation;
 
-		//requiredLetters = startingLetters.split(''); 
-	
+		//requiredLetters = startingLetters.split('');
+
 		// if this counter hits a high enough number, there are likely no words matching the search
 		// criteria. If that happens, reset required letters
 		let circuitBreaker = 0;
 
 		let wordsCreated = 0;
 
-		for(let i = 0; i < lineLength; i = i) {
+		for(let i = 0; i < state.lineLength; i = i) {
 			if(wordsCreated >= maxWords){
 				break;
 			}
 
-			let rand = Math.floor(Math.random()*wordLists['lvl'+currentLevel].length);
-			let wordToAdd = wordLists['lvl'+currentLevel][rand];
+			let rand = Math.floor(Math.random()*wordLists['lvl'+state.currentLevel].length);
+			let wordToAdd = wordLists['lvl'+state.currentLevel][rand];
 
 
 			//console.log('in circuit ' + circuitBreaker);
 			if(circuitBreaker > 12000) {
 				if(circuitBreaker > 30000){
-					str+= levelDictionaries[currentLayout]['lvl'+currentLevel] + ' ';
+					str+= levelDictionaries[state.currentLayout]['lvl'+state.currentLevel] + ' ';
 					i+= wordToAdd.length;
-					wordsCreated++;	
+					wordsCreated++;
 					circuitBreaker = 0;
-					requiredLetters = startingLetters.split(''); 
+					state.requiredLetters = startingLetters.split('');
 					console.log('taking too long to find proper word');
 				}else {
-					requiredLetters = startingLetters.split(''); 
+					state.requiredLetters = startingLetters.split('');
 				}
 			}
 
 			// if the word does not contain any required letters, throw it out and choose again
-			if(!contains(wordToAdd, requiredLetters)) {
+			if(!contains(wordToAdd, state.requiredLetters)) {
 
 				// console.log(wordToAdd + ' doesnt have any required letters from ' + requiredLetters);
-			}else if(onlyLower && containsUpperCase(wordToAdd)) {
+			}else if(state.onlyLower && containsUpperCase(wordToAdd)) {
 				// if only lower case is allowed and the word to add contains an uppercase,
 				// throw out the word and try again
-				
+
 			}else {
 				// if last word of the line, don't add a space
 				str += wordToAdd + ' ';
 				i+= wordToAdd.length;
 				wordsCreated++;
-			
+
 
 				// remove any new key letters from our required list
-				removeIncludedLetters(requiredLetters, wordToAdd);
+				removeIncludedLetters(state.requiredLetters, wordToAdd);
 								// if we have used all required letters, reset it
-				if(requiredLetters.length == 0 ) {
-					requiredLetters = startingLetters.split(''); 
+				if(state.requiredLetters.length == 0 ) {
+					state.requiredLetters = startingLetters.split('');
 				}
 			}
 
@@ -94,18 +94,18 @@ function generateLine(maxWords: number): string {
 				str += wordToAdd + ' ';
 				i+= wordToAdd.length;
 				wordsCreated++;
-				requiredLetters = startingLetters.split('');
+				state.requiredLetters = startingLetters.split('');
 			}
 		}
 	}else {
-		let startingLetters = levelDictionaries[currentLayout]['lvl'+currentLevel]+punctuation;
+		let startingLetters = levelDictionaries[state.currentLayout]['lvl'+state.currentLevel]+state.punctuation;
 		// if there are no words with the required letters, all words should be set to the
 		// current list of required letters
 		let wordsCreated = 0;
-		if(levelDictionaries[currentLayout]['lvl'+currentLevel].length == 0){
+		if(levelDictionaries[state.currentLayout]['lvl'+state.currentLevel].length == 0){
 			str = "";
 		}else {
-			for(let i = 0; i < lineLength; i = i) {
+			for(let i = 0; i < state.lineLength; i = i) {
 				let wordToAdd = randomLetterJumble();
 				str+= wordToAdd+ ' ';
 				i+= wordToAdd.length;
@@ -128,8 +128,8 @@ function randomLetterJumble(): string {
 	let randWordLength = Math.floor(Math.random()*5)+1;
 	let jumble = "";
 	for(let i = 0; i < randWordLength; i++){
-		let rand = Math.floor(Math.random()*levelDictionaries[currentLayout]['lvl'+currentLevel].length);
-		jumble+= levelDictionaries[currentLayout]['lvl'+currentLevel][rand];
+		let rand = Math.floor(Math.random()*levelDictionaries[state.currentLayout]['lvl'+state.currentLevel].length);
+		jumble+= levelDictionaries[state.currentLayout]['lvl'+state.currentLevel][rand];
 	}
 
 	return jumble;
@@ -138,7 +138,7 @@ function randomLetterJumble(): string {
 
 // takes an array and removes any required letters that are found in 'word'
 // for example, if required letters == ['a', 'b', 'c', 'd'] and word=='cat', this
-// function will turn requiredLetters into ['b', 'd'] 
+// function will turn requiredLetters into ['b', 'd']
 function removeIncludedLetters(requiredLetters: string[], word: string): void {
 	word.split('').forEach((l)=> {
 		if(requiredLetters.includes(l)){
@@ -162,19 +162,19 @@ function containsUpperCase(word: string): boolean {
 // set the word list for each level
 function createTestSets(): void {
 	let objKeys = Object.keys(wordLists); // the level keys of each of the wordLists
-	let includedLetters = punctuation; // the list of letters to be included in each level
+	let includedLetters = state.punctuation; // the list of letters to be included in each level
 
 	// for each level, add new letters to the test set and create a new list
 	for(let i = 0; i < objKeys.length; i++) {
 		let requiredLetters: string;
-		
-		
-		// if 'all words' on a custom layout, don't add letters from the dictionary, because 
+
+
+		// if 'all words' on a custom layout, don't add letters from the dictionary, because
 		// level 7 contains the whole alphabet, and the user might not have asigned every letter to
 		// a key. Instead, this level should be the same as the previous, just with every letter required
-		if(currentLayout != "custom" || i != 6){
-			requiredLetters = levelDictionaries[currentLayout]['lvl'+(i+1)]+punctuation;
-			includedLetters += letterDictionary[objKeys[i]];
+		if(state.currentLayout != "custom" || i != 6){
+			requiredLetters = levelDictionaries[state.currentLayout]['lvl'+(i+1)]+state.punctuation;
+			includedLetters += state.letterDictionary[objKeys[i]];
 		}else {
 			requiredLetters = includedLetters;
 		}
@@ -195,60 +195,60 @@ function handleCorrectWord(): void {
 	(input as HTMLElement).style.color = 'black';
 
 	//remove the first word from the answer string
-	answerWordArray.shift();
+	state.answerWordArray.shift();
 
-	if(promptElement.children[0].children.length-1 == 0 || wordIndex >= promptElement.children[0].children.length-1){
+	if(promptElement.children[0].children.length-1 == 0 || state.wordIndex >= promptElement.children[0].children.length-1){
 		console.log('new line ' + promptElement);
-		lineIndex++;
-		
-		// when we reach the end of a line, generate a new one IF 
+		state.lineIndex++;
+
+		// when we reach the end of a line, generate a new one IF
 		// we are more than  2 lines from from the end. This ensures that
 		// no extra words are generated when we near the end of the test
 
 		addLineToPrompt();
 
-		//make the first line of the prompt transparent
-		if(!wordScrollingMode){
+		//make the first line of the promptElement transparent
+		if(!state.wordScrollingMode){
 			promptElement.removeChild(promptElement.children[0]);
-			wordIndex = -1;
+			state.wordIndex = -1;
 		}
 	}
 
-	let cur = document.querySelector('#id' + (score+1));
+	let cur = document.querySelector('#id' + (state.score+1));
 
-	if(wordScrollingMode) {
-		deleteLatestWord = true;
+	if(state.wordScrollingMode) {
+		state.deleteLatestWord = true;
 		// update display
 		promptElement.classList.add('smoothScroll');
 		// set the offset value of the next word
-		promptOffset += (promptElement.children[0].children[0] as HTMLElement).offsetWidth;
-		// move prompt left
-		promptElement.style.left = '-' + promptOffset+ 'px';		
+		state.promptOffset += (promptElement.children[0].children[0] as HTMLElement).offsetWidth;
+		// move promptElement left
+		promptElement.style.left = '-' + state.promptOffset+ 'px';
 		// make already typed words transparent
 		(promptElement.children[0].firstChild as HTMLElement).style.opacity = '0';
 	}else {
 		// if in paragraph mode, increase word index
-		wordIndex++;
+		state.wordIndex++;
 	}
 
 
-	// save the correct answer to a variable before removing it 
+	// save the correct answer to a variable before removing it
 	// from the answer string
-	correctAnswer = answerWordArray[0];
+	state.correctAnswer = state.answerWordArray[0];
 
 }
 
-// updates the numerator and denominator of the scoretext on 
+// updates the numerator and denominator of the scoretext on
 // the document
 function updateScoreText(): void {
-	scoreText.innerHTML = ++score + "/" + scoreMax;
+	scoreText.innerHTML = ++state.score + "/" + state.scoreMax;
 }
 
 function resetTimeText(): void {
-	timeText.innerHTML = minutes + 'm :' + seconds + ' s';
+	timeText.innerHTML = state.minutes + 'm :' + state.seconds + ' s';
 }
 
-// removes currentLevel styles from all buttons. Use every time the 
+// removes currentLevel styles from all buttons. Use every time the
 // level is changed
 function clearCurrentLevelStyle(): void {
 	for(let button of buttons) {

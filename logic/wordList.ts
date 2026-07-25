@@ -5,7 +5,7 @@ type WordSource = {
 	words: string[];
 };
 
-declare var currentLayout: string;
+declare var state: AppState;
 declare var wordSources: {
 	default: WordSource;
 	armenian: WordSource;
@@ -49,7 +49,7 @@ function clearLists(): void {
 
 function generateList(lettersToInclude: string, requiredLetters: string): string[] {
 	let sourceMap = wordSources as Record<string, WordSource>;
-	let wordSource = sourceMap[currentLayout] || sourceMap.default;
+	let wordSource = sourceMap[state.currentLayout] || sourceMap.default;
 	let alphabet = wordSource.alphabet;
 	let sourceList = wordSource.words;
 	let excludes: string[] = [];

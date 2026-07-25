@@ -1,7 +1,10 @@
 var alphabet = "abcdefghijklmnopqrstuvwxyz";
 var armenianAlphabet = "աբգդեզէըթժիլխծկհձղճմյնշոչպջռսվտրցւփքևօ";
 
-var levelDictionaries = {
+type LevelDictionary = Record<string, string>;
+type LayoutMap = Record<string, any>;
+
+var levelDictionaries: Record<string, LevelDictionary> = {
 	azerty : {
 		'lvl1' : 'qsdfjklm',
 		'lvl2' : 'gh',
@@ -115,7 +118,7 @@ var levelDictionaries = {
 
 
 
-var layoutMaps = {
+var layoutMaps: Record<string, LayoutMap> = {
 	azerty : {
 		'Minus' : ")",
 		'Equal' : "=",
