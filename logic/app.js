@@ -42,6 +42,8 @@ saveButton 		 = document.querySelector('.saveButton'),
 discardButton 		 = document.querySelector('.discardButton'),
 // open button for the custom layout ui
 openUIButton 		 = document.querySelector('.openUIButton'),
+// hide/show button for the keyboard display
+keyboardDisplayToggle = document.querySelector('.keyboardDisplayToggle'),
 // custom ui input field for custom keys
 customUIKeyInput = document.querySelector('#customUIKeyInput');
 
@@ -85,7 +87,8 @@ var lineIndex = 0;  // tracks which line of the prompt we are currently on
 var wordIndex = 0;  // tracks which word you are on (ONLY IN PARAGRAPH MODE)
 var idCount = 0;
 var answerWordArray = [];
-var specialKeyCodes = [27, 9, 20, 17, 18, 93, 36, 37, 38, 39, 40, 144, 36, 8, 16, 30, 32, 13, 91, 92, 224, 225]; // list of all keycodes for keys we typically want to ignore
+var specialKeyCodes = [8, 9, 13, 16, 17, 18, 19, 20, 27, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 44, 45, 46, 91, 92, 93, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 144, 145, 224, 225]; // list of all keycodes for keys we typically want to ignore
+var specialKeyNames = ['Break', 'CapsLock', 'Delete', 'End', 'GroupNext', 'Home', 'Insert', 'PageDown', 'PageUp', 'Pause', 'PauseBreak', 'PrintScreen', 'Process', 'ScrollLock'];
 var punctuation = localStorage.getItem('punctuation') || ''; // this contains punctuation to include in our test sets. Set to empty at first
 var requiredLetters = "";//levelDictionaries[currentLayout]['lvl'+currentLevel]+punctuation;; // keeps track of letters that still need to be used in the current level
 var initialCustomKeyboardState = ''; // saves a temporary copy of a keyboard layout that a user can return to by discarding changes
@@ -108,6 +111,23 @@ punctuationModeButton       = document.querySelector('.punctuationModeButton'),
 showCheatsheetButton		= document.querySelector('.showCheatsheetButton');
 playSoundOnClickButton      = document.querySelector('.playSoundOnClick');
 playSoundOnErrorButton      = document.querySelector('.playSoundOnError');
+
+function isSpecialKey(e) {
+	return specialKeyCodes.includes(e.keyCode) || specialKeyNames.includes(e.key) || /^F\d+$/.test(e.key);
+}
+
+function updateCheatsheetVisibility() {
+	if(showCheatsheet){
+		document.querySelector('.cheatsheet').classList.remove('noDisplay');
+		keyboardDisplayToggle.innerText = 'Hide Keyboard';
+		keyboardDisplayToggle.setAttribute('aria-pressed', 'true');
+	}else{
+		document.querySelector('.cheatsheet').classList.add('noDisplay');
+		keyboardDisplayToggle.innerText = 'Show Keyboard';
+		keyboardDisplayToggle.setAttribute('aria-pressed', 'false');
+	}
+	showCheatsheetButton.checked = showCheatsheet;
+}
 
 start();
 init();
@@ -156,9 +176,7 @@ function start() {
 		openMenu();
 	}
 
-	if (!showCheatsheet) {
-		document.querySelector('.cheatsheet').classList.add('noDisplay');
-	}
+	updateCheatsheetVisibility();
 
 	switchLevel(currentLevel);
 
@@ -409,16 +427,16 @@ punctuationModeButton.addEventListener('click', ()=> {
 
 // show cheatsheet toggle
 showCheatsheetButton.addEventListener('click', ()=> {
-	if(showCheatsheet){
-		// hide display for cheatsheet
-		document.querySelector('.cheatsheet').classList.add('noDisplay');
-	}else{
-		// show display for cheatsheet
-		document.querySelector('.cheatsheet').classList.remove('noDisplay');
-	}
-
-	showCheatsheet = !showCheatsheet
+	showCheatsheet = !showCheatsheet;
 	localStorage.setItem('showCheatsheet', showCheatsheet);
+	updateCheatsheetVisibility();
+});
+
+keyboardDisplayToggle.addEventListener('click', ()=> {
+	showCheatsheet = !showCheatsheet;
+	localStorage.setItem('showCheatsheet', showCheatsheet);
+	updateCheatsheetVisibility();
+	input.focus();
 });
 
 // play sound on click toggle
@@ -780,9 +798,7 @@ customUIKeyInput.addEventListener('keydown', (e)=> {
 
 	// if key entered is not shift, control, space, caps, enter, backspace, escape, 
 	// or delete, left or right arrows, update dom element and key mapping value
-	if(e.keyCode != 16 && e.keyCode != 17 && e.keyCode != 27 && e.keyCode != 46 && e.keyCode 
-		!= 32 && e.keyCode != 8 && e.keyCode != 20 && e.keyCode != 13 && e.keyCode != 37 
-		&& e.keyCode != 39 && e.keyCode != 38 && e.keyCode != 40) {
+	if(!isSpecialKey(e) && e.keyCode != 46) {
 		let currentUILev = document.querySelector('.currentCustomUILevel').innerHTML; 
 		k.children[0].innerHTML = e.key;
 	
@@ -1009,14 +1025,10 @@ input.addEventListener('keydown', (e)=> {
 		//console.log(e.keyCode);
 		//console.log(specialKeyCodes.includes(e.keyCode));
 		// there is a bug on firefox that occassionally reads e.key as process, hence the boolean expression below
-		if(!specialKeyCodes.includes(e.keyCode) && e.key != "Process") {
+		if(!isSpecialKey(e)) {
 			//console.log('Key: ' +e.key);
 			//console.log('Code: ' +e.code);
-			if(e.key != "Process"){
-				input.value += e.key;
-			}else {
-				letterIndex--;
-			}
+			input.value += e.key;
 		}else {
 			//console.log('special Key');
 		}
@@ -1099,7 +1111,7 @@ input.addEventListener('keydown', (e)=> {
 
 	// if key produces a character, (ie not shift, backspace, or another 
 	// utility key) increment letter index
-	if(!specialKeyCodes.includes(e.keyCode)) {
+	if(!isSpecialKey(e)) {
 		letterIndex++;
 	}
 
@@ -1124,7 +1136,7 @@ input.addEventListener('keydown', (e)=> {
 					prompt.children[0].children[wordIndex].children[letterIndex].style.color = 'gray';
 				}
 			}
-		} else if(!specialKeyCodes.includes(e.keyCode) || e.keyCode == 32) {
+		} else if(!isSpecialKey(e) || e.keyCode == 32) {
 			playClickSound();
 			correct++;
 			// if letter (in the promp) exists, color it green
@@ -1152,7 +1164,7 @@ input.addEventListener('keydown', (e)=> {
 					prompt.children[0].children[wordIndex].children[letterIndex].style.color = 'gray';
 				}
 			}
-		} else if(!specialKeyCodes.includes(e.keyCode) || e.keyCode == 32) {
+		} else if(!isSpecialKey(e) || e.keyCode == 32) {
 			playErrorSound();
 			errors++;
 			if(prompt.children[0].children[wordIndex].children[letterIndex-1]) {
@@ -1276,21 +1288,30 @@ function updateCheatsheetStyling(level) {
 		// set of keys to loop through the letter dictionary, which
 		// contains info about which levels each key appears at
 		let objKeys = Object.keys(letterDictionary);
+		let showOnlyCurrentLevelKeys = currentLayout == 'armenian' && level < 7;
 
 		// check active levels and apply styling
 		for(let i = 0; i < level; i++) {
 
 			// the letter that will appear on the key
 			let letter = keyboardMap[n.id];
+			let shiftLetter = "";
+			if(keyboardMap.shiftLayer != 'default' && keyboardMap.shiftLayer[n.id]) {
+				shiftLetter = keyboardMap.shiftLayer[n.id];
+			}
 
 			let lettersToCheck = letterDictionary[objKeys[i]]+punctuation;
+			let displayLetter = lettersToCheck.includes(letter) ? letter : shiftLetter;
 
-			if(lettersToCheck.includes(letter)){
+			if(lettersToCheck.includes(letter) || lettersToCheck.includes(shiftLetter)){
+				if(showOnlyCurrentLevelKeys && i < level-1) {
+					continue;
+				}
 				n.innerHTML=`
-					<span class='letter'>`+ letter + `</span>
+					<span class='letter'>`+ displayLetter + `</span>
 				`	
 				n.classList.remove('inactive');
-				if(punctuation.includes(letter)){
+				if(punctuation.includes(displayLetter)){
 					n.classList.remove('active');
 					n.classList.add('punctuation');
 				}else if(i==0){
@@ -1653,11 +1674,9 @@ function removeIncludedLetters(requiredLetters, word) {
 
 // if 'word' contains an uppercase letter, return true. Else return false
 function containsUpperCase(word) {
-	let upperCase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 	let result = false;
 	word.split('').forEach((letter)=> {
-		if(upperCase.includes(letter)) {
-			// console.log('upperCase ' + letter);
+		if(letter.toLowerCase() != letter.toUpperCase() && letter == letter.toUpperCase()) {
 			result = true;
 		}
 	});
@@ -1764,7 +1783,3 @@ document.addEventListener('keyup', (e)=> {
 	e.preventDefault();
 	//console.log('prevented');
 });
-
-
-
-
