@@ -1276,21 +1276,30 @@ function updateCheatsheetStyling(level) {
 		// set of keys to loop through the letter dictionary, which
 		// contains info about which levels each key appears at
 		let objKeys = Object.keys(letterDictionary);
+		let showOnlyCurrentLevelKeys = currentLayout == 'armenian' && level < 7;
 
 		// check active levels and apply styling
 		for(let i = 0; i < level; i++) {
 
 			// the letter that will appear on the key
 			let letter = keyboardMap[n.id];
+			let shiftLetter = "";
+			if(keyboardMap.shiftLayer != 'default' && keyboardMap.shiftLayer[n.id]) {
+				shiftLetter = keyboardMap.shiftLayer[n.id];
+			}
 
 			let lettersToCheck = letterDictionary[objKeys[i]]+punctuation;
+			let displayLetter = lettersToCheck.includes(letter) ? letter : shiftLetter;
 
-			if(lettersToCheck.includes(letter)){
+			if(lettersToCheck.includes(letter) || lettersToCheck.includes(shiftLetter)){
+				if(showOnlyCurrentLevelKeys && i < level-1) {
+					continue;
+				}
 				n.innerHTML=`
-					<span class='letter'>`+ letter + `</span>
+					<span class='letter'>`+ displayLetter + `</span>
 				`	
 				n.classList.remove('inactive');
-				if(punctuation.includes(letter)){
+				if(punctuation.includes(displayLetter)){
 					n.classList.remove('active');
 					n.classList.add('punctuation');
 				}else if(i==0){
@@ -1653,11 +1662,9 @@ function removeIncludedLetters(requiredLetters, word) {
 
 // if 'word' contains an uppercase letter, return true. Else return false
 function containsUpperCase(word) {
-	let upperCase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 	let result = false;
 	word.split('').forEach((letter)=> {
-		if(upperCase.includes(letter)) {
-			// console.log('upperCase ' + letter);
+		if(letter.toLowerCase() != letter.toUpperCase() && letter == letter.toUpperCase()) {
 			result = true;
 		}
 	});
@@ -1764,7 +1771,4 @@ document.addEventListener('keyup', (e)=> {
 	e.preventDefault();
 	//console.log('prevented');
 });
-
-
-
 
