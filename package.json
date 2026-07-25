@@ -3,8 +3,12 @@
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
+		"clean": "rm -rf dist",
+		"build:static": "mkdir -p dist/logic && cp index.html dist/ && cp -R img sound dist/ && cp logic/*.js logic/*.css dist/logic/",
+		"build:ts": "tsc -p tsconfig.build.json",
+		"build": "npm run clean && npm run build:static && npm run build:ts",
 		"typecheck": "tsc --noEmit",
-		"check": "npm run typecheck"
+		"check": "npm run typecheck && npm run build"
 	},
 	"devDependencies": {
 		"typescript": "^7.0.2"

@@ -8,6 +8,6 @@
 		"strict": false,
 		"skipLibCheck": true
 	},
-	"include": ["logic/**/*.js", "logic/**/*.d.ts"],
+	"include": ["logic/**/*.js", "logic/**/*.ts", "logic/**/*.d.ts"],
 	"exclude": ["node_modules"]
 }

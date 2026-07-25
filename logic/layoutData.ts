@@ -1,9 +1,7 @@
-// @ts-nocheck
-
 var alphabet = "abcdefghijklmnopqrstuvwxyz";
 var armenianAlphabet = "աբգդեզէըթժիլխծկհձղճմյնշոչպջռսվտրցւփքևօ";
 
-levelDictionaries = {
+var levelDictionaries = {
 	azerty : {
 		'lvl1' : 'qsdfjklm',
 		'lvl2' : 'gh',

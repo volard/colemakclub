@@ -92,7 +92,7 @@ var answerWordArray = [];
 var specialKeyCodes = [8, 9, 13, 16, 17, 18, 19, 20, 27, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 44, 45, 46, 91, 92, 93, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 144, 145, 224, 225]; // list of all keycodes for keys we typically want to ignore
 var specialKeyNames = ['Break', 'CapsLock', 'Delete', 'End', 'GroupNext', 'Home', 'Insert', 'PageDown', 'PageUp', 'Pause', 'PauseBreak', 'PrintScreen', 'Process', 'ScrollLock'];
 var punctuation = localStorage.getItem('punctuation') || ''; // this contains punctuation to include in our test sets. Set to empty at first
-var requiredLetters = "";//levelDictionaries[currentLayout]['lvl'+currentLevel]+punctuation;; // keeps track of letters that still need to be used in the current level
+var requiredLetters = [];//levelDictionaries[currentLayout]['lvl'+currentLevel]+punctuation;; // keeps track of letters that still need to be used in the current level
 var initialCustomKeyboardState = ''; // saves a temporary copy of a keyboard layout that a user can return to by discarding changes
 var initialCustomLevelsState = ''; // saves a temporary copy of custom levels that a user can return to by discarding changes
 
@@ -107,11 +107,11 @@ requireBackspaceCorrectionToggle = document.querySelector('.requireBackspaceCorr
 wordLimitModeButton			= document.querySelector('.wordLimitModeButton'),
 wordLimitModeInput			= document.querySelector('.wordLimitModeInput'),
 timeLimitModeButton			= document.querySelector('.timeLimitModeButton'),
-timeLimitModeInput			= document.querySelector('.timeLimitModeInput')
+timeLimitModeInput			= document.querySelector('.timeLimitModeInput'),
 wordScrollingModeButton		= document.querySelector('.wordScrollingModeButton'),
 punctuationModeButton       = document.querySelector('.punctuationModeButton'),
-showCheatsheetButton		= document.querySelector('.showCheatsheetButton');
-playSoundOnClickButton      = document.querySelector('.playSoundOnClick');
+showCheatsheetButton		= document.querySelector('.showCheatsheetButton'),
+playSoundOnClickButton      = document.querySelector('.playSoundOnClick'),
 playSoundOnErrorButton      = document.querySelector('.playSoundOnError');
 
 function isSpecialKey(e) {
@@ -770,10 +770,10 @@ document.addEventListener('click', function (e) {
 		// set new dom element
 		currentSelectedLevel = document.querySelector('.currentCustomUILevel');
 
-		// remove styling from all keys that don't correspond with selected level button
-		// add styling to keys that correspond with selected level button
-		let allCKeys = document.querySelectorAll('.cKey');
-		for(n of allCKeys) {
+			// remove styling from all keys that don't correspond with selected level button
+			// add styling to keys that correspond with selected level button
+			let allCKeys = document.querySelectorAll('.cKey');
+			for(let n of allCKeys) {
 			if(n.children[0].innerHTML != 0 &&
 				levelDictionaries['custom'][currentSelectedLevel.innerHTML].includes(n.children[0].innerHTML)) {
 					n.classList.add('active');
@@ -1215,7 +1215,7 @@ function checkAnswerToIndex() {
 
 
 // add event listeners to level buttons
-for(button of buttons) {
+for(let button of buttons) {
 	let b = button;
 	b.addEventListener('click', ()=> {
 		let lev = b.innerHTML.replace(/ /,'').toLowerCase();
@@ -1276,7 +1276,7 @@ function updateCheatsheetStyling(level) {
 
 	// loop through all buttons
 	let allKeys = document.querySelectorAll('.key');
-	for(n of allKeys) {
+	for(let n of allKeys) {
 		//reset all keys to default
 		n.classList.add('inactive');
 		n.classList.remove('active');

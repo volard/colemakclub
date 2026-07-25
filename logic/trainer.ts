@@ -1,8 +1,10 @@
-// @ts-nocheck
-
 // generates a single line to be appended to the answer array
 // if a line with a maximum number of words is desired, pass it in as a parameter
-function generateLine(maxWords) {
+function getPromptElement(): HTMLElement {
+	return prompt as unknown as HTMLElement;
+}
+
+function generateLine(maxWords: number): string {
 	let str = '';
 
 	if(fullSentenceMode) {
@@ -104,7 +106,7 @@ function generateLine(maxWords) {
 			str = "";
 		}else {
 			for(let i = 0; i < lineLength; i = i) {
-				wordToAdd = randomLetterJumble();
+				let wordToAdd = randomLetterJumble();
 				str+= wordToAdd+ ' ';
 				i+= wordToAdd.length;
 				console.log("i: " + i);
@@ -122,7 +124,7 @@ function generateLine(maxWords) {
 }
 
 // creates a random jumble of letters to be used when no words are found for a target letter
-function randomLetterJumble(){
+function randomLetterJumble(): string {
 	let randWordLength = Math.floor(Math.random()*5)+1;
 	let jumble = "";
 	for(let i = 0; i < randWordLength; i++){
@@ -137,7 +139,7 @@ function randomLetterJumble(){
 // takes an array and removes any required letters that are found in 'word'
 // for example, if required letters == ['a', 'b', 'c', 'd'] and word=='cat', this
 // function will turn requiredLetters into ['b', 'd'] 
-function removeIncludedLetters(requiredLetters, word) {
+function removeIncludedLetters(requiredLetters: string[], word: string): void {
 	word.split('').forEach((l)=> {
 		if(requiredLetters.includes(l)){
 			requiredLetters.splice(requiredLetters.indexOf(l),1);
@@ -147,7 +149,7 @@ function removeIncludedLetters(requiredLetters, word) {
 }
 
 // if 'word' contains an uppercase letter, return true. Else return false
-function containsUpperCase(word) {
+function containsUpperCase(word: string): boolean {
 	let result = false;
 	word.split('').forEach((letter)=> {
 		if(letter.toLowerCase() != letter.toUpperCase() && letter == letter.toUpperCase()) {
@@ -158,13 +160,13 @@ function containsUpperCase(word) {
 }
 
 // set the word list for each level
-function createTestSets(){
+function createTestSets(): void {
 	let objKeys = Object.keys(wordLists); // the level keys of each of the wordLists
 	let includedLetters = punctuation; // the list of letters to be included in each level
 
 	// for each level, add new letters to the test set and create a new list
 	for(let i = 0; i < objKeys.length; i++) {
-		let requiredLetters;
+		let requiredLetters: string;
 		
 		
 		// if 'all words' on a custom layout, don't add letters from the dictionary, because 
@@ -186,15 +188,17 @@ function createTestSets(){
 
 // updates the correct answer and manipulates the dom
 // called every time a correct word is typed
-function handleCorrectWord() {
+function handleCorrectWord(): void {
+	let promptElement = getPromptElement();
+
 	// make sure no 'incorrect' styling still exists
-	input.style.color = 'black';
+	(input as HTMLElement).style.color = 'black';
 
 	//remove the first word from the answer string
 	answerWordArray.shift();
 
-	if(prompt.children[0].children.length-1 == 0 || wordIndex >= prompt.children[0].children.length-1){
-		console.log('new line ' + prompt);
+	if(promptElement.children[0].children.length-1 == 0 || wordIndex >= promptElement.children[0].children.length-1){
+		console.log('new line ' + promptElement);
 		lineIndex++;
 		
 		// when we reach the end of a line, generate a new one IF 
@@ -205,7 +209,7 @@ function handleCorrectWord() {
 
 		//make the first line of the prompt transparent
 		if(!wordScrollingMode){
-			prompt.removeChild(prompt.children[0]);
+			promptElement.removeChild(promptElement.children[0]);
 			wordIndex = -1;
 		}
 	}
@@ -215,13 +219,13 @@ function handleCorrectWord() {
 	if(wordScrollingMode) {
 		deleteLatestWord = true;
 		// update display
-		prompt.classList.add('smoothScroll');
+		promptElement.classList.add('smoothScroll');
 		// set the offset value of the next word
-		promptOffset += prompt.children[0].children[0].offsetWidth;
+		promptOffset += (promptElement.children[0].children[0] as HTMLElement).offsetWidth;
 		// move prompt left
-		prompt.style.left = '-' + promptOffset+ 'px';		
+		promptElement.style.left = '-' + promptOffset+ 'px';		
 		// make already typed words transparent
-		prompt.children[0].firstChild.style.opacity = 0;
+		(promptElement.children[0].firstChild as HTMLElement).style.opacity = '0';
 	}else {
 		// if in paragraph mode, increase word index
 		wordIndex++;
@@ -236,18 +240,18 @@ function handleCorrectWord() {
 
 // updates the numerator and denominator of the scoretext on 
 // the document
-function updateScoreText() {
+function updateScoreText(): void {
 	scoreText.innerHTML = ++score + "/" + scoreMax;
 }
 
-function resetTimeText() {
+function resetTimeText(): void {
 	timeText.innerHTML = minutes + 'm :' + seconds + ' s';
 }
 
 // removes currentLevel styles from all buttons. Use every time the 
 // level is changed
-function clearCurrentLevelStyle() {
-	for(button of buttons) {
+function clearCurrentLevelStyle(): void {
+	for(let button of buttons) {
 		button.classList.remove('currentLevel');
 	}
 }
