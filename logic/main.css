@@ -106,9 +106,14 @@ a:visited {
 }
 
 select {
+	appearance: none;
 	width: min(44vw, 12rem);
-	padding: 0 2rem 0 0.75rem;
-	background: var(--color-paper-2);
+	padding: 0 2.75rem 0 0.75rem;
+	background-color: var(--color-paper-2);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23aeefff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-position: right 0.85rem center;
+	background-repeat: no-repeat;
+	background-size: 1rem;
 }
 
 .preferenceButton {
