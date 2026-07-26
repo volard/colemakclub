@@ -4,14 +4,15 @@
 	"private": true,
 	"scripts": {
 		"clean": "rm -rf dist",
+		"generate:data": "node scripts/generate-contributed-data.mjs",
 		"build:static": "mkdir -p dist/logic && cp index.html dist/ && cp -R img sound font dist/ && cp logic/*.css dist/logic/",
 		"build:ts": "tsc -p tsconfig.build.json",
-		"build": "npm run clean && npm run build:static && npm run build:ts",
+		"build": "npm run generate:data && npm run clean && npm run build:static && npm run build:ts",
 		"lint": "biome ci .",
 		"format": "biome format --write .",
 		"lint:fix": "biome check --write .",
 		"typecheck": "tsc --noEmit",
-		"check": "npm run typecheck && npm run lint && npm run build"
+		"check": "npm run generate:data && npm run typecheck && npm run lint && npm run build"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.5.5",
