@@ -33,12 +33,12 @@ export const contributedLayoutNames: Record<string, string> = {
 
 export const contributedLevelDictionaries: Record<string, LevelDictionary> = {
 	armenian: {
-		lvl1: "ասդֆգհճկլթփ",
-		lvl2: "եիոն",
-		lvl3: "ւրտմ",
-		lvl4: "քվբնպչ",
-		lvl5: "էըխծ",
-		lvl6: "զցղձջյժօև",
+		lvl1: "ասդֆճկլթ",
+		lvl2: "գհփ",
+		lvl3: "եիո",
+		lvl4: "ւրտմ",
+		lvl5: "քվբնպչշ",
+		lvl6: "զցէըխծղձջյժօևռ",
 		lvl7: "աբգդեզէըթժիլխծկհձղճմյնշոչպջռսվտրցւփքևօ",
 	},
 	azerty: {
@@ -893,6 +893,12 @@ export const contributedWordSources: Record<string, ContributedWordSource> = {
 			"ինը",
 			"տաս",
 			"ասա",
+			"իսկ",
+			"կես",
+			"կիսել",
+			"կոկիկ",
+			"ոսկի",
+			"ոսկե",
 			"հաս",
 			"հասակ",
 			"լալ",
