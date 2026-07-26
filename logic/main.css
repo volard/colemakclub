@@ -23,27 +23,6 @@
 	unicode-range: U+0308, U+0530-058F, U+2010, U+2024, U+25CC, U+FB13-FB17;
 }
 
-body {
-	display: -webkit-box;
-	display: -ms-flexbox;
-	display: flex;
-	-webkit-box-align: center;
-	-ms-flex-align: center;
-	align-items: center;
-
-	background-color: var(--background-color);
-	color: var(--text-color);
-	height: 100vh;
-	overflow: hidden;
-	margin: 0;
-	padding: 0;
-}
-
-body *,
-#userInput {
-	font-family: "Noto Sans Armenian", "Lucida Console", Monaco, monospace;
-}
-
 * {
 	-webkit-transition:
 		border-color 0.1s linear,
@@ -66,6 +45,27 @@ body *,
 		opacity 0.15s linear,
 		transform 0.07s linear,
 		-webkit-transform 0.07s linear;
+}
+
+body {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-align: center;
+	-ms-flex-align: center;
+	align-items: center;
+
+	background-color: var(--background-color);
+	color: var(--text-color);
+	height: 100vh;
+	overflow: hidden;
+	margin: 0;
+	padding: 0;
+}
+
+body *,
+#userInput {
+	font-family: "Noto Sans Armenian", "Lucida Console", Monaco, monospace;
 }
 
 #selectors {
@@ -176,6 +176,13 @@ input[type="checkbox"] {
 	margin-left: 2vh;
 }
 
+input {
+	height: 6vmin;
+	font-size: 4vmin;
+	width: 80%;
+	margin: 2.5vh auto 3vh auto;
+}
+
 li input {
 	font-size: 1.7vh;
 	width: 5vh;
@@ -229,6 +236,18 @@ nav {
 	flex: 2 1 1000px;
 }
 
+button {
+	letter-spacing: 3px;
+}
+
+button {
+	background-color: transparent;
+	border: 0.2vmax solid var(--text-color);
+	color: var(--text-color);
+	/*text-transform: capitalize;*/
+	cursor: pointer;
+}
+
 nav button {
 	-webkit-box-flex: 1;
 	-ms-flex: 1 1 11vh;
@@ -242,18 +261,6 @@ nav button {
 nav button:hover {
 	font-weight: bold;
 	border-color: var(--accent-color);
-}
-
-button {
-	letter-spacing: 3px;
-}
-
-button {
-	background-color: transparent;
-	border: 0.2vmax solid var(--text-color);
-	color: var(--text-color);
-	/*text-transform: capitalize;*/
-	cursor: pointer;
 }
 
 button:focus {
@@ -326,13 +333,6 @@ button:focus {
 	margin: 6vmin auto 4vmin auto;
 	width: 30%;
 	font-size: 4.5vh;
-}
-
-input {
-	height: 6vmin;
-	font-size: 4vmin;
-	width: 80%;
-	margin: 2.5vh auto 3vh auto;
 }
 
 #scoreAndClock {
