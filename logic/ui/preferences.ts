@@ -26,7 +26,7 @@ import {
 import { reset } from "../session/gameSession.js";
 import { state, writeBooleanSetting } from "../session/state.js";
 import { createTestSets, resetTimeText } from "../session/trainer.js";
-import { clearSelectedInput } from "./customLayoutEditor.js";
+import { clearSelectedInput } from "./customEditorDom.js";
 import {
 	updateCheatsheetStyling,
 	updateCheatsheetVisibility,
