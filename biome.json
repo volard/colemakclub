@@ -14,10 +14,6 @@
 			"style": {
 				"noDescendingSpecificity": "off"
 			},
-			"a11y": {
-				"noLabelWithoutControl": "off",
-				"useHeadingContent": "off"
-			},
 			"complexity": {
 				"useLiteralKeys": "off"
 			},
