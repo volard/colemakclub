@@ -47,6 +47,7 @@ function start() {
 
 	updateCheatsheetVisibility();
 
+	startGlobalEvents();
 	startGameClock();
 	startTypingInput();
 
@@ -64,33 +65,3 @@ function init() {
 	reset();
 	updateCheatsheetStyling(state.currentLevel);
 }
-
-
-// general click listener
-document.addEventListener('click', function (e) {
-	let target = e.target as Element;
-
-	// close preference menu if click is anywhere other than the preference menu
-	let k = target.closest('.preferenceMenu');
-	if(!k){
-		k = target.closest('.preferenceButton');
-	}
-	if(!k) {
-		closeMenu();
-	}
-}, false);
-
-// updates all styling for the cheatsheet by first resetting all keys,
-// then styling those in active levels. takes the current level (int) as a parameter
-// resetButton listener
-resetButton.addEventListener('click', ()=> {
-	console.log('reset button called');
-	reset();
-});
-
-
-// fixes a small bug in mozilla
-document.addEventListener('keyup', (e)=> {
-	e.preventDefault();
-	//console.log('prevented');
-});
