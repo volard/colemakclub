@@ -30,8 +30,7 @@ export function addLineToPrompt(): void {
 export function convertLineToHTML(letters: string): string {
 	let promptString = "";
 
-	promptString =
-		`<span class='line'><span class='word' id='id${state.idCount}'>`;
+	promptString = `<span class='line'><span class='word' id='id${state.idCount}'>`;
 	// loop through all letters in promptElement
 	for (let i = 0; i <= letters.length; i++) {
 		//console.log(letters[i]);

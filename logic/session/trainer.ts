@@ -1,14 +1,14 @@
 import { levelDictionaries } from "../data/layoutData.js";
 import { sentence } from "../data/wordData.js";
 import {
+	buttons,
 	input,
 	promptElement,
 	scoreText,
 	timeText,
-	buttons,
 } from "../dom/elements.js";
-import { state } from "./state.js";
 import { addLineToPrompt } from "./promptRenderer.js";
+import { state } from "./state.js";
 import { contains, generateList, getPosition, wordLists } from "./wordList.js";
 
 // generates a single line to be appended to the answer array
@@ -162,9 +162,7 @@ function randomLetterJumble(): string {
 	const randWordLength = Math.floor(Math.random() * 5) + 1;
 	let jumble = "";
 	for (let i = 0; i < randWordLength; i++) {
-		const rand = Math.floor(
-			Math.random() * currentLevelLetters().length,
-		);
+		const rand = Math.floor(Math.random() * currentLevelLetters().length);
 		jumble += currentLevelLetters()[rand];
 	}
 

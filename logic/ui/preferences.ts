@@ -1,3 +1,4 @@
+import { init } from "../app.js";
 import { inputNumber, qs } from "../dom/dom.js";
 import {
 	capitalLettersAllowed,
@@ -22,16 +23,15 @@ import {
 	wordLimitModeInput,
 	wordScrollingModeButton,
 } from "../dom/elements.js";
-import { init } from "../app.js";
 import { reset } from "../session/gameSession.js";
 import { state, writeBooleanSetting } from "../session/state.js";
 import { createTestSets, resetTimeText } from "../session/trainer.js";
 import { clearSelectedInput } from "./customLayoutEditor.js";
-import { switchLevel } from "./layoutSelection.js";
 import {
 	updateCheatsheetStyling,
 	updateCheatsheetVisibility,
 } from "./keyboardDisplay.js";
+import { switchLevel } from "./layoutSelection.js";
 
 export function openMenu() {
 	preferenceMenu.style.right = "0";

@@ -1,3 +1,4 @@
+import { init } from "../app.js";
 import {
 	getEditableShiftLayer,
 	getKeyLetter,
@@ -12,7 +13,6 @@ import {
 	openUIButton,
 	saveButton,
 } from "../dom/elements.js";
-import { init } from "../app.js";
 import { isSpecialKey } from "../session/specialKeys.js";
 import { state } from "../session/state.js";
 import { updateCheatsheetStyling } from "./keyboardDisplay.js";

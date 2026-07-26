@@ -9,8 +9,8 @@ import {
 	timeLimitModeInput,
 	wpmText,
 } from "../dom/elements.js";
-import { state } from "./state.js";
 import { addLineToPrompt } from "./promptRenderer.js";
+import { state } from "./state.js";
 import { resetTimeText, updateScoreText } from "./trainer.js";
 
 // resets everything to the beginning of game state. Run when the reset

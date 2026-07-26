@@ -5,7 +5,6 @@ import {
 	levelDictionaries,
 } from "../data/layoutData.js";
 import { qs, qsa } from "../dom/dom.js";
-import { ansiDivs, isoDivs, orthoDivs } from "../dom/keyboardDivs.js";
 import {
 	customInput,
 	customUIKeyInput,
@@ -13,6 +12,7 @@ import {
 	openUIButton,
 	showCheatsheetButton,
 } from "../dom/elements.js";
+import { ansiDivs, isoDivs, orthoDivs } from "../dom/keyboardDivs.js";
 import { state } from "../session/state.js";
 import { startCustomKeyboardEditing } from "./customLayoutEditor.js";
 
@@ -126,7 +126,10 @@ export function updateLayoutUI(): void {
 	}
 
 	for (let i = 1; i <= 6; i++) {
-		if (state.currentLayout === "tarmak" || state.currentLayout === "tarmakdh") {
+		if (
+			state.currentLayout === "tarmak" ||
+			state.currentLayout === "tarmakdh"
+		) {
 			qs(`.lvl${i}`).innerHTML = `Step ${i - 1}`;
 		} else {
 			qs(`.lvl${i}`).innerHTML = `Level ${i}`;

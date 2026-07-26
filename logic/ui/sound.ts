@@ -52,4 +52,5 @@ export function playErrorSound(): void {
 	errorSound.currentTime = 0;
 	errorSound.play();
 }
+
 import { state } from "../session/state.js";

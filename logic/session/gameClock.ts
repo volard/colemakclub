@@ -1,6 +1,6 @@
 import { input } from "../dom/elements.js";
-import { state } from "./state.js";
 import { endGame } from "./gameSession.js";
+import { state } from "./state.js";
 import { resetTimeText } from "./trainer.js";
 
 export function startGameClock(): void {

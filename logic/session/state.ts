@@ -1,8 +1,8 @@
 import {
-	layoutMaps,
-	levelDictionaries,
 	type LayoutMap,
 	type LevelDictionary,
+	layoutMaps,
+	levelDictionaries,
 } from "../data/layoutData.js";
 
 export type KeyboardType = "ansi" | "iso" | "ortho";
@@ -84,7 +84,9 @@ export function readKeyboardSetting(): KeyboardType {
 }
 
 export function parseKeyboardType(value: string | null): KeyboardType {
-	return value === "iso" || value === "ortho" || value === "ansi" ? value : "ansi";
+	return value === "iso" || value === "ortho" || value === "ansi"
+		? value
+		: "ansi";
 }
 
 export function createInitialState(): AppState {

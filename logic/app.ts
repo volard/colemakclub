@@ -1,4 +1,3 @@
-import { customLayout } from "./dom/keyboardDivs.js";
 import {
 	capitalLettersAllowed,
 	customInput,
@@ -18,11 +17,18 @@ import {
 	wordLimitModeInput,
 	wordScrollingModeButton,
 } from "./dom/elements.js";
+import { customLayout } from "./dom/keyboardDivs.js";
+import { startGameClock } from "./session/gameClock.js";
+import { reset } from "./session/gameSession.js";
 import { state } from "./session/state.js";
 import { createTestSets } from "./session/trainer.js";
-import { reset } from "./session/gameSession.js";
-import { startGameClock } from "./session/gameClock.js";
 import { startTypingInput } from "./session/typingInput.js";
+import { startGlobalEvents } from "./ui/globalEvents.js";
+import {
+	updateCheatsheetStyling,
+	updateCheatsheetVisibility,
+	updateLayoutUI,
+} from "./ui/keyboardDisplay.js";
 import { switchLevel } from "./ui/layoutSelection.js";
 import {
 	openMenu,
@@ -30,12 +36,6 @@ import {
 	toggleTimeLimitModeUI,
 	toggleWordScrollingModeUI,
 } from "./ui/preferences.js";
-import {
-	updateCheatsheetStyling,
-	updateCheatsheetVisibility,
-	updateLayoutUI,
-} from "./ui/keyboardDisplay.js";
-import { startGlobalEvents } from "./ui/globalEvents.js";
 
 start();
 init();

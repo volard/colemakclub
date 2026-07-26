@@ -1,3 +1,4 @@
+import { init } from "../app.js";
 import { qs } from "../dom/dom.js";
 import {
 	buttons,
@@ -15,7 +16,6 @@ import {
 	writeBooleanSetting,
 } from "../session/state.js";
 import { clearCurrentLevelStyle } from "../session/trainer.js";
-import { init } from "../app.js";
 import { updateCheatsheetStyling, updateLayoutUI } from "./keyboardDisplay.js";
 
 // listens for layout change
@@ -43,7 +43,10 @@ for (const button of buttons) {
 		const levelText = b.innerHTML.replace(/ /, "").toLowerCase();
 		// int representation of level we are choosing
 		let lev = Number(levelText[levelText.length - 1]);
-		if (state.currentLayout === "tarmak" || state.currentLayout === "tarmakdh") {
+		if (
+			state.currentLayout === "tarmak" ||
+			state.currentLayout === "tarmakdh"
+		) {
 			lev++;
 		}
 		if (b.innerHTML === "All Words") {
