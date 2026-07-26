@@ -1,0 +1,100 @@
+var buttons 		= qs<HTMLElement>('nav').children,
+// layout select menu
+select 			= qs<HTMLSelectElement>('select'),
+layout 			= qs<HTMLSelectElement>('#layout'),
+keyboard 		= qs<HTMLSelectElement>('#keyboard'),
+//
+mappingStatusButton = qs<HTMLInputElement>('#mappingToggle label input'),
+//
+mappingStatusText = qs<HTMLElement>('#mappingToggle h6 span');
+
+// listens for layout change
+layout.addEventListener('change', ()=> {
+	state.currentLayout = parseLayoutName(layout.value);
+	localStorage.setItem('currentLayout', state.currentLayout);
+	updateLayoutUI();
+	// reset everything
+	init();
+});
+
+// listens for keyboard change
+keyboard.addEventListener('change', ()=> {
+	state.currentKeyboard = parseKeyboardType(keyboard.value);
+	localStorage.setItem('currentKeyboard', state.currentKeyboard);
+	updateLayoutUI();
+	// reset everything
+	init();
+});
+
+// add event listeners to level buttons
+for(let button of buttons) {
+	let b = button;
+	b.addEventListener('click', ()=> {
+		let levelText = b.innerHTML.replace(/ /,'').toLowerCase();
+		// int representation of level we are choosing
+		let lev = Number(levelText[levelText.length-1]);
+		if(state.currentLayout == 'tarmak' || state.currentLayout == 'tarmakdh') {
+			lev++;
+		}
+		if(b.innerHTML == 'All Words') {
+			lev = 7;
+		}else if(b.innerHTML == 'Full Sentences'){
+			lev = 8;
+		}
+		switchLevel(lev);
+	});
+}
+
+// switches to level
+function switchLevel(lev: number) {
+	localStorage.setItem('currentLevel', String(lev));
+	console.log(lev);
+		// stop timer
+		state.gameOn = false;
+
+		// clear input field
+		input.value = '';
+
+		// clear highlighted buttons
+		clearCurrentLevelStyle();
+		// console.log('.lvl'+lev);
+		qs('.lvl'+lev).classList.add('currentLevel');
+
+		// set full sentence mode to true
+		if(lev == 8) {
+			state.fullSentenceMode = true;
+		} else {
+			state.fullSentenceMode = false;
+		}
+
+		if(lev == 8) {
+			lev = 7;
+		}
+
+		// window[] here allows us to select the variable levelN, instead of
+		// setting currentLevelList to a string
+		state.currentLevel = lev;
+
+		// reset everything
+		reset();
+
+		// take care of styling for the cheatsheet
+		updateCheatsheetStyling(lev);
+}
+
+// listener for keyboard mapping toggle switch
+mappingStatusButton.addEventListener('click', ()=> {
+	if (localStorage.getItem('keyRemapping') === 'true') {
+		// change the status text
+		mappingStatusText.innerText = 'off';
+		writeBooleanSetting('keyRemapping', false);
+
+	} else {
+		// change the status text
+		mappingStatusText.innerText = 'on';
+		writeBooleanSetting('keyRemapping', true);
+	}
+
+	// change focus back to input
+	input.focus();
+});
