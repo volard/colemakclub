@@ -32,7 +32,7 @@ export function renderCustomKeyLetter(key: Element, letter: string): void {
 	label.classList.add("letter");
 	label.textContent = letter;
 	key.replaceChildren(label);
-	key.classList.toggle("active", letter !== " ");
+	key.classList.toggle("active", letter !== "" && letter !== " ");
 }
 
 export function refreshCustomKeyActives(levelLetters: string): void {

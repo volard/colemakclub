@@ -25,6 +25,9 @@ export var promptElement = qs<HTMLElement>(".prompt"),
 export var customInput = qs<HTMLElement>(".customInput"),
 	saveButton = qs<HTMLElement>(".saveButton"),
 	discardButton = qs<HTMLElement>(".discardButton"),
+	importLayoutButton = qs<HTMLElement>(".importLayoutButton"),
+	exportLayoutButton = qs<HTMLElement>(".exportLayoutButton"),
+	importLayoutInput = qs<HTMLInputElement>(".importLayoutInput"),
 	openUIButton = qs<HTMLElement>(".openUIButton"),
 	customUIKeyInput = qs<HTMLInputElement>("#customUIKeyInput");
 

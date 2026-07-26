@@ -1,11 +1,15 @@
 import { init } from "../app.js";
 import {
+	applyCustomLayoutDefinition,
 	assignCustomKey,
 	cloneLayoutMap,
 	cloneLevelDictionary,
+	createCustomLayoutDefinition,
 	deleteCustomKey,
 	loadCustomLayoutData,
 	loadCustomLevelsData,
+	parseCustomLayoutDefinition,
+	saveCustomLayoutToStorage,
 } from "../customLayout/customLayoutState.js";
 import {
 	getKeyLetter,
@@ -19,6 +23,9 @@ import {
 	customInput,
 	customUIKeyInput,
 	discardButton,
+	exportLayoutButton,
+	importLayoutButton,
+	importLayoutInput,
 	openUIButton,
 	saveButton,
 } from "../dom/elements.js";
@@ -54,6 +61,25 @@ function isDeleteInput(e: KeyboardEvent): boolean {
 	return e.key === "Backspace" || e.key === "Delete";
 }
 
+function downloadJson(filename: string, data: unknown): void {
+	const json = JSON.stringify(data, null, "\t");
+	const blob = new Blob([`${json}\n`], { type: "application/json" });
+	const url = URL.createObjectURL(blob);
+	const link = document.createElement("a");
+	link.href = url;
+	link.download = filename;
+	link.click();
+	URL.revokeObjectURL(url);
+}
+
+function refreshCustomEditorFromState(): void {
+	loadCustomLayout(layoutMaps.custom);
+	refreshCustomKeyActives(
+		levelDictionaries.custom[currentCustomLevelName()] ?? "",
+	);
+	updateCheatsheetStyling(state.currentLevel);
+}
+
 // listener for custom layout ui open button
 openUIButton.addEventListener("click", () => {
 	startCustomKeyboardEditing();
@@ -77,6 +103,7 @@ saveButton.addEventListener("click", () => {
 	customInput.style.transform = "scaleX(0)";
 	// remove active class from current key
 	clearSelectedInput();
+	saveCustomLayoutToStorage();
 	init();
 });
 
@@ -91,6 +118,47 @@ discardButton.addEventListener("click", () => {
 	loadCustomLevels(state.initialCustomLevelsState);
 
 	init();
+});
+
+exportLayoutButton.addEventListener("click", () => {
+	downloadJson("custom-layout.json", createCustomLayoutDefinition());
+	customUIKeyInput.focus();
+});
+
+importLayoutButton.addEventListener("click", () => {
+	importLayoutInput.click();
+});
+
+importLayoutInput.addEventListener("change", () => {
+	const file = importLayoutInput.files?.[0];
+	if (!file) {
+		return;
+	}
+
+	const reader = new FileReader();
+	reader.addEventListener("load", () => {
+		try {
+			const definition = parseCustomLayoutDefinition(
+				JSON.parse(String(reader.result)),
+			);
+			if (!definition) {
+				throw new Error("Invalid custom layout JSON");
+			}
+
+			applyCustomLayoutDefinition(definition);
+			saveCustomLayoutToStorage();
+			refreshCustomEditorFromState();
+			init();
+		} catch (error) {
+			alert(
+				error instanceof Error ? error.message : "Invalid custom layout JSON",
+			);
+		} finally {
+			importLayoutInput.value = "";
+			customUIKeyInput.focus();
+		}
+	});
+	reader.readAsText(file);
 });
 
 document.addEventListener(
@@ -183,9 +251,7 @@ function loadCustomLayout(newCustomLayout: LayoutMap): void {
 		const currentKeyName = cKey.id.substring(6);
 		// if the value of the new layout key is not undefined, set it to the corresponding dom element
 		const currentKeyLetter = getKeyLetter(state.keyboardMap, currentKeyName);
-		if (currentKeyLetter) {
-			renderCustomKeyLetter(cKey, currentKeyLetter);
-		}
+		renderCustomKeyLetter(cKey, currentKeyLetter);
 	});
 }
 

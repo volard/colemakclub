@@ -1,3 +1,4 @@
+import { loadCustomLayoutFromStorage } from "./customLayout/customLayoutState.js";
 import {
 	capitalLettersAllowed,
 	customInput,
@@ -45,6 +46,7 @@ init();
 function start() {
 	//qs('.cheatsheet').innerHTML = keyboardDivs;
 	inputKeyboard.innerHTML = customLayout;
+	loadCustomLayoutFromStorage();
 	// state.scoreMax = wordLimitModeInput.value;
 	customInput.style.display = "flex";
 
