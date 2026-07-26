@@ -2,6 +2,8 @@ import { init } from "../app.js";
 import {
 	getEditableShiftLayer,
 	getKeyLetter,
+	type LayoutMap,
+	type LevelDictionary,
 	layoutMaps,
 	levelDictionaries,
 } from "../data/layoutData.js";
@@ -17,6 +19,44 @@ import { isSpecialKey } from "../session/specialKeys.js";
 import { state } from "../session/state.js";
 import { updateCheatsheetStyling } from "./keyboardDisplay.js";
 
+type InputKeyDirection = "left" | "right" | "up" | "down";
+
+function keyLabel(key: Element): HTMLElement {
+	return key.children[0] as HTMLElement;
+}
+
+function selectedInputKey(): Element | null {
+	return document.querySelector(".selectedInputKey");
+}
+
+function requireSelectedInputKey(): Element {
+	return qs(".selectedInputKey");
+}
+
+function keyMapCode(key: Element): string {
+	return key.id.replace("custom", "").replace("shift", "");
+}
+
+function currentCustomLevelName(): string {
+	return qs(".currentCustomUILevel").innerHTML;
+}
+
+function cloneLayoutMap(layoutMap: LayoutMap): LayoutMap {
+	return {
+		...layoutMap,
+		shiftLayer:
+			layoutMap.shiftLayer === "default"
+				? "default"
+				: { ...layoutMap.shiftLayer },
+	};
+}
+
+function cloneLevelDictionary(
+	levelDictionary: LevelDictionary,
+): LevelDictionary {
+	return { ...levelDictionary };
+}
+
 // listener for custom layout ui open button
 openUIButton.addEventListener("click", () => {
 	startCustomKeyboardEditing();
@@ -24,9 +64,11 @@ openUIButton.addEventListener("click", () => {
 
 // called whenever a user opens the custom editor. Sets correct displays and saves an initial state
 // of the keyboard to refer back to if the user wants to discard changes
-export function startCustomKeyboardEditing() {
-	state.initialCustomKeyboardState = Object.assign({}, layoutMaps.custom);
-	state.initialCustomLevelsState = Object.assign({}, levelDictionaries.custom);
+export function startCustomKeyboardEditing(): void {
+	state.initialCustomKeyboardState = cloneLayoutMap(layoutMaps.custom);
+	state.initialCustomLevelsState = cloneLevelDictionary(
+		levelDictionaries.custom,
+	);
 	// customInput.style.display = 'flex';
 	customInput.style.transform = "scaleX(1)";
 	const k = qs(".defaultSelectedKey");
@@ -34,15 +76,15 @@ export function startCustomKeyboardEditing() {
 }
 
 // selects an input key on the custom keyboard and applies the correct styling
-function selectInputKey(k) {
+function selectInputKey(k: Element): void {
 	// clear previous styling
 	clearSelectedInput();
 
 	k.classList.add("selectedInputKey");
-	if (k.children[0].innerHTML === "") {
-		k.children[0].innerHTML = "_";
+	if (keyLabel(k).innerHTML === "") {
+		keyLabel(k).innerHTML = "_";
 	}
-	k.children[0].classList.add("pulse");
+	keyLabel(k).classList.add("pulse");
 	customUIKeyInput.focus();
 }
 
@@ -75,17 +117,7 @@ document.addEventListener(
 		const target = e.target as Element;
 		let k = target.closest(".cKey");
 		if (k) {
-			// change focus to the customUIKeyInput field
-			customUIKeyInput.focus();
-
-			// remove 'selectedInputKey' from any keys previously clicked
-			clearSelectedInput();
-
-			k.classList.add("selectedInputKey");
-			if (k.children[0].innerHTML === "") {
-				k.children[0].innerHTML = "_";
-			}
-			k.children[0].classList.add("pulse");
+			selectInputKey(k);
 		}
 
 		k = target.closest(".customUILevelButton");
@@ -109,9 +141,9 @@ document.addEventListener(
 			const allCKeys = qsa(".cKey");
 			for (const n of allCKeys) {
 				if (
-					n.children[0].innerHTML !== "" &&
+					keyLabel(n).innerHTML !== "" &&
 					levelDictionaries.custom[currentSelectedLevel.innerHTML].includes(
-						n.children[0].innerHTML,
+						keyLabel(n).innerHTML,
 					)
 				) {
 					n.classList.add("active");
@@ -127,18 +159,18 @@ document.addEventListener(
 // listener for custom input field. Updates on any input, clearing the current selected
 // input key, and setting the new value
 customUIKeyInput.addEventListener("keydown", (e) => {
-	const k = qs(".selectedInputKey");
+	const k = requireSelectedInputKey();
 
 	// if there was already a value for this key, remove it from all levels
-	if (k.children[0].innerHTML !== "_") {
+	if (keyLabel(k).innerHTML !== "_") {
 		removeKeyFromLevels(k);
 	}
 
 	// if key entered is not shift, control, space, caps, enter, backspace, escape,
 	// or delete, left or right arrows, update dom element and key mapping value
 	if (!isSpecialKey(e) && e.keyCode !== 46) {
-		const currentUILev = qs(".currentCustomUILevel").innerHTML;
-		k.children[0].innerHTML = e.key;
+		const currentUILev = currentCustomLevelName();
+		keyLabel(k).innerHTML = e.key;
 
 		// // if we are not already on shift layer, add to dom element shift layer
 		// if(!state.shiftDown) {
@@ -148,8 +180,7 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 
 		// new keyMapping Data
 		if (k.id) {
-			let keyCode = k.id.toString().replace("custom", "");
-			keyCode = keyCode.toString().replace("shift", "");
+			const keyCode = keyMapCode(k);
 			if (!state.shiftDown) {
 				layoutMaps.custom[keyCode] = e.key;
 			}
@@ -172,14 +203,15 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 	} else if (e.keyCode === 8 || e.keyCode === 46) {
 		// switchSelectedInputKey('left');
 		// if backspace, remove letter from the ui element and the keyboard map
-		k.children[0].innerHTML = "_";
+		const keyCode = keyMapCode(k);
+		keyLabel(k).innerHTML = "_";
 		k.classList.remove("active");
-		getEditableShiftLayer(layoutMaps.custom)[k.id] = " ";
+		getEditableShiftLayer(layoutMaps.custom)[keyCode] = " ";
 
 		// remove deleted letter from keymapping and levels
 		if (k.id) {
 			//console.log('key added to mapping ' + e.key);
-			layoutMaps.custom[k.id] = " ";
+			layoutMaps.custom[keyCode] = " ";
 			removeKeyFromLevels(k);
 		}
 	} else if (e.keyCode === 37) {
@@ -200,14 +232,14 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 });
 
 // given a key object, k, remove a value of the letter on k from all levels
-function removeKeyFromLevels(k) {
+function removeKeyFromLevels(k: Element): void {
 	const lvls = Object.keys(levelDictionaries.custom);
 	for (const lvl of lvls) {
-		const keyCode = k.id.toString().replace("custom", "");
+		const keyCode = keyMapCode(k);
 		//console.log(levelDictionaries.custom.lvl[keyCode]);
 		// replace any instances of letter previously found on key
 		levelDictionaries.custom[lvl] = levelDictionaries.custom[lvl].replace(
-			k.children[0].innerHTML,
+			keyLabel(k).innerHTML,
 			"",
 		);
 		// replace mapping for letter previously found on key
@@ -216,9 +248,9 @@ function removeKeyFromLevels(k) {
 }
 
 // sets the custom keyboard layout to be equal to the json parameter passed in
-function loadCustomLayout(newCustomLayout) {
+function loadCustomLayout(newCustomLayout: LayoutMap): void {
 	console.log("new layout");
-	layoutMaps.custom = Object.assign({}, newCustomLayout);
+	layoutMaps.custom = cloneLayoutMap(newCustomLayout);
 	state.keyboardMap = layoutMaps.custom;
 
 	const customKeys = qsa(".cKey");
@@ -234,33 +266,30 @@ function loadCustomLayout(newCustomLayout) {
 			if (currentKeyLetter === " ") {
 				cKey.classList.remove("active");
 			}
-			cKey.innerHTML =
-				`
-				<span class='letter'>` +
-				currentKeyLetter +
-				`</span>
+			cKey.innerHTML = `
+				<span class='letter'>${currentKeyLetter}</span>
 			`;
 		}
 	});
 }
 
 // sets the custom levels to be equal to the json parameter passed in
-function loadCustomLevels(newCustomLevels) {
-	levelDictionaries.custom = Object.assign({}, newCustomLevels);
+function loadCustomLevels(newCustomLevels: LevelDictionary): void {
+	levelDictionaries.custom = cloneLevelDictionary(newCustomLevels);
 	state.letterDictionary = levelDictionaries.custom;
 }
 
 // switches the focus to the next input key, determined by the direction parameter
 // Parameter is either left, right, up, or down
-function switchSelectedInputKey(direction) {
+function switchSelectedInputKey(direction: InputKeyDirection): void {
 	let k: Element; // the key to jump to
 	if (direction === "right") {
-		k = qs(".selectedInputKey").nextElementSibling;
+		k = requireSelectedInputKey().nextElementSibling;
 	} else if (direction === "left") {
-		k = qs(".selectedInputKey").previousElementSibling;
+		k = requireSelectedInputKey().previousElementSibling;
 	} else if (direction === "up") {
 		let keyPosition = 0;
-		const currentKey = qs(".selectedInputKey");
+		const currentKey = requireSelectedInputKey();
 		for (let i = 0; i < currentKey.parentElement.children.length; i++) {
 			if (currentKey.parentElement.children[i] === currentKey) {
 				console.log(`found! ${i}`);
@@ -269,12 +298,12 @@ function switchSelectedInputKey(direction) {
 			}
 		}
 		k =
-			qs(".selectedInputKey").parentElement.previousElementSibling.children[
+			requireSelectedInputKey().parentElement.previousElementSibling.children[
 				keyPosition
 			];
 	} else if (direction === "down") {
 		let keyPosition = 0;
-		const currentKey = qs(".selectedInputKey");
+		const currentKey = requireSelectedInputKey();
 		for (let i = 0; i < currentKey.parentElement.children.length; i++) {
 			if (currentKey.parentElement.children[i] === currentKey) {
 				console.log(`found! ${i}`);
@@ -283,40 +312,41 @@ function switchSelectedInputKey(direction) {
 			}
 		}
 		k =
-			qs(".selectedInputKey").parentElement.nextElementSibling.children[
+			requireSelectedInputKey().parentElement.nextElementSibling.children[
 				keyPosition
 			];
 	}
 
 	if (k.classList.contains("finalKey")) {
 		//if last valid key on keyboard, don't change keysz
-		k = qs(".selectedInputKey");
+		k = requireSelectedInputKey();
 	} else if (k.classList.contains("rowEnd")) {
 		// if last valid key on row, move down a row
-		k = qs(".selectedInputKey").parentElement.nextElementSibling.children[1];
+		k = requireSelectedInputKey().parentElement.nextElementSibling.children[1];
 	} else if (k.classList.contains("rowStart")) {
 		// if first valid key on row, move up a row
 		k =
-			qs(".selectedInputKey").parentElement.previousElementSibling.children[11];
+			requireSelectedInputKey().parentElement.previousElementSibling
+				.children[11];
 	}
 
 	clearSelectedInput();
 	k.classList.add("selectedInputKey");
-	if (k.children[0].innerHTML === "") {
-		k.children[0].innerHTML = "_";
+	if (keyLabel(k).innerHTML === "") {
+		keyLabel(k).innerHTML = "_";
 	}
-	k.children[0].classList.add("pulse");
+	keyLabel(k).classList.add("pulse");
 }
 
 // remove 'selectedInputKey' from any keys previously clicked
-export function clearSelectedInput() {
-	const k = qs(".selectedInputKey");
+export function clearSelectedInput(): void {
+	const k = selectedInputKey();
 	if (k) {
 		k.classList.remove("selectedInputKey");
-		k.children[0].classList.remove("pulse");
-		console.log(k.children[0].innerHTML);
-		if (k.children[0].innerHTML === "_") {
-			k.children[0].innerHTML = "";
+		keyLabel(k).classList.remove("pulse");
+		console.log(keyLabel(k).innerHTML);
+		if (keyLabel(k).innerHTML === "_") {
+			keyLabel(k).innerHTML = "";
 		}
 	}
 }

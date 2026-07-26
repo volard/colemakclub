@@ -6,8 +6,8 @@ import {
 } from "../data/layoutData.js";
 
 export type KeyboardType = "ansi" | "iso" | "ortho";
-export type CustomKeyboardState = Record<string, unknown>;
-export type CustomLevelsState = Record<string, string>;
+export type CustomKeyboardState = LayoutMap;
+export type CustomLevelsState = LevelDictionary;
 
 export interface AppState {
 	promptOffset: number;
@@ -136,8 +136,8 @@ export function createInitialState(): AppState {
 		answerLetterArray: [],
 		punctuation: localStorage.getItem("punctuation") || "",
 		requiredLetters: [],
-		initialCustomKeyboardState: {},
-		initialCustomLevelsState: {},
+		initialCustomKeyboardState: layoutMaps.custom,
+		initialCustomLevelsState: levelDictionaries.custom,
 	};
 }
 
