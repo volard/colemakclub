@@ -5,10 +5,12 @@ type ContributedWordSource = { alphabet: string; words: string[] };
 
 export const contributedAlphabets: Record<string, string> = {
 	armenian: "աբգդեզէըթժիլխծկհձղճմյնշոչպջռսվտրցւփքևօ",
+	workman: "abcdefghijklmnopqrstuvwxyz",
 };
 
 export const contributedLayoutNames: Record<string, string> = {
 	armenian: "Armenian Eastern",
+	workman: "Workman",
 };
 
 export const contributedLevelDictionaries: Record<string, LevelDictionary> = {
@@ -20,6 +22,15 @@ export const contributedLevelDictionaries: Record<string, LevelDictionary> = {
 		lvl5: "էըխծ",
 		lvl6: "զցղձջյժօև",
 		lvl7: "աբգդեզէըթժիլխծկհձղճմյնշոչպջռսվտրցւփքևօ",
+	},
+	workman: {
+		lvl1: "ashtneoi",
+		lvl2: "gy",
+		lvl3: "bjfu",
+		lvl4: "mcvk",
+		lvl5: "plzx",
+		lvl6: "qdrw",
+		lvl7: "abcdefghijklmnopqrstuvwxyz",
 	},
 };
 
@@ -119,6 +130,45 @@ export const contributedLayoutMaps: Record<string, LayoutMap> = {
 			Period: "Ղ",
 			Slash: "Ծ",
 		},
+	},
+	workman: {
+		Minus: "-",
+		Equal: "=",
+		KeyQ: "q",
+		KeyW: "d",
+		KeyE: "r",
+		KeyR: "w",
+		KeyT: "b",
+		KeyY: "j",
+		KeyU: "f",
+		KeyI: "u",
+		KeyO: "p",
+		KeyP: ";",
+		BracketLeft: "[",
+		BracketRight: "]",
+		Backslash: "\\",
+		KeyA: "a",
+		KeyS: "s",
+		KeyD: "h",
+		KeyF: "t",
+		KeyG: "g",
+		KeyH: "y",
+		KeyJ: "n",
+		KeyK: "e",
+		KeyL: "o",
+		Semicolon: "i",
+		Quote: "'",
+		KeyZ: "z",
+		KeyX: "x",
+		KeyC: "m",
+		KeyV: "c",
+		KeyB: "v",
+		KeyN: "k",
+		KeyM: "l",
+		Comma: ",",
+		Period: ".",
+		Slash: "/",
+		shiftLayer: "default",
 	},
 };
 
