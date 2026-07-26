@@ -128,6 +128,14 @@ function toTs(value, depth = 0) {
 	const indent = "\t".repeat(depth);
 	const childIndent = "\t".repeat(depth + 1);
 
+	if (typeof value === "string") {
+		if (value.includes('"') && !value.includes("'")) {
+			return `'${value.replace(/\\/g, "\\\\").replace(/\n/g, "\\n")}'`;
+		}
+
+		return JSON.stringify(value);
+	}
+
 	if (Array.isArray(value)) {
 		if (value.length === 0) {
 			return "[]";
