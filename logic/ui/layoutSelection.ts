@@ -1,3 +1,11 @@
+import { qs } from '../dom/dom.js';
+import { buttons, input, keyboard, layout, mappingStatusButton, mappingStatusText } from '../dom/elements.js';
+import { reset } from '../session/gameSession.js';
+import { parseKeyboardType, parseLayoutName, state, writeBooleanSetting } from '../session/state.js';
+import { clearCurrentLevelStyle } from '../session/trainer.js';
+import { init } from '../app.js';
+import { updateCheatsheetStyling, updateLayoutUI } from './keyboardDisplay.js';
+
 // listens for layout change
 layout.addEventListener('change', ()=> {
 	state.currentLayout = parseLayoutName(layout.value);
@@ -36,7 +44,7 @@ for(let button of buttons) {
 }
 
 // switches to level
-function switchLevel(lev: number) {
+export function switchLevel(lev: number) {
 	localStorage.setItem('currentLevel', String(lev));
 	console.log(lev);
 		// stop timer

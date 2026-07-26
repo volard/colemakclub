@@ -1,9 +1,41 @@
-function openMenu() {
+import { inputNumber, qs } from '../dom/dom.js';
+import {
+	capitalLettersAllowed,
+	closePreferenceButton,
+	customInput,
+	fullSentenceModeLevelButton,
+	fullSentenceModeToggle,
+	input,
+	keyboardDisplayToggle,
+	playSoundOnClickButton,
+	playSoundOnErrorButton,
+	preferenceButton,
+	preferenceMenu,
+	promptElement,
+	punctuationModeButton,
+	requireBackspaceCorrectionToggle,
+	scoreText,
+	showCheatsheetButton,
+	timeLimitModeButton,
+	timeLimitModeInput,
+	wordLimitModeButton,
+	wordLimitModeInput,
+	wordScrollingModeButton,
+} from '../dom/elements.js';
+import { init } from '../app.js';
+import { reset } from '../session/gameSession.js';
+import { state, writeBooleanSetting } from '../session/state.js';
+import { createTestSets, resetTimeText } from '../session/trainer.js';
+import { clearSelectedInput } from './customLayoutEditor.js';
+import { switchLevel } from './layoutSelection.js';
+import { updateCheatsheetStyling, updateCheatsheetVisibility } from './keyboardDisplay.js';
+
+export function openMenu() {
 	preferenceMenu.style.right = '0';
 	localStorage.setItem('preferenceMenu', 'open');
 }
 
-function closeMenu() {
+export function closeMenu() {
 	preferenceMenu.style.right = '-37vh';
 	localStorage.removeItem('preferenceMenu');
 }
@@ -48,7 +80,7 @@ requireBackspaceCorrectionToggle.addEventListener('click', ()=> {
 });
 
 // full sentence mode
-function toggleFullSentenceModeUI() {
+export function toggleFullSentenceModeUI() {
 	fullSentenceModeLevelButton.classList.toggle('visible');
 }
 
@@ -65,7 +97,7 @@ fullSentenceModeToggle.addEventListener('click', ()=> {
 });
 
 // Toggle display of time limit mode input field
-function toggleTimeLimitModeUI() {
+export function toggleTimeLimitModeUI() {
 	let timeLimitSeconds = inputNumber(timeLimitModeInput);
 	state.seconds = timeLimitSeconds%60;
 	state.minutes = Math.floor(timeLimitSeconds/60);
@@ -165,7 +197,7 @@ wordLimitModeInput.addEventListener('change', ()=> {
 });
 
 // word scrolling mode
-function toggleWordScrollingModeUI() {
+export function toggleWordScrollingModeUI() {
 	promptElement.classList.toggle('paragraph');
 	// remove fade from parent
 	qs('#fadeElement').classList.toggle('fade');

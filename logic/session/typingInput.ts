@@ -1,4 +1,13 @@
-function startTypingInput(): void {
+import { styleElement } from '../dom/dom.js';
+import { input, promptElement } from '../dom/elements.js';
+import { playClickSound, playErrorSound } from '../ui/sound.js';
+import { state } from './state.js';
+import { endGame, checkAnswer, checkAnswerToIndex, reset } from './gameSession.js';
+import { removeLatestPromptWord } from './promptRenderer.js';
+import { isSpecialKey } from './specialKeys.js';
+import { handleCorrectWord, updateScoreText } from './trainer.js';
+
+export function startTypingInput(): void {
 	// input key listener
 	input.addEventListener('keydown', (e)=> {
 

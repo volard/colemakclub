@@ -50,7 +50,7 @@ const clickSounds: ClickSoundBank[] = [
 	},
 ];
 
-function playClickSound(): void {
+export function playClickSound(): void {
 	if (!state.playSoundOnClick) return;
 
 	const rand = Math.floor(Math.random() * clickSounds.length);
@@ -64,8 +64,9 @@ function playClickSound(): void {
 	randomSound.sounds[randomSound.counter].play();
 }
 
-function playErrorSound(): void {
+export function playErrorSound(): void {
 	if (!state.playSoundOnError) return;
 	errorSound.currentTime = 0;
 	errorSound.play();
 }
+import { state } from '../session/state.js';

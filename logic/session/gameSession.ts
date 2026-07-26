@@ -1,7 +1,22 @@
+import { levelDictionaries } from '../data/layoutData.js';
+import { inputNumber } from '../dom/dom.js';
+import {
+	accuracyText,
+	input,
+	promptElement,
+	resetButton,
+	testResults,
+	timeLimitModeInput,
+	wpmText,
+} from '../dom/elements.js';
+import { state } from './state.js';
+import { addLineToPrompt } from './promptRenderer.js';
+import { resetTimeText, updateScoreText } from './trainer.js';
+
 // resets everything to the beginning of game state. Run when the reset
 // button is called or when a level is changed
 // Set a new promptElement word and change variable text
-function reset(): void {
+export function reset(): void {
 
 	state.deleteFirstLine		= false; // make this true every time we finish typing a line
 	state.deleteLatestWord    = false;
@@ -84,7 +99,7 @@ function reset(): void {
 }
 
 // returns true if the letters typed SO FAR are correct
-function checkAnswerToIndex(): boolean {
+export function checkAnswerToIndex(): boolean {
 	// user input
 	let inputVal = input.value;
 
@@ -93,7 +108,7 @@ function checkAnswerToIndex(): boolean {
 	return inputVal.slice(0,state.letterIndex) == state.correctAnswer.slice(0,state.letterIndex);
 }
 
-function checkAnswer(): boolean {
+export function checkAnswer(): boolean {
 	// console.log('correct answer: ' + state.correctAnswer);
 	// user input
 	let inputVal = input.value;
@@ -101,7 +116,7 @@ function checkAnswer(): boolean {
 	return inputVal == state.correctAnswer;
 }
 
-function endGame(): void {
+export function endGame(): void {
 	// erase promptElement
 	promptElement.classList.toggle('noDisplay');
 

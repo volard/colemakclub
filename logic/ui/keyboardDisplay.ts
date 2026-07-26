@@ -1,4 +1,17 @@
-function updateCheatsheetVisibility(): void {
+import { layoutMaps, levelDictionaries } from '../data/layoutData.js';
+import { qs, qsa } from '../dom/dom.js';
+import { ansiDivs, isoDivs, orthoDivs } from '../dom/keyboardDivs.js';
+import {
+	customInput,
+	customUIKeyInput,
+	keyboardDisplayToggle,
+	openUIButton,
+	showCheatsheetButton,
+} from '../dom/elements.js';
+import { state } from '../session/state.js';
+import { startCustomKeyboardEditing } from './customLayoutEditor.js';
+
+export function updateCheatsheetVisibility(): void {
 	if(state.showCheatsheet){
 		qs('.cheatsheet').classList.remove('noDisplay');
 		keyboardDisplayToggle.innerText = 'Hide Keyboard';
@@ -11,7 +24,7 @@ function updateCheatsheetVisibility(): void {
 	showCheatsheetButton.checked = state.showCheatsheet;
 }
 
-function updateLayoutUI(): void {
+export function updateLayoutUI(): void {
 	switch (state.currentKeyboard) {
 		case 'ansi':
 			qs('.cheatsheet').innerHTML = ansiDivs;
@@ -125,7 +138,7 @@ function updateLayoutUI(): void {
 	}
 }
 
-function updateCheatsheetStyling(level: number): void {
+export function updateCheatsheetStyling(level: number): void {
 	let allKeys = qsa('.key');
 	for(let n of allKeys) {
 		n.classList.add('inactive');

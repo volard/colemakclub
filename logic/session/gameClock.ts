@@ -1,4 +1,9 @@
-function startGameClock(): void {
+import { input } from '../dom/elements.js';
+import { state } from './state.js';
+import { endGame } from './gameSession.js';
+import { resetTimeText } from './trainer.js';
+
+export function startGameClock(): void {
 	setInterval(()=> {
 		if(state.gameOn) {
 			if(!state.timeLimitMode){

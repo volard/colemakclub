@@ -1,10 +1,17 @@
+import { levelDictionaries } from '../data/layoutData.js';
+import { sentence } from '../data/wordData.js';
+import { input, promptElement, scoreText, timeText, buttons } from '../dom/elements.js';
+import { state } from './state.js';
+import { addLineToPrompt } from './promptRenderer.js';
+import { contains, generateList, getPosition, wordLists } from './wordList.js';
+
 // generates a single line to be appended to the answer array
 // if a line with a maximum number of words is desired, pass it in as a parameter
 function getPromptElement(): HTMLElement {
 	return promptElement as unknown as HTMLElement;
 }
 
-function generateLine(maxWords: number): string {
+export function generateLine(maxWords: number): string {
 	let str = '';
 
 	if(state.fullSentenceMode) {
@@ -160,7 +167,7 @@ function containsUpperCase(word: string): boolean {
 }
 
 // set the word list for each level
-function createTestSets(): void {
+export function createTestSets(): void {
 	let objKeys = Object.keys(wordLists); // the level keys of each of the wordLists
 	let includedLetters = state.punctuation; // the list of letters to be included in each level
 
@@ -188,7 +195,7 @@ function createTestSets(): void {
 
 // updates the correct answer and manipulates the dom
 // called every time a correct word is typed
-function handleCorrectWord(): void {
+export function handleCorrectWord(): void {
 	let promptElement = getPromptElement();
 
 	// make sure no 'incorrect' styling still exists
@@ -240,17 +247,17 @@ function handleCorrectWord(): void {
 
 // updates the numerator and denominator of the scoretext on
 // the document
-function updateScoreText(): void {
+export function updateScoreText(): void {
 	scoreText.innerHTML = ++state.score + "/" + state.scoreMax;
 }
 
-function resetTimeText(): void {
+export function resetTimeText(): void {
 	timeText.innerHTML = state.minutes + 'm :' + state.seconds + ' s';
 }
 
 // removes currentLevel styles from all buttons. Use every time the
 // level is changed
-function clearCurrentLevelStyle(): void {
+export function clearCurrentLevelStyle(): void {
 	for(let button of buttons) {
 		button.classList.remove('currentLevel');
 	}

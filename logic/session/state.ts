@@ -1,8 +1,10 @@
-type KeyboardType = 'ansi' | 'iso' | 'ortho';
-type CustomKeyboardState = Record<string, unknown>;
-type CustomLevelsState = Record<string, string>;
+import { layoutMaps, levelDictionaries, type LayoutMap, type LevelDictionary } from '../data/layoutData.js';
 
-interface AppState {
+export type KeyboardType = 'ansi' | 'iso' | 'ortho';
+export type CustomKeyboardState = Record<string, unknown>;
+export type CustomLevelsState = Record<string, string>;
+
+export interface AppState {
 	promptOffset: number;
 	score: number;
 	scoreMax: number;
@@ -45,39 +47,39 @@ interface AppState {
 	initialCustomLevelsState: CustomLevelsState;
 }
 
-function readBooleanSetting(key: string, defaultValue: boolean): boolean {
+export function readBooleanSetting(key: string, defaultValue: boolean): boolean {
 	let value = localStorage.getItem(key);
 	return value === null ? defaultValue : value === 'true';
 }
 
-function writeBooleanSetting(key: string, value: boolean): void {
+export function writeBooleanSetting(key: string, value: boolean): void {
 	localStorage.setItem(key, String(value));
 }
 
-function readNumberSetting(key: string, defaultValue: number): number {
+export function readNumberSetting(key: string, defaultValue: number): number {
 	let value = Number(localStorage.getItem(key));
 	return Number.isFinite(value) && value > 0 ? value : defaultValue;
 }
 
-function readLayoutSetting(): string {
+export function readLayoutSetting(): string {
 	let value = localStorage.getItem('currentLayout') || 'colemak';
 	return parseLayoutName(value);
 }
 
-function parseLayoutName(value: string): string {
+export function parseLayoutName(value: string): string {
 	return layoutMaps[value] ? value : 'colemak';
 }
 
-function readKeyboardSetting(): KeyboardType {
+export function readKeyboardSetting(): KeyboardType {
 	let value = localStorage.getItem('currentKeyboard');
 	return parseKeyboardType(value);
 }
 
-function parseKeyboardType(value: string | null): KeyboardType {
+export function parseKeyboardType(value: string | null): KeyboardType {
 	return value == 'iso' || value == 'ortho' || value == 'ansi' ? value : 'ansi';
 }
 
-function createInitialState(): AppState {
+export function createInitialState(): AppState {
 	let currentLayout = readLayoutSetting();
 	return {
 		promptOffset: 0,
@@ -123,4 +125,4 @@ function createInitialState(): AppState {
 	};
 }
 
-var state = createInitialState();
+export var state = createInitialState();

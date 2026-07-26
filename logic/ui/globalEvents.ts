@@ -1,4 +1,8 @@
-function startGlobalEvents(): void {
+import { resetButton } from '../dom/elements.js';
+import { reset } from '../session/gameSession.js';
+import { closeMenu } from './preferences.js';
+
+export function startGlobalEvents(): void {
 	// general click listener
 	document.addEventListener('click', function (e) {
 		let target = e.target as Element;

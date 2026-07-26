@@ -1,3 +1,11 @@
+import { layoutMaps, levelDictionaries } from '../data/layoutData.js';
+import { qs, qsa } from '../dom/dom.js';
+import { customInput, customUIKeyInput, discardButton, openUIButton, saveButton } from '../dom/elements.js';
+import { init } from '../app.js';
+import { isSpecialKey } from '../session/specialKeys.js';
+import { state } from '../session/state.js';
+import { updateCheatsheetStyling } from './keyboardDisplay.js';
+
 // listener for custom layout ui open button
 openUIButton.addEventListener('click', ()=> {
 	startCustomKeyboardEditing();
@@ -5,7 +13,7 @@ openUIButton.addEventListener('click', ()=> {
 
 // called whenever a user opens the custom editor. Sets correct displays and saves an initial state
 // of the keyboard to refer back to if the user wants to discard changes
-function startCustomKeyboardEditing() {
+export function startCustomKeyboardEditing() {
 	state.initialCustomKeyboardState = Object.assign({}, layoutMaps['custom']);
 	state.initialCustomLevelsState = Object.assign({}, levelDictionaries['custom']);
 	// customInput.style.display = 'flex';
@@ -274,7 +282,7 @@ function switchSelectedInputKey(direction) {
 }
 
 // remove 'selectedInputKey' from any keys previously clicked
-function clearSelectedInput() {
+export function clearSelectedInput() {
 	let k = qs('.selectedInputKey');
 	if(k){
 		k.classList.remove('selectedInputKey');

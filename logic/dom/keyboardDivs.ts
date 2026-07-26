@@ -1,4 +1,4 @@
-var ansiDivs = `
+export var ansiDivs = `
 	<div class=row>
 		<div class="key" id='Backquote'><span class="letter"></span></div>
 		<div class="key" id='Digit1'><span class="letter"></span></div>
@@ -72,7 +72,7 @@ var ansiDivs = `
 	</div>
 `;
 
-var isoDivs = `
+export var isoDivs = `
 	<div class=row>
 		<div class="key" id='Backquote'><span class="letter"></span></div>
 		<div class="key" id='Digit1'><span class="letter"></span></div>
@@ -151,7 +151,7 @@ var isoDivs = `
 	</div>
 `;
 
-var orthoDivs = `
+export var orthoDivs = `
 	<div class=row>
 		<div class="twou"><span class="letter"></span></div>
 		<div class="key" id='KeyQ'><span class="letter"></span></div>
@@ -214,7 +214,7 @@ var orthoDivs = `
 	</div>
 `;
 
-var customLayout = `
+export var customLayout = `
 	<div class=row>
 		<div class="cKey rowStart" id='customBackquote'><span class="letter"></span></div>
 		<div class="cKey" id='customDigit1'><span class="letter"></span></div>

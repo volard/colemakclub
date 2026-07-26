@@ -1,3 +1,33 @@
+import { customLayout } from './dom/keyboardDivs.js';
+import {
+	capitalLettersAllowed,
+	customInput,
+	fullSentenceModeToggle,
+	inputKeyboard,
+	keyboard,
+	layout,
+	mappingStatusButton,
+	mappingStatusText,
+	playSoundOnClickButton,
+	playSoundOnErrorButton,
+	punctuationModeButton,
+	requireBackspaceCorrectionToggle,
+	showCheatsheetButton,
+	timeLimitModeButton,
+	wordLimitModeButton,
+	wordLimitModeInput,
+	wordScrollingModeButton,
+} from './dom/elements.js';
+import { state } from './session/state.js';
+import { createTestSets } from './session/trainer.js';
+import { reset } from './session/gameSession.js';
+import { startGameClock } from './session/gameClock.js';
+import { startTypingInput } from './session/typingInput.js';
+import { switchLevel } from './ui/layoutSelection.js';
+import { openMenu, toggleFullSentenceModeUI, toggleTimeLimitModeUI, toggleWordScrollingModeUI } from './ui/preferences.js';
+import { updateCheatsheetStyling, updateCheatsheetVisibility, updateLayoutUI } from './ui/keyboardDisplay.js';
+import { startGlobalEvents } from './ui/globalEvents.js';
+
 start();
 init();
 
@@ -60,7 +90,7 @@ function start() {
 // some of the stuff in this function should probably be put into reset and we should examine when reset is called
 // the rest should be in start(), which works like an actual init function should
 // RENAME AND REFACTOR THIS PLEASE
-function init() {
+export function init() {
 	createTestSets();
 	reset();
 	updateCheatsheetStyling(state.currentLevel);
