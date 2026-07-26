@@ -19,6 +19,17 @@ data/words/my-layout.json
 Use `data/layouts/armenian-eastern.json` and
 `data/words/armenian-eastern.json` as working examples.
 
+You can also create a layout in the browser:
+
+1. Select `Custom`.
+2. Open the custom layout editor.
+3. Build or import a layout.
+4. Use `Export JSON`.
+5. Add that exported JSON under `data/layouts/` in a pull request.
+
+Imported custom layouts are saved in browser local storage after import or
+after pressing `Save`.
+
 ## Layout Definition
 
 `data/layouts/*.json` contains:
