@@ -229,7 +229,7 @@ export function handleCorrectWord(): void {
 	const promptElement = getPromptElement();
 
 	// make sure no 'incorrect' styling still exists
-	(input as HTMLElement).style.color = "black";
+	(input as HTMLElement).style.color = "var(--color-ink)";
 
 	//remove the first word from the answer string
 	state.answerWordArray.shift();

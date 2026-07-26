@@ -80,6 +80,9 @@ export function startTypingInput(): void {
 				// end game if score == scoreMax
 				if (state.score >= state.scoreMax) {
 					endGame();
+					input.value = "";
+					state.letterIndex = 0;
+					return;
 				}
 
 				// clear input field
@@ -131,7 +134,7 @@ export function startTypingInput(): void {
 		// check if answer is correct and apply the correct styling.
 		// Also increment 'errors' or 'correct'
 		if (checkAnswerToIndex()) {
-			input.style.color = "black";
+			input.style.color = "var(--color-ink)";
 			// no points awarded for backspace
 			if (e.keyCode === 8) {
 				playClickSound();
