@@ -106,8 +106,6 @@ discardButton.addEventListener("click", () => {
 	loadCustomLayout(state.initialCustomKeyboardState);
 	loadCustomLevels(state.initialCustomLevelsState);
 
-	console.log(levelDictionaries.custom);
-
 	init();
 });
 
@@ -217,13 +215,10 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 	} else if (e.keyCode === 37) {
 		switchSelectedInputKey("left");
 	} else if (e.keyCode === 39) {
-		console.log("right");
 		switchSelectedInputKey("right");
 	} else if (e.keyCode === 38) {
-		console.log("up");
 		switchSelectedInputKey("up");
 	} else if (e.keyCode === 40) {
-		console.log("down");
 		switchSelectedInputKey("down");
 	}
 
@@ -249,7 +244,6 @@ function removeKeyFromLevels(k: Element): void {
 
 // sets the custom keyboard layout to be equal to the json parameter passed in
 function loadCustomLayout(newCustomLayout: LayoutMap): void {
-	console.log("new layout");
 	layoutMaps.custom = cloneLayoutMap(newCustomLayout);
 	state.keyboardMap = layoutMaps.custom;
 
@@ -292,7 +286,6 @@ function switchSelectedInputKey(direction: InputKeyDirection): void {
 		const currentKey = requireSelectedInputKey();
 		for (let i = 0; i < currentKey.parentElement.children.length; i++) {
 			if (currentKey.parentElement.children[i] === currentKey) {
-				console.log(`found! ${i}`);
 				keyPosition = i;
 				break;
 			}
@@ -306,7 +299,6 @@ function switchSelectedInputKey(direction: InputKeyDirection): void {
 		const currentKey = requireSelectedInputKey();
 		for (let i = 0; i < currentKey.parentElement.children.length; i++) {
 			if (currentKey.parentElement.children[i] === currentKey) {
-				console.log(`found! ${i}`);
 				keyPosition = i;
 				break;
 			}
@@ -344,7 +336,6 @@ export function clearSelectedInput(): void {
 	if (k) {
 		k.classList.remove("selectedInputKey");
 		keyLabel(k).classList.remove("pulse");
-		console.log(keyLabel(k).innerHTML);
 		if (keyLabel(k).innerHTML === "_") {
 			keyLabel(k).innerHTML = "";
 		}
