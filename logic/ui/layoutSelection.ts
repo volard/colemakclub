@@ -68,7 +68,7 @@ export function switchLevel(lev: number) {
 	// clear highlighted buttons
 	clearCurrentLevelStyle();
 	// console.log('.lvl'+lev);
-	qs(".lvl" + lev).classList.add("currentLevel");
+	qs(`.lvl${lev}`).classList.add("currentLevel");
 
 	// set full sentence mode to true
 	if (lev == 8) {

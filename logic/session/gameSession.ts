@@ -51,7 +51,7 @@ export function reset(): void {
 	state.score = -1;
 
 	state.requiredLetters = (
-		levelDictionaries[state.currentLayout]["lvl" + state.currentLevel] +
+		levelDictionaries[state.currentLayout][`lvl${state.currentLevel}`] +
 		state.punctuation
 	).split("");
 
@@ -147,7 +147,7 @@ export function endGame(): void {
 		"Accuracy: " +
 		((100 * state.correct) / (state.correct + state.errors)).toFixed(2) +
 		"%";
-	wpmText.innerHTML = "WPM: " + wpm;
+	wpmText.innerHTML = `WPM: ${wpm}`;
 	// make accuracy visible
 	testResults.classList.toggle("transparent");
 

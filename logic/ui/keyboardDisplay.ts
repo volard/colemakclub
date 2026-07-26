@@ -122,9 +122,9 @@ export function updateLayoutUI(): void {
 
 	for (let i = 1; i <= 6; i++) {
 		if (state.currentLayout == "tarmak" || state.currentLayout == "tarmakdh") {
-			qs(".lvl" + i).innerHTML = "Step " + (i - 1);
+			qs(`.lvl${i}`).innerHTML = `Step ${i - 1}`;
 		} else {
-			qs(".lvl" + i).innerHTML = "Level " + i;
+			qs(`.lvl${i}`).innerHTML = `Level ${i}`;
 		}
 	}
 

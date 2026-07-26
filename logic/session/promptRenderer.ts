@@ -11,7 +11,7 @@ export function removeLatestPromptWord(): void {
 		promptElement.removeChild(firstPromptLine);
 	}
 	state.promptOffset = 0;
-	promptElement.style.left = "-" + state.promptOffset + "px";
+	promptElement.style.left = `-${state.promptOffset}px`;
 	state.deleteLatestWord = false;
 }
 
@@ -31,7 +31,7 @@ export function convertLineToHTML(letters: string): string {
 	let promptString = "";
 
 	promptString =
-		"<span class='line'><span class='word' id='id" + state.idCount + "'>";
+		`<span class='line'><span class='word' id='id${state.idCount}'>`;
 	// loop through all letters in promptElement
 	for (let i = 0; i <= letters.length; i++) {
 		//console.log(letters[i]);
@@ -45,9 +45,9 @@ export function convertLineToHTML(letters: string): string {
 			//console.log('new word');
 			state.idCount++;
 			promptString += " </span>";
-			promptString += "<span class='word' id='id" + state.idCount + "'>";
+			promptString += `<span class='word' id='id${state.idCount}'>`;
 		} else {
-			promptString += `<span>` + letters[i] + `</span>`;
+			promptString += `<span>${letters[i]}</span>`;
 		}
 	}
 	return promptString;

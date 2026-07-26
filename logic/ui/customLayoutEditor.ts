@@ -260,7 +260,7 @@ function switchSelectedInputKey(direction) {
 		const currentKey = qs(".selectedInputKey");
 		for (let i = 0; i < currentKey.parentElement.children.length; i++) {
 			if (currentKey.parentElement.children[i] == currentKey) {
-				console.log("found! " + i);
+				console.log(`found! ${i}`);
 				keyPosition = i;
 				break;
 			}
@@ -274,7 +274,7 @@ function switchSelectedInputKey(direction) {
 		const currentKey = qs(".selectedInputKey");
 		for (let i = 0; i < currentKey.parentElement.children.length; i++) {
 			if (currentKey.parentElement.children[i] == currentKey) {
-				console.log("found! " + i);
+				console.log(`found! ${i}`);
 				keyPosition = i;
 				break;
 			}

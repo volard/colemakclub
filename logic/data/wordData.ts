@@ -9786,7 +9786,7 @@ export var wordSources = {
 		words: masterList,
 	},
 	armenian: {
-		alphabet: armenianAlphabet + "',.-՞՝՜:«»",
+		alphabet: `${armenianAlphabet}',.-՞՝՜:«»`,
 		words: armenianMasterList,
 	},
 };

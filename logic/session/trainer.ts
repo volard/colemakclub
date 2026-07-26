@@ -56,9 +56,9 @@ export function generateLine(maxWords: number): string {
 		return str;
 	}
 
-	if (wordLists["lvl" + state.currentLevel].length > 0) {
+	if (wordLists[`lvl${state.currentLevel}`].length > 0) {
 		const startingLetters =
-			levelDictionaries[state.currentLayout]["lvl" + state.currentLevel] +
+			levelDictionaries[state.currentLayout][`lvl${state.currentLevel}`] +
 			state.punctuation;
 
 		//requiredLetters = startingLetters.split('');
@@ -75,15 +75,15 @@ export function generateLine(maxWords: number): string {
 			}
 
 			const rand = Math.floor(
-				Math.random() * wordLists["lvl" + state.currentLevel].length,
+				Math.random() * wordLists[`lvl${state.currentLevel}`].length,
 			);
-			let wordToAdd = wordLists["lvl" + state.currentLevel][rand];
+			let wordToAdd = wordLists[`lvl${state.currentLevel}`][rand];
 
 			//console.log('in circuit ' + circuitBreaker);
 			if (circuitBreaker > 12000) {
 				if (circuitBreaker > 30000) {
 					str +=
-						levelDictionaries[state.currentLayout]["lvl" + state.currentLevel] +
+						levelDictionaries[state.currentLayout][`lvl${state.currentLevel}`] +
 						" ";
 					i += wordToAdd.length;
 					wordsCreated++;
@@ -103,7 +103,7 @@ export function generateLine(maxWords: number): string {
 				// throw out the word and try again
 			} else {
 				// if last word of the line, don't add a space
-				str += wordToAdd + " ";
+				str += `${wordToAdd} `;
 				i += wordToAdd.length;
 				wordsCreated++;
 
@@ -120,7 +120,7 @@ export function generateLine(maxWords: number): string {
 			if (circuitBreaker > 7000) {
 				// console.log('couldnt find word with ' + requiredLetters);
 				wordToAdd = randomLetterJumble();
-				str += wordToAdd + " ";
+				str += `${wordToAdd} `;
 				i += wordToAdd.length;
 				wordsCreated++;
 				state.requiredLetters = startingLetters.split("");
@@ -131,16 +131,16 @@ export function generateLine(maxWords: number): string {
 		// current list of required letters
 		let wordsCreated = 0;
 		if (
-			levelDictionaries[state.currentLayout]["lvl" + state.currentLevel]
+			levelDictionaries[state.currentLayout][`lvl${state.currentLevel}`]
 				.length == 0
 		) {
 			str = "";
 		} else {
 			for (let i = 0; i < state.lineLength; ) {
 				const wordToAdd = randomLetterJumble();
-				str += wordToAdd + " ";
+				str += `${wordToAdd} `;
 				i += wordToAdd.length;
-				console.log("i: " + i);
+				console.log(`i: ${i}`);
 				wordsCreated++;
 				if (wordsCreated >= maxWords) {
 					break;
@@ -161,11 +161,11 @@ function randomLetterJumble(): string {
 	for (let i = 0; i < randWordLength; i++) {
 		const rand = Math.floor(
 			Math.random() *
-				levelDictionaries[state.currentLayout]["lvl" + state.currentLevel]
+				levelDictionaries[state.currentLayout][`lvl${state.currentLevel}`]
 					.length,
 		);
 		jumble +=
-			levelDictionaries[state.currentLayout]["lvl" + state.currentLevel][rand];
+			levelDictionaries[state.currentLayout][`lvl${state.currentLevel}`][rand];
 	}
 
 	return jumble;
@@ -211,7 +211,7 @@ export function createTestSets(): void {
 		// a key. Instead, this level should be the same as the previous, just with every letter required
 		if (state.currentLayout != "custom" || i != 6) {
 			requiredLetters =
-				levelDictionaries[state.currentLayout]["lvl" + (i + 1)] +
+				levelDictionaries[state.currentLayout][`lvl${i + 1}`] +
 				state.punctuation;
 			includedLetters += state.letterDictionary[objKeys[i]];
 		} else {
@@ -240,7 +240,7 @@ export function handleCorrectWord(): void {
 		promptElement.children[0].children.length - 1 == 0 ||
 		state.wordIndex >= promptElement.children[0].children.length - 1
 	) {
-		console.log("new line " + promptElement);
+		console.log(`new line ${promptElement}`);
 		state.lineIndex++;
 
 		// when we reach the end of a line, generate a new one IF
@@ -265,7 +265,7 @@ export function handleCorrectWord(): void {
 			promptElement.children[0].children[0] as HTMLElement
 		).offsetWidth;
 		// move promptElement left
-		promptElement.style.left = "-" + state.promptOffset + "px";
+		promptElement.style.left = `-${state.promptOffset}px`;
 		// make already typed words transparent
 		(promptElement.children[0].firstChild as HTMLElement).style.opacity = "0";
 	} else {
@@ -281,11 +281,11 @@ export function handleCorrectWord(): void {
 // updates the numerator and denominator of the scoretext on
 // the document
 export function updateScoreText(): void {
-	scoreText.innerHTML = ++state.score + "/" + state.scoreMax;
+	scoreText.innerHTML = `${++state.score}/${state.scoreMax}`;
 }
 
 export function resetTimeText(): void {
-	timeText.innerHTML = state.minutes + "m :" + state.seconds + " s";
+	timeText.innerHTML = `${state.minutes}m :${state.seconds} s`;
 }
 
 // removes currentLevel styles from all buttons. Use every time the
