@@ -1,0 +1,48 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "Colemak Club Layout Definition",
+	"type": "object",
+	"additionalProperties": false,
+	"required": ["id", "name", "alphabet", "levels", "layout", "shiftLayer"],
+	"properties": {
+		"id": {
+			"type": "string",
+			"pattern": "^[a-z0-9][a-z0-9-]*$"
+		},
+		"name": {
+			"type": "string",
+			"minLength": 1
+		},
+		"alphabet": {
+			"type": "string",
+			"minLength": 1
+		},
+		"levels": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "string"
+			},
+			"required": ["lvl1", "lvl2", "lvl3", "lvl4", "lvl5", "lvl6", "lvl7"]
+		},
+		"layout": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "string"
+			},
+			"minProperties": 1
+		},
+		"shiftLayer": {
+			"oneOf": [
+				{
+					"const": "default"
+				},
+				{
+					"type": "object",
+					"additionalProperties": {
+						"type": "string"
+					}
+				}
+			]
+		}
+	}
+}

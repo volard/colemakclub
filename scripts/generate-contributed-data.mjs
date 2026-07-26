@@ -6,6 +6,7 @@ const repoRoot = path.resolve(
 	path.dirname(fileURLToPath(import.meta.url)),
 	"..",
 );
+const shouldWrite = !process.argv.includes("--check");
 const layoutDir = path.join(repoRoot, "data", "layouts");
 const wordDir = path.join(repoRoot, "data", "words");
 const outputFile = path.join(
@@ -35,6 +36,15 @@ function assertString(value, fieldName, filename) {
 	}
 }
 
+function assertId(value, filename) {
+	assertString(value, "id", filename);
+	if (!/^[a-z0-9][a-z0-9-]*$/.test(value)) {
+		throw new Error(
+			`${filename}: id must use lowercase letters, digits, and hyphens`,
+		);
+	}
+}
+
 function assertStringRecord(value, fieldName, filename) {
 	if (!value || typeof value !== "object" || Array.isArray(value)) {
 		throw new Error(`${filename}: ${fieldName} must be an object`);
@@ -57,11 +67,21 @@ function assertWords(value, filename) {
 	}
 }
 
+function assertLevels(value, filename) {
+	assertStringRecord(value, "levels", filename);
+	for (let level = 1; level <= 7; level++) {
+		const levelName = `lvl${level}`;
+		if (typeof value[levelName] !== "string") {
+			throw new Error(`${filename}: levels.${levelName} must be a string`);
+		}
+	}
+}
+
 function validateLayoutDefinition({ filename, data }) {
-	assertString(data.id, "id", filename);
+	assertId(data.id, filename);
 	assertString(data.name, "name", filename);
 	assertString(data.alphabet, "alphabet", filename);
-	assertStringRecord(data.levels, "levels", filename);
+	assertLevels(data.levels, filename);
 	assertStringRecord(data.layout, "layout", filename);
 
 	if (
@@ -81,9 +101,23 @@ function validateLayoutDefinition({ filename, data }) {
 }
 
 function validateWordDefinition({ filename, data }) {
-	assertString(data.id, "id", filename);
+	assertId(data.id, filename);
 	assertString(data.alphabetExtras, "alphabetExtras", filename);
 	assertWords(data.words, filename);
+}
+
+function assertUniqueIds(definitions, definitionType) {
+	const filenamesById = new Map();
+	for (const { filename, data } of definitions) {
+		const existingFilename = filenamesById.get(data.id);
+		if (existingFilename) {
+			throw new Error(
+				`${filename}: duplicate ${definitionType} id "${data.id}" also used by ${existingFilename}`,
+			);
+		}
+
+		filenamesById.set(data.id, filename);
+	}
 }
 
 function propertyName(key) {
@@ -128,6 +162,8 @@ const wordDefinitions = await readJsonFiles(wordDir);
 
 layoutDefinitions.forEach(validateLayoutDefinition);
 wordDefinitions.forEach(validateWordDefinition);
+assertUniqueIds(layoutDefinitions, "layout");
+assertUniqueIds(wordDefinitions, "words");
 
 const alphabets = Object.fromEntries(
 	layoutDefinitions.map(({ data }) => [data.id, data.alphabet]),
@@ -178,4 +214,6 @@ export const contributedWordSources: Record<string, ContributedWordSource> = ${t
 `;
 
 await mkdir(path.dirname(outputFile), { recursive: true });
-await writeFile(outputFile, output);
+if (shouldWrite) {
+	await writeFile(outputFile, output);
+}
