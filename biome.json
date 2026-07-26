@@ -22,8 +22,7 @@
 				"useLiteralKeys": "off"
 			},
 			"suspicious": {
-				"noDuplicateProperties": "off",
-				"noExplicitAny": "off"
+				"noDuplicateProperties": "off"
 			}
 		}
 	}

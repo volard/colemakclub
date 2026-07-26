@@ -1,4 +1,9 @@
-import { layoutMaps, levelDictionaries } from "../data/layoutData.js";
+import {
+	getKeyLetter,
+	getShiftDisplayLetter,
+	layoutMaps,
+	levelDictionaries,
+} from "../data/layoutData.js";
 import { qs, qsa } from "../dom/dom.js";
 import { ansiDivs, isoDivs, orthoDivs } from "../dom/keyboardDivs.js";
 import {
@@ -155,14 +160,8 @@ export function updateCheatsheetStyling(level: number): void {
 			state.currentLayout === "armenian" && level < 7;
 
 		for (let i = 0; i < level; i++) {
-			const letter = state.keyboardMap[n.id];
-			let shiftLetter = "";
-			if (
-				state.keyboardMap.shiftLayer !== "default" &&
-				state.keyboardMap.shiftLayer[n.id]
-			) {
-				shiftLetter = state.keyboardMap.shiftLayer[n.id];
-			}
+			const letter = getKeyLetter(state.keyboardMap, n.id);
+			const shiftLetter = getShiftDisplayLetter(state.keyboardMap, n.id);
 
 			const lettersToCheck =
 				state.letterDictionary[objKeys[i]] + state.punctuation;

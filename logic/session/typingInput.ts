@@ -1,3 +1,4 @@
+import { getKeyLetter, getShiftInputLetter } from "../data/layoutData.js";
 import { styleElement } from "../dom/dom.js";
 import { input, promptElement } from "../dom/elements.js";
 import { playClickSound, playErrorSound } from "../ui/sound.js";
@@ -33,17 +34,9 @@ export function startTypingInput(): void {
 		if (localStorage.getItem("keyRemapping") === "true") {
 			if (char in state.keyboardMap && state.gameOn) {
 				if (!e.shiftKey) {
-					input.value += state.keyboardMap[char];
+					input.value += getKeyLetter(state.keyboardMap, char);
 				} else {
-					// if shift key is pressed, get final input from
-					// keymap shift layer. If shiftlayer doesn't exist
-					// use a simple toUpperCase
-					if (state.keyboardMap.shiftLayer === "default") {
-						input.value += state.keyboardMap[char].toUpperCase();
-					} else {
-						// get char from shiftLayer
-						input.value += state.keyboardMap.shiftLayer[char];
-					}
+					input.value += getShiftInputLetter(state.keyboardMap, char);
 				}
 			}
 		} else {

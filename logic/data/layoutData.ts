@@ -2,7 +2,45 @@ export var alphabet = "abcdefghijklmnopqrstuvwxyz";
 export var armenianAlphabet = "աբգդեզէըթժիլխծկհձղճմյնշոչպջռսվտրցւփքևօ";
 
 export type LevelDictionary = Record<string, string>;
-export type LayoutMap = Record<string, any>;
+export type ShiftLayer = "default" | Record<string, string>;
+export interface LayoutMap {
+	shiftLayer: ShiftLayer;
+	[key: string]: string | ShiftLayer;
+}
+
+export function getKeyLetter(layoutMap: LayoutMap, keyCode: string): string {
+	const value = layoutMap[keyCode];
+	return typeof value === "string" ? value : "";
+}
+
+export function getShiftInputLetter(
+	layoutMap: LayoutMap,
+	keyCode: string,
+): string {
+	if (layoutMap.shiftLayer === "default") {
+		return getKeyLetter(layoutMap, keyCode).toUpperCase();
+	}
+	return layoutMap.shiftLayer[keyCode] ?? "";
+}
+
+export function getShiftDisplayLetter(
+	layoutMap: LayoutMap,
+	keyCode: string,
+): string {
+	if (layoutMap.shiftLayer === "default") {
+		return "";
+	}
+	return layoutMap.shiftLayer[keyCode] ?? "";
+}
+
+export function getEditableShiftLayer(
+	layoutMap: LayoutMap,
+): Record<string, string> {
+	if (layoutMap.shiftLayer === "default") {
+		layoutMap.shiftLayer = {};
+	}
+	return layoutMap.shiftLayer;
+}
 
 export var levelDictionaries: Record<string, LevelDictionary> = {
 	azerty: {

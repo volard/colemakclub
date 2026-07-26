@@ -1,4 +1,9 @@
-import { layoutMaps, levelDictionaries } from "../data/layoutData.js";
+import {
+	getEditableShiftLayer,
+	getKeyLetter,
+	layoutMaps,
+	levelDictionaries,
+} from "../data/layoutData.js";
 import { qs, qsa } from "../dom/dom.js";
 import {
 	customInput,
@@ -152,7 +157,7 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 				layoutMaps.custom[keyCode] = e.key;
 			}
 
-			layoutMaps.custom.shiftLayer[keyCode] = e.key.toUpperCase();
+			getEditableShiftLayer(layoutMaps.custom)[keyCode] = e.key.toUpperCase();
 		}
 
 		//new levels data
@@ -172,7 +177,7 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 		// if backspace, remove letter from the ui element and the keyboard map
 		k.children[0].innerHTML = "_";
 		k.classList.remove("active");
-		layoutMaps.custom.shiftLayer[k.id] = " ";
+		getEditableShiftLayer(layoutMaps.custom)[k.id] = " ";
 
 		// remove deleted letter from keymapping and levels
 		if (k.id) {
@@ -226,15 +231,16 @@ function loadCustomLayout(newCustomLayout) {
 		// console.log(currentKeyName);
 
 		// if the value of the new layout key is not undefined, set it to the corresponding dom element
-		if (state.keyboardMap[currentKeyName]) {
+		const currentKeyLetter = getKeyLetter(state.keyboardMap, currentKeyName);
+		if (currentKeyLetter) {
 			// if key is blank, remove active styling
-			if (state.keyboardMap[currentKeyName] === " ") {
+			if (currentKeyLetter === " ") {
 				cKey.classList.remove("active");
 			}
 			cKey.innerHTML =
 				`
 				<span class='letter'>` +
-				state.keyboardMap[currentKeyName] +
+				currentKeyLetter +
 				`</span>
 			`;
 		}
