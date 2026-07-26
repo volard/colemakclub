@@ -7,7 +7,7 @@
 		"build:static": "mkdir -p dist/logic && cp index.html dist/ && cp -R img sound font dist/ && cp logic/*.css dist/logic/",
 		"build:ts": "tsc -p tsconfig.build.json",
 		"build": "npm run clean && npm run build:static && npm run build:ts",
-		"lint": "biome lint .",
+		"lint": "biome ci .",
 		"format": "biome format --write .",
 		"lint:fix": "biome check --write .",
 		"typecheck": "tsc --noEmit",
