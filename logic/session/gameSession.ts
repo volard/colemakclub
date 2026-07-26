@@ -61,7 +61,7 @@ export function reset(): void {
 		state.minutes = 0;
 		state.seconds = 0;
 	} else {
-		let timeLimitSeconds = inputNumber(timeLimitModeInput);
+		const timeLimitSeconds = inputNumber(timeLimitModeInput);
 		state.seconds = timeLimitSeconds%60;
 		state.minutes = Math.floor(timeLimitSeconds/60);
 	}
@@ -101,7 +101,7 @@ export function reset(): void {
 // returns true if the letters typed SO FAR are correct
 export function checkAnswerToIndex(): boolean {
 	// user input
-	let inputVal = input.value;
+	const inputVal = input.value;
 
 	// console.log('checking input ' +inputVal.slice(0,state.letterIndex) + "!");
 	// console.log(state.correctAnswer.slice(0,state.letterIndex)+ "!");
@@ -111,7 +111,7 @@ export function checkAnswerToIndex(): boolean {
 export function checkAnswer(): boolean {
 	// console.log('correct answer: ' + state.correctAnswer);
 	// user input
-	let inputVal = input.value;
+	const inputVal = input.value;
 
 	return inputVal == state.correctAnswer;
 }

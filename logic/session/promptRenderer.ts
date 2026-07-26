@@ -5,7 +5,7 @@ import { generateLine } from './trainer.js';
 export function removeLatestPromptWord(): void {
 	promptElement.classList.remove('smoothScroll');
 	// delete last line fromt promptElement and set the offset back to 0
-	let firstPromptLine = promptElement.firstChild as HTMLElement;
+	const firstPromptLine = promptElement.firstChild as HTMLElement;
 	firstPromptLine.removeChild(firstPromptLine.firstChild as ChildNode);
 	if(firstPromptLine.children.length == 0){
 		promptElement.removeChild(firstPromptLine);
@@ -17,7 +17,7 @@ export function removeLatestPromptWord(): void {
 
 // generates a new line, adds it to promptElement, and to state.answerWordArray
 export function addLineToPrompt(): void {
-	let lineToAdd = generateLine(state.scoreMax-state.score-state.answerWordArray.length-1);
+	const lineToAdd = generateLine(state.scoreMax-state.score-state.answerWordArray.length-1);
 	state.answerString += lineToAdd;
 	promptElement.innerHTML += convertLineToHTML(lineToAdd);
 	state.answerWordArray = state.answerWordArray.concat(lineToAdd.split(' '));

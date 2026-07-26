@@ -1,5 +1,5 @@
 export function qs<T extends Element = HTMLElement>(selector: string): T {
-	let element = document.querySelector<T>(selector);
+	const element = document.querySelector<T>(selector);
 	if(!element) {
 		throw new Error(`Missing required element: ${selector}`);
 	}

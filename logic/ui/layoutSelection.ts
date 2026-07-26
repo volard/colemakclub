@@ -25,10 +25,10 @@ keyboard.addEventListener('change', ()=> {
 });
 
 // add event listeners to level buttons
-for(let button of buttons) {
-	let b = button;
+for(const button of buttons) {
+	const b = button;
 	b.addEventListener('click', ()=> {
-		let levelText = b.innerHTML.replace(/ /,'').toLowerCase();
+		const levelText = b.innerHTML.replace(/ /,'').toLowerCase();
 		// int representation of level we are choosing
 		let lev = Number(levelText[levelText.length-1]);
 		if(state.currentLayout == 'tarmak' || state.currentLayout == 'tarmakdh') {

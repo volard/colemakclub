@@ -25,7 +25,7 @@ export function startTypingInput(): void {
 
 
 		// this is the actual character typed by the user
-		let char = e.code;
+		const char = e.code;
 
 		// prevent default char from being typed and replace new char from keyboard map
 		if (localStorage.getItem('keyRemapping') === 'true') {

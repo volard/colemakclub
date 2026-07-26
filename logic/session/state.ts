@@ -48,7 +48,7 @@ export interface AppState {
 }
 
 export function readBooleanSetting(key: string, defaultValue: boolean): boolean {
-	let value = localStorage.getItem(key);
+	const value = localStorage.getItem(key);
 	return value === null ? defaultValue : value === 'true';
 }
 
@@ -57,12 +57,12 @@ export function writeBooleanSetting(key: string, value: boolean): void {
 }
 
 export function readNumberSetting(key: string, defaultValue: number): number {
-	let value = Number(localStorage.getItem(key));
+	const value = Number(localStorage.getItem(key));
 	return Number.isFinite(value) && value > 0 ? value : defaultValue;
 }
 
 export function readLayoutSetting(): string {
-	let value = localStorage.getItem('currentLayout') || 'colemak';
+	const value = localStorage.getItem('currentLayout') || 'colemak';
 	return parseLayoutName(value);
 }
 
@@ -71,7 +71,7 @@ export function parseLayoutName(value: string): string {
 }
 
 export function readKeyboardSetting(): KeyboardType {
-	let value = localStorage.getItem('currentKeyboard');
+	const value = localStorage.getItem('currentKeyboard');
 	return parseKeyboardType(value);
 }
 
@@ -80,7 +80,7 @@ export function parseKeyboardType(value: string | null): KeyboardType {
 }
 
 export function createInitialState(): AppState {
-	let currentLayout = readLayoutSetting();
+	const currentLayout = readLayoutSetting();
 	return {
 		promptOffset: 0,
 		score: 0,

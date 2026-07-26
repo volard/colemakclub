@@ -18,7 +18,7 @@ export function startCustomKeyboardEditing() {
 	state.initialCustomLevelsState = Object.assign({}, levelDictionaries['custom']);
 	// customInput.style.display = 'flex';
 	customInput.style.transform = 'scaleX(1)';
-	let k = qs('.defaultSelectedKey');
+	const k = qs('.defaultSelectedKey');
 	selectInputKey(k);
 }
 
@@ -59,8 +59,8 @@ discardButton.addEventListener('click', ()=> {
 	init();
 });
 
-document.addEventListener('click', function (e) {
-	let target = e.target as Element;
+document.addEventListener('click', (e) => {
+	const target = e.target as Element;
 	let k = target.closest('.cKey');
 	if (k) {
 		// change focus to the customUIKeyInput field
@@ -94,8 +94,8 @@ document.addEventListener('click', function (e) {
 
 			// remove styling from all keys that don't correspond with selected level button
 			// add styling to keys that correspond with selected level button
-			let allCKeys = qsa('.cKey');
-			for(let n of allCKeys) {
+			const allCKeys = qsa('.cKey');
+			for(const n of allCKeys) {
 				if(n.children[0].innerHTML != '' &&
 				levelDictionaries['custom'][currentSelectedLevel.innerHTML].includes(n.children[0].innerHTML)) {
 					n.classList.add('active');
@@ -112,7 +112,7 @@ document.addEventListener('click', function (e) {
 // listener for custom input field. Updates on any input, clearing the current selected
 // input key, and setting the new value
 customUIKeyInput.addEventListener('keydown', (e)=> {
-	let k = qs('.selectedInputKey');
+	const k = qs('.selectedInputKey');
 
 	// if there was already a value for this key, remove it from all levels
 	if(k.children[0].innerHTML != '_') {
@@ -123,7 +123,7 @@ customUIKeyInput.addEventListener('keydown', (e)=> {
 	// if key entered is not shift, control, space, caps, enter, backspace, escape,
 	// or delete, left or right arrows, update dom element and key mapping value
 	if(!isSpecialKey(e) && e.keyCode != 46) {
-		let currentUILev = qs('.currentCustomUILevel').innerHTML;
+		const currentUILev = qs('.currentCustomUILevel').innerHTML;
 		k.children[0].innerHTML = e.key;
 
 		// // if we are not already on shift layer, add to dom element shift layer
@@ -188,9 +188,9 @@ customUIKeyInput.addEventListener('keydown', (e)=> {
 
 // given a key object, k, remove a value of the letter on k from all levels
 function removeKeyFromLevels(k) {
-	let lvls = Object.keys(levelDictionaries['custom']);
-	for(let lvl of lvls) {
-		let keyCode = k.id.toString().replace('custom','');
+	const lvls = Object.keys(levelDictionaries['custom']);
+	for(const lvl of lvls) {
+		const keyCode = k.id.toString().replace('custom','');
 		//console.log(levelDictionaries.custom.lvl[keyCode]);
 		// replace any instances of letter previously found on key
 		levelDictionaries['custom'][lvl] = levelDictionaries['custom'][lvl].replace(k.children[0].innerHTML, '');
@@ -205,10 +205,10 @@ function loadCustomLayout(newCustomLayout) {
 	layoutMaps.custom = Object.assign({},newCustomLayout);
 	state.keyboardMap = layoutMaps.custom;
 
-	let customKeys = qsa('.cKey');
+	const customKeys = qsa('.cKey');
 	// load letters onto the custom ui input keyboard
 	customKeys.forEach((cKey)=> {
-		let currentKeyName = cKey.id.substring(6);
+		const currentKeyName = cKey.id.substring(6);
 		// console.log(currentKeyName);
 
 		// if the value of the new layout key is not undefined, set it to the corresponding dom element
@@ -240,7 +240,7 @@ function switchSelectedInputKey(direction) {
 		k = qs('.selectedInputKey').previousElementSibling;
 	}else if(direction == 'up'){
 		let keyPosition;
-		let currentKey = qs('.selectedInputKey');
+		const currentKey = qs('.selectedInputKey');
 		for(let i = 0; i < currentKey.parentElement.children.length; i++) {
   			if (currentKey.parentElement.children[i] == currentKey) {
   				console.log('found! ' + i);
@@ -251,7 +251,7 @@ function switchSelectedInputKey(direction) {
 		k = qs('.selectedInputKey').parentElement.previousElementSibling.children[keyPosition];
 	}else if(direction == 'down'){
 		let keyPosition;
-		let currentKey = qs('.selectedInputKey');
+		const currentKey = qs('.selectedInputKey');
 		for(let i = 0; i < currentKey.parentElement.children.length; i++) {
   			if (currentKey.parentElement.children[i] == currentKey) {
   				console.log('found! ' + i);
@@ -283,7 +283,7 @@ function switchSelectedInputKey(direction) {
 
 // remove 'selectedInputKey' from any keys previously clicked
 export function clearSelectedInput() {
-	let k = qs('.selectedInputKey');
+	const k = qs('.selectedInputKey');
 	if(k){
 		k.classList.remove('selectedInputKey');
 		k.children[0].classList.remove('pulse');

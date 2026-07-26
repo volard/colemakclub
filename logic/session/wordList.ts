@@ -26,7 +26,7 @@ export function getPosition(target: string, subString: string, n: number): numbe
 
 export function contains(target: string, pattern: string[]): boolean {
 	let value = 0;
-	pattern.forEach(function(letter) {
+	pattern.forEach((letter) => {
 		value = value + Number(target.includes(letter));
 	});
 	return value >= 1;
@@ -34,7 +34,7 @@ export function contains(target: string, pattern: string[]): boolean {
 
 export function containsAll(target: string, pattern: string[]): boolean {
 	let value = 0;
-	pattern.forEach(function(letter) {
+	pattern.forEach((letter) => {
 		value = value + Number(target.includes(letter));
 	});
 	return value >= pattern.length;
@@ -45,11 +45,11 @@ export function clearLists(): void {
 }
 
 export function generateList(lettersToInclude: string, requiredLetters: string): string[] {
-	let sourceMap = wordSources as Record<string, WordSource>;
-	let wordSource = sourceMap[state.currentLayout] || sourceMap.default;
-	let alphabet = wordSource.alphabet;
-	let sourceList = wordSource.words;
-	let excludes: string[] = [];
+	const sourceMap = wordSources as Record<string, WordSource>;
+	const wordSource = sourceMap[state.currentLayout] || sourceMap.default;
+	const alphabet = wordSource.alphabet;
+	const sourceList = wordSource.words;
+	const excludes: string[] = [];
 
 	alphabet.split("").forEach((l) => {
 		if (!lettersToInclude.includes(l)) {
@@ -57,7 +57,7 @@ export function generateList(lettersToInclude: string, requiredLetters: string):
 		}
 	});
 
-	let wordList: string[] = [];
+	const wordList: string[] = [];
 
 	sourceList.forEach((word) => {
 		if (!contains(word.toLowerCase(), excludes) && contains(word, requiredLetters.split(''))) {

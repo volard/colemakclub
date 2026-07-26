@@ -16,7 +16,7 @@ export function generateLine(maxWords: number): string {
 
 	if(state.fullSentenceMode) {
 		// let rand = Math.floor(Math.random()*35);
-		let rand = 0;
+		const rand = 0;
 		if(state.sentenceStartIndex == -1) {
 			state.sentenceStartIndex = getPosition(sentence, '.', rand)+1;
 			state.sentenceEndIndex = sentence.substring(state.sentenceStartIndex + state.lineLength+2).indexOf(" ") +
@@ -37,7 +37,7 @@ export function generateLine(maxWords: number): string {
 
 
 	if(wordLists['lvl'+state.currentLevel].length > 0){
-		let startingLetters = levelDictionaries[state.currentLayout]['lvl'+state.currentLevel]+state.punctuation;
+		const startingLetters = levelDictionaries[state.currentLayout]['lvl'+state.currentLevel]+state.punctuation;
 
 		//requiredLetters = startingLetters.split('');
 
@@ -47,12 +47,12 @@ export function generateLine(maxWords: number): string {
 
 		let wordsCreated = 0;
 
-		for(let i = 0; i < state.lineLength; i = i) {
+		for(let i = 0; i < state.lineLength;) {
 			if(wordsCreated >= maxWords){
 				break;
 			}
 
-			let rand = Math.floor(Math.random()*wordLists['lvl'+state.currentLevel].length);
+			const rand = Math.floor(Math.random()*wordLists['lvl'+state.currentLevel].length);
 			let wordToAdd = wordLists['lvl'+state.currentLevel][rand];
 
 
@@ -105,15 +105,14 @@ export function generateLine(maxWords: number): string {
 			}
 		}
 	}else {
-		let startingLetters = levelDictionaries[state.currentLayout]['lvl'+state.currentLevel]+state.punctuation;
 		// if there are no words with the required letters, all words should be set to the
 		// current list of required letters
 		let wordsCreated = 0;
 		if(levelDictionaries[state.currentLayout]['lvl'+state.currentLevel].length == 0){
 			str = "";
 		}else {
-			for(let i = 0; i < state.lineLength; i = i) {
-				let wordToAdd = randomLetterJumble();
+			for(let i = 0; i < state.lineLength;) {
+				const wordToAdd = randomLetterJumble();
 				str+= wordToAdd+ ' ';
 				i+= wordToAdd.length;
 				console.log("i: " + i);
@@ -132,10 +131,10 @@ export function generateLine(maxWords: number): string {
 
 // creates a random jumble of letters to be used when no words are found for a target letter
 function randomLetterJumble(): string {
-	let randWordLength = Math.floor(Math.random()*5)+1;
+	const randWordLength = Math.floor(Math.random()*5)+1;
 	let jumble = "";
 	for(let i = 0; i < randWordLength; i++){
-		let rand = Math.floor(Math.random()*levelDictionaries[state.currentLayout]['lvl'+state.currentLevel].length);
+		const rand = Math.floor(Math.random()*levelDictionaries[state.currentLayout]['lvl'+state.currentLevel].length);
 		jumble+= levelDictionaries[state.currentLayout]['lvl'+state.currentLevel][rand];
 	}
 
@@ -168,7 +167,7 @@ function containsUpperCase(word: string): boolean {
 
 // set the word list for each level
 export function createTestSets(): void {
-	let objKeys = Object.keys(wordLists); // the level keys of each of the wordLists
+	const objKeys = Object.keys(wordLists); // the level keys of each of the wordLists
 	let includedLetters = state.punctuation; // the list of letters to be included in each level
 
 	// for each level, add new letters to the test set and create a new list
@@ -196,7 +195,7 @@ export function createTestSets(): void {
 // updates the correct answer and manipulates the dom
 // called every time a correct word is typed
 export function handleCorrectWord(): void {
-	let promptElement = getPromptElement();
+	const promptElement = getPromptElement();
 
 	// make sure no 'incorrect' styling still exists
 	(input as HTMLElement).style.color = 'black';
@@ -220,8 +219,6 @@ export function handleCorrectWord(): void {
 			state.wordIndex = -1;
 		}
 	}
-
-	let cur = document.querySelector('#id' + (state.score+1));
 
 	if(state.wordScrollingMode) {
 		state.deleteLatestWord = true;
@@ -258,7 +255,7 @@ export function resetTimeText(): void {
 // removes currentLevel styles from all buttons. Use every time the
 // level is changed
 export function clearCurrentLevelStyle(): void {
-	for(let button of buttons) {
+	for(const button of buttons) {
 		button.classList.remove('currentLevel');
 	}
 }

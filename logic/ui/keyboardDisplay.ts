@@ -139,8 +139,8 @@ export function updateLayoutUI(): void {
 }
 
 export function updateCheatsheetStyling(level: number): void {
-	let allKeys = qsa('.key');
-	for(let n of allKeys) {
+	const allKeys = qsa('.key');
+	for(const n of allKeys) {
 		n.classList.add('inactive');
 		n.classList.remove('active');
 		n.classList.remove('homeRow');
@@ -150,18 +150,18 @@ export function updateCheatsheetStyling(level: number): void {
 			<span class='letter'></span>
 		`
 
-		let objKeys = Object.keys(state.letterDictionary);
-		let showOnlyCurrentLevelKeys = state.currentLayout == 'armenian' && level < 7;
+		const objKeys = Object.keys(state.letterDictionary);
+		const showOnlyCurrentLevelKeys = state.currentLayout == 'armenian' && level < 7;
 
 		for(let i = 0; i < level; i++) {
-			let letter = state.keyboardMap[n.id];
+			const letter = state.keyboardMap[n.id];
 			let shiftLetter = "";
 			if(state.keyboardMap.shiftLayer != 'default' && state.keyboardMap.shiftLayer[n.id]) {
 				shiftLetter = state.keyboardMap.shiftLayer[n.id];
 			}
 
-			let lettersToCheck = state.letterDictionary[objKeys[i]]+state.punctuation;
-			let displayLetter = getDisplayLetter(letter, shiftLetter, lettersToCheck);
+			const lettersToCheck = state.letterDictionary[objKeys[i]]+state.punctuation;
+			const displayLetter = getDisplayLetter(letter, shiftLetter, lettersToCheck);
 
 			if(lettersToCheck.includes(letter) || lettersToCheck.includes(shiftLetter)){
 				if(showOnlyCurrentLevelKeys && i < level-1) {

@@ -7,10 +7,14 @@
 		"build:static": "mkdir -p dist/logic && cp index.html dist/ && cp -R img sound font dist/ && cp logic/*.css dist/logic/",
 		"build:ts": "tsc -p tsconfig.build.json",
 		"build": "npm run clean && npm run build:static && npm run build:ts",
+		"lint": "biome lint .",
+		"format": "biome format --write .",
+		"lint:fix": "biome check --write .",
 		"typecheck": "tsc --noEmit",
-		"check": "npm run typecheck && npm run build"
+		"check": "npm run typecheck && npm run lint && npm run build"
 	},
 	"devDependencies": {
+		"@biomejs/biome": "2.5.5",
 		"typescript": "^7.0.2"
 	}
 }

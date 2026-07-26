@@ -4,8 +4,8 @@ import { closeMenu } from './preferences.js';
 
 export function startGlobalEvents(): void {
 	// general click listener
-	document.addEventListener('click', function (e) {
-		let target = e.target as Element;
+	document.addEventListener('click', (e) => {
+		const target = e.target as Element;
 
 		// close preference menu if click is anywhere other than the preference menu
 		let k = target.closest('.preferenceMenu');

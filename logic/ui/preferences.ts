@@ -98,7 +98,7 @@ fullSentenceModeToggle.addEventListener('click', ()=> {
 
 // Toggle display of time limit mode input field
 export function toggleTimeLimitModeUI() {
-	let timeLimitSeconds = inputNumber(timeLimitModeInput);
+	const timeLimitSeconds = inputNumber(timeLimitModeInput);
 	state.seconds = timeLimitSeconds%60;
 	state.minutes = Math.floor(timeLimitSeconds/60);
 	scoreText.style.display = 'none';
