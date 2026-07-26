@@ -10,10 +10,7 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"preset": "recommended",
-			"suspicious": {
-				"noDuplicateProperties": "off"
-			}
+			"preset": "recommended"
 		}
 	}
 }

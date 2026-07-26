@@ -24,35 +24,14 @@
 }
 
 * {
-	-webkit-transition:
-		border-color 0.1s linear,
-		opacity 0.15s linear,
-		-webkit-transform 0.07s linear;
-	transition:
-		border-color 0.1s linear,
-		opacity 0.15s linear,
-		-webkit-transform 0.07s linear;
-	-o-transition:
-		border-color 0.1s linear,
-		opacity 0.15s linear,
-		transform 0.07s linear;
 	transition:
 		border-color 0.1s linear,
 		opacity 0.15s linear,
 		transform 0.07s linear;
-	transition:
-		border-color 0.1s linear,
-		opacity 0.15s linear,
-		transform 0.07s linear,
-		-webkit-transform 0.07s linear;
 }
 
 body {
-	display: -webkit-box;
-	display: -ms-flexbox;
 	display: flex;
-	-webkit-box-align: center;
-	-ms-flex-align: center;
 	align-items: center;
 
 	background-color: var(--background-color);
@@ -101,8 +80,6 @@ select {
 .preferenceButton:hover,
 .closePreferenceButton:hover {
 	opacity: 1;
-	-webkit-transform: scale(1.1);
-	-ms-transform: scale(1.1);
 	transform: scale(1.1);
 }
 
@@ -137,27 +114,14 @@ select {
 
 	border-left: 0.1vh solid var(--text-color);
 
-	-webkit-transition: right 0.08s linear;
-
-	-o-transition: right 0.08s linear;
-
 	transition: right 0.08s linear;
 }
 
 .preferenceMenu ul {
-	display: -webkit-box;
-	display: -ms-flexbox;
 	display: flex;
-	-webkit-box-orient: vertical;
-	-webkit-box-direction: normal;
-	-ms-flex-direction: column;
 	flex-direction: column;
-	-ms-flex-pack: distribute;
 	justify-content: space-around;
-	-ms-flex-wrap: nowrap;
 	flex-wrap: nowrap;
-	-webkit-box-align: end;
-	-ms-flex-align: end;
 	align-items: flex-end;
 	padding: 0 1vh 0 0;
 
@@ -198,15 +162,8 @@ h1 {
 }
 
 nav {
-	display: -webkit-box;
-	display: -ms-flexbox;
 	display: flex;
-	-webkit-box-orient: vertical;
-	-webkit-box-direction: normal;
-	-ms-flex-direction: column;
 	flex-direction: column;
-	-webkit-box-pack: justify;
-	-ms-flex-pack: justify;
 	justify-content: space-between;
 
 	width: 10vw;
@@ -215,23 +172,12 @@ nav {
 }
 
 #main {
-	display: -webkit-box;
-	display: -ms-flexbox;
 	display: flex;
-	-webkit-box-orient: vertical;
-	-webkit-box-direction: normal;
-	-ms-flex-direction: column;
 	flex-direction: column;
-	-webkit-box-align: center;
-	-ms-flex-align: center;
 	align-items: center;
 	height: 90%;
 	margin-right: 10vmax;
 	margin-bottom: 3vh;
-
-	-webkit-box-flex: 2;
-
-	-ms-flex: 2 1 1000px;
 
 	flex: 2 1 1000px;
 }
@@ -249,8 +195,6 @@ button {
 }
 
 nav button {
-	-webkit-box-flex: 1;
-	-ms-flex: 1 1 11vh;
 	flex: 1 1 11vh;
 	margin: 0.5vh auto;
 	width: 11vh;
@@ -276,12 +220,7 @@ button:focus {
 }
 
 .typingArea {
-	display: -webkit-box;
-	display: -ms-flexbox;
 	display: flex;
-	-webkit-box-orient: vertical;
-	-webkit-box-direction: normal;
-	-ms-flex-direction: column;
 	flex-direction: column;
 	/*justify-content: center;*/
 	width: 67vmin;
@@ -309,8 +248,6 @@ button:focus {
 }
 
 .smoothScroll {
-	-webkit-transition: left 0.1s linear;
-	-o-transition: left 0.1s linear;
 	transition: left 0.1s linear;
 }
 
@@ -336,10 +273,7 @@ button:focus {
 }
 
 #scoreAndClock {
-	display: -webkit-box;
-	display: -ms-flexbox;
 	display: flex;
-	-ms-flex-pack: distribute;
 	justify-content: space-around;
 
 	font-size: 5vmin;
@@ -351,23 +285,10 @@ button:focus {
 }
 
 #testResults {
-	display: -webkit-box;
-	display: -ms-flexbox;
 	display: flex;
-	-webkit-box-orient: vertical;
-	-webkit-box-direction: normal;
-	-ms-flex-direction: column;
 	flex-direction: column;
-	-webkit-box-align: center;
-	-ms-flex-align: center;
 	align-items: center;
-	-webkit-box-pack: center;
-	-ms-flex-pack: center;
 	justify-content: center;
-
-	-webkit-box-flex: 1;
-
-	-ms-flex: 1 1 8vh;
 
 	flex: 0.8 1 7vh;
 }
@@ -433,9 +354,6 @@ a:link {
 	left: 0.75vmin;
 	bottom: 0.75vmin;
 	background-color: white;
-	-webkit-transition: 0.4s;
-	-webkit-transition: 0.2s;
-	-o-transition: 0.2s;
 	transition: 0.2s;
 }
 
@@ -444,33 +362,22 @@ input:checked + .slider {
 }
 
 input:focus + .slider {
-	-webkit-box-shadow: 0 0 1px purple;
 	box-shadow: 0 0 1px purple;
 }
 
 input:checked + .slider:before {
-	-webkit-transform: translateX(3vmin);
-	-ms-transform: translateX(3vmin);
 	transform: translateX(3vmin);
 }
 
 /*___________cheatsheet___________*/
 
 .cheatsheetContainer {
-	display: -webkit-box;
-	display: -ms-flexbox;
 	display: flex;
-	-webkit-box-align: start;
-	-ms-flex-align: start;
 	align-items: flex-start;
 }
 
 .row {
-	display: -webkit-box;
-	display: -ms-flexbox;
 	display: flex;
-	-webkit-box-pack: justify;
-	-ms-flex-pack: justify;
 	justify-content: space-between;
 	height: 5vh;
 	width: 75vh;
@@ -478,14 +385,8 @@ input:checked + .slider:before {
 
 .key,
 .cKey {
-	display: -webkit-box;
-	display: -ms-flexbox;
 	display: flex;
-	-webkit-box-pack: center;
-	-ms-flex-pack: center;
 	justify-content: center;
-	-webkit-box-align: center;
-	-ms-flex-align: center;
 	align-items: center;
 	background-color: var(--background-color);
 	border: 0.2vh solid var(--accent-color);
@@ -589,12 +490,7 @@ input:checked + .slider:before {
 }
 
 .keyboardControls {
-	display: -webkit-box;
-	display: -ms-flexbox;
 	display: flex;
-	-webkit-box-orient: vertical;
-	-webkit-box-direction: normal;
-	-ms-flex-direction: column;
 	flex-direction: column;
 	gap: 1vmin;
 	margin-left: 1vmin;
@@ -634,8 +530,6 @@ input:checked + .slider:before {
 }
 
 .openUIButton:hover {
-	-webkit-transform: scale(1.2);
-	-ms-transform: scale(1.2);
 	transform: scale(1.2);
 }
 
@@ -643,9 +537,6 @@ input:checked + .slider:before {
 
 .customInput {
 	position: absolute;
-	-webkit-box-orient: vertical;
-	-webkit-box-direction: normal;
-	-ms-flex-direction: column;
 	flex-direction: column;
 	left: 23vw;
 	top: 23vh;
@@ -655,22 +546,10 @@ input:checked + .slider:before {
 	background-color: var(--menu-background-color);
 	height: 37vmax;
 	width: 60vmax;
-	-webkit-transform: scaleX(0);
-	-ms-transform: scaleX(0);
 	transform: scaleX(0);
 	display: none;
 
-	-webkit-transition: -webkit-transform 0.15s linear;
-
-	transition: -webkit-transform 0.15s linear;
-
-	-o-transition: transform 0.15s linear;
-
 	transition: transform 0.15s linear;
-
-	transition:
-		transform 0.15s linear,
-		-webkit-transform 0.15s linear;
 }
 
 #inputKeyboard {
@@ -726,11 +605,7 @@ input:checked + .slider:before {
 }
 
 .buttonHolder {
-	display: -webkit-box;
-	display: -ms-flexbox;
 	display: flex;
-	-webkit-box-pack: justify;
-	-ms-flex-pack: justify;
 	justify-content: space-between;
 
 	width: 90%;
@@ -748,15 +623,11 @@ input:checked + .slider:before {
 
 .saveButton:hover,
 .discardButton:hover {
-	-webkit-transform: scale(1.05);
-	-ms-transform: scale(1.05);
 	transform: scale(1.05);
 }
 
 /*__________________custom level select________________*/
 #customUILevelSelect {
-	display: -webkit-box;
-	display: -ms-flexbox;
 	display: flex;
 	margin: 2vmax auto 2vmax auto;
 	background: red 0.2;
