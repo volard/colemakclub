@@ -25,11 +25,8 @@ openUIButton.addEventListener("click", () => {
 // called whenever a user opens the custom editor. Sets correct displays and saves an initial state
 // of the keyboard to refer back to if the user wants to discard changes
 export function startCustomKeyboardEditing() {
-	state.initialCustomKeyboardState = Object.assign({}, layoutMaps["custom"]);
-	state.initialCustomLevelsState = Object.assign(
-		{},
-		levelDictionaries["custom"],
-	);
+	state.initialCustomKeyboardState = Object.assign({}, layoutMaps.custom);
+	state.initialCustomLevelsState = Object.assign({}, levelDictionaries.custom);
 	// customInput.style.display = 'flex';
 	customInput.style.transform = "scaleX(1)";
 	const k = qs(".defaultSelectedKey");
@@ -113,7 +110,7 @@ document.addEventListener(
 			for (const n of allCKeys) {
 				if (
 					n.children[0].innerHTML !== "" &&
-					levelDictionaries["custom"][currentSelectedLevel.innerHTML].includes(
+					levelDictionaries.custom[currentSelectedLevel.innerHTML].includes(
 						n.children[0].innerHTML,
 					)
 				) {
@@ -161,8 +158,8 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 		}
 
 		//new levels data
-		levelDictionaries["custom"][currentUILev] += e.key;
-		levelDictionaries["custom"]["lvl7"] += e.key;
+		levelDictionaries.custom[currentUILev] += e.key;
+		levelDictionaries.custom.lvl7 += e.key;
 		//console.log('new key ' + currentUILev + e.key);
 
 		// associate the key element with the current selected level
@@ -204,17 +201,17 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 
 // given a key object, k, remove a value of the letter on k from all levels
 function removeKeyFromLevels(k) {
-	const lvls = Object.keys(levelDictionaries["custom"]);
+	const lvls = Object.keys(levelDictionaries.custom);
 	for (const lvl of lvls) {
 		const keyCode = k.id.toString().replace("custom", "");
 		//console.log(levelDictionaries.custom.lvl[keyCode]);
 		// replace any instances of letter previously found on key
-		levelDictionaries["custom"][lvl] = levelDictionaries["custom"][lvl].replace(
+		levelDictionaries.custom[lvl] = levelDictionaries.custom[lvl].replace(
 			k.children[0].innerHTML,
 			"",
 		);
 		// replace mapping for letter previously found on key
-		layoutMaps["custom"][keyCode] = " ";
+		layoutMaps.custom[keyCode] = " ";
 	}
 }
 
@@ -250,7 +247,7 @@ function loadCustomLayout(newCustomLayout) {
 // sets the custom levels to be equal to the json parameter passed in
 function loadCustomLevels(newCustomLevels) {
 	levelDictionaries.custom = Object.assign({}, newCustomLevels);
-	state.letterDictionary = levelDictionaries["custom"];
+	state.letterDictionary = levelDictionaries.custom;
 }
 
 // switches the focus to the next input key, determined by the direction parameter

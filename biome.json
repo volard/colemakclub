@@ -14,9 +14,6 @@
 			"style": {
 				"noDescendingSpecificity": "off"
 			},
-			"complexity": {
-				"useLiteralKeys": "off"
-			},
 			"suspicious": {
 				"noDuplicateProperties": "off"
 			}
