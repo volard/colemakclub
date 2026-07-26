@@ -40,18 +40,19 @@ jobs:
       - name: Validate Pages artifact
         run: |
           test -f dist/index.html
-          test -f dist/logic/data/layoutData.js
-          test -f dist/logic/data/wordData.js
-          test -f dist/logic/dom/dom.js
-          test -f dist/logic/dom/elements.js
-          test -f dist/logic/dom/keyboardDivs.js
-          test -f dist/logic/session/state.js
-          test -f dist/logic/session/wordList.js
-          test -f dist/logic/session/trainer.js
-          test -f dist/logic/session/typingInput.js
-          test -f dist/logic/ui/preferences.js
-          test -f dist/logic/ui/keyboardDisplay.js
-          test -f dist/logic/app.js
+          node - <<'NODE'
+          const { readFileSync, existsSync } = require('node:fs');
+          const html = readFileSync('dist/index.html', 'utf8');
+          const assets = [
+            ...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g),
+            ...html.matchAll(/<link\b[^>]*\bhref="([^"]+)"/g),
+          ].map((match) => match[1]).filter((path) => !/^[a-z]+:\/\//i.test(path));
+          const missing = assets.filter((path) => !existsSync(`dist/${path}`));
+          if (missing.length) {
+            console.error(`Missing built assets:\n${missing.join('\n')}`);
+            process.exit(1);
+          }
+          NODE
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
