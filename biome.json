@@ -23,8 +23,7 @@
 			},
 			"suspicious": {
 				"noDuplicateProperties": "off",
-				"noExplicitAny": "off",
-				"noImplicitAnyLet": "off"
+				"noExplicitAny": "off"
 			}
 		}
 	}

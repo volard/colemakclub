@@ -250,13 +250,13 @@ function loadCustomLevels(newCustomLevels) {
 // switches the focus to the next input key, determined by the direction parameter
 // Parameter is either left, right, up, or down
 function switchSelectedInputKey(direction) {
-	let k; // the key to jump to
+	let k: Element; // the key to jump to
 	if (direction === "right") {
 		k = qs(".selectedInputKey").nextElementSibling;
 	} else if (direction === "left") {
 		k = qs(".selectedInputKey").previousElementSibling;
 	} else if (direction === "up") {
-		let keyPosition;
+		let keyPosition = 0;
 		const currentKey = qs(".selectedInputKey");
 		for (let i = 0; i < currentKey.parentElement.children.length; i++) {
 			if (currentKey.parentElement.children[i] === currentKey) {
@@ -270,7 +270,7 @@ function switchSelectedInputKey(direction) {
 				keyPosition
 			];
 	} else if (direction === "down") {
-		let keyPosition;
+		let keyPosition = 0;
 		const currentKey = qs(".selectedInputKey");
 		for (let i = 0; i < currentKey.parentElement.children.length; i++) {
 			if (currentKey.parentElement.children[i] === currentKey) {

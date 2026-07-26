@@ -128,7 +128,7 @@ export function endGame(): void {
 	state.gameOn = false;
 
 	// calculate wpm
-	let wpm;
+	let wpm: string;
 	if (!state.timeLimitMode) {
 		wpm = (
 			(state.correct + state.errors) /
