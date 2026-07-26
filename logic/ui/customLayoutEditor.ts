@@ -45,6 +45,25 @@ function currentCustomLevelName(): string {
 	return qs(".currentCustomUILevel").innerHTML;
 }
 
+function renderCustomKeyLetter(key: Element, letter: string): void {
+	const label = document.createElement("span");
+	label.classList.add("letter");
+	label.textContent = letter;
+	key.replaceChildren(label);
+	key.classList.toggle("active", letter !== " ");
+}
+
+function refreshCustomKeyActives(levelName: string): void {
+	const levelLetters = levelDictionaries.custom[levelName] ?? "";
+	for (const key of qsa(".cKey")) {
+		const letter = keyLabel(key).innerHTML;
+		key.classList.toggle(
+			"active",
+			letter !== "" && levelLetters.includes(letter),
+		);
+	}
+}
+
 function keyRow(key: Element): Element {
 	return key.parentElement;
 }
@@ -140,32 +159,16 @@ document.addEventListener(
 		// listener for customUILevelButtons
 		if (k) {
 			// remove styling from other buttons
-			let currentSelectedLevel = qs(".currentCustomUILevel");
-			if (currentSelectedLevel) {
-				currentSelectedLevel.classList.remove("currentCustomUILevel");
-			}
+			const currentSelectedLevel = qs(".currentCustomUILevel");
+			currentSelectedLevel.classList.remove("currentCustomUILevel");
 
 			// add styling to selected button
 			customUIKeyInput.focus();
 			k.classList.add("currentCustomUILevel");
-			// set new dom element
-			currentSelectedLevel = qs(".currentCustomUILevel");
 
 			// remove styling from all keys that don't correspond with selected level button
 			// add styling to keys that correspond with selected level button
-			const allCKeys = qsa(".cKey");
-			for (const n of allCKeys) {
-				if (
-					keyLabel(n).innerHTML !== "" &&
-					levelDictionaries.custom[currentSelectedLevel.innerHTML].includes(
-						keyLabel(n).innerHTML,
-					)
-				) {
-					n.classList.add("active");
-				} else {
-					n.classList.remove("active");
-				}
-			}
+			refreshCustomKeyActives(k.innerHTML);
 		}
 	},
 	false,
@@ -268,18 +271,10 @@ function loadCustomLayout(newCustomLayout: LayoutMap): void {
 	// load letters onto the custom ui input keyboard
 	customKeys.forEach((cKey) => {
 		const currentKeyName = cKey.id.substring(6);
-		// console.log(currentKeyName);
-
 		// if the value of the new layout key is not undefined, set it to the corresponding dom element
 		const currentKeyLetter = getKeyLetter(state.keyboardMap, currentKeyName);
 		if (currentKeyLetter) {
-			// if key is blank, remove active styling
-			if (currentKeyLetter === " ") {
-				cKey.classList.remove("active");
-			}
-			cKey.innerHTML = `
-				<span class='letter'>${currentKeyLetter}</span>
-			`;
+			renderCustomKeyLetter(cKey, currentKeyLetter);
 		}
 	});
 }
