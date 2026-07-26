@@ -1,14 +1,3 @@
-// keyboard layout customization ui
-var customInput 	= qs<HTMLElement>('.customInput'),
-// save button on the custom layout ui
-saveButton 		 = qs<HTMLElement>('.saveButton'),
-// discard button on the custom layout ui
-discardButton 		 = qs<HTMLElement>('.discardButton'),
-// open button for the custom layout ui
-openUIButton 		 = qs<HTMLElement>('.openUIButton'),
-// custom ui input field for custom keys
-customUIKeyInput = qs<HTMLInputElement>('#customUIKeyInput');
-
 // listener for custom layout ui open button
 openUIButton.addEventListener('click', ()=> {
 	startCustomKeyboardEditing();

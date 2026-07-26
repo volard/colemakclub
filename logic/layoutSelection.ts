@@ -1,13 +1,3 @@
-var buttons 		= qs<HTMLElement>('nav').children,
-// layout select menu
-select 			= qs<HTMLSelectElement>('select'),
-layout 			= qs<HTMLSelectElement>('#layout'),
-keyboard 		= qs<HTMLSelectElement>('#keyboard'),
-//
-mappingStatusButton = qs<HTMLInputElement>('#mappingToggle label input'),
-//
-mappingStatusText = qs<HTMLElement>('#mappingToggle h6 span');
-
 // listens for layout change
 layout.addEventListener('change', ()=> {
 	state.currentLayout = parseLayoutName(layout.value);

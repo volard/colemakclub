@@ -18,3 +18,37 @@ input 			= qs<HTMLInputElement>('#userInput'),
 inputKeyboard 	= qs<HTMLElement>('#inputKeyboard'),
 // keyboard layout customization ui
 inputShiftKeyboard = qs<HTMLElement>('#inputShiftKeyboard');
+
+// custom layout editor
+var customInput 	= qs<HTMLElement>('.customInput'),
+saveButton 		 = qs<HTMLElement>('.saveButton'),
+discardButton 		 = qs<HTMLElement>('.discardButton'),
+openUIButton 		 = qs<HTMLElement>('.openUIButton'),
+customUIKeyInput = qs<HTMLInputElement>('#customUIKeyInput');
+
+// layout controls
+var buttons 		= qs<HTMLElement>('nav').children,
+select 			= qs<HTMLSelectElement>('select'),
+layout 			= qs<HTMLSelectElement>('#layout'),
+keyboard 		= qs<HTMLSelectElement>('#keyboard'),
+mappingStatusButton = qs<HTMLInputElement>('#mappingToggle label input'),
+mappingStatusText = qs<HTMLElement>('#mappingToggle h6 span');
+
+// preference menu
+var preferenceButton 		= qs<HTMLElement>('.preferenceButton'),
+preferenceMenu 				= qs<HTMLElement>('.preferenceMenu'),
+closePreferenceButton 		= qs<HTMLElement>('.closePreferenceButton'),
+capitalLettersAllowed 		= qs<HTMLInputElement>('.capitalLettersAllowed'),
+fullSentenceModeToggle		= qs<HTMLInputElement>('.fullSentenceMode'),
+fullSentenceModeLevelButton	= qs<HTMLElement>('.lvl8'),
+requireBackspaceCorrectionToggle = qs<HTMLInputElement>('.requireBackspaceCorrectionToggle'),
+wordLimitModeButton			= qs<HTMLInputElement>('.wordLimitModeButton'),
+wordLimitModeInput			= qs<HTMLInputElement>('.wordLimitModeInput'),
+timeLimitModeButton			= qs<HTMLInputElement>('.timeLimitModeButton'),
+timeLimitModeInput			= qs<HTMLInputElement>('.timeLimitModeInput'),
+wordScrollingModeButton		= qs<HTMLInputElement>('.wordScrollingModeButton'),
+punctuationModeButton       = qs<HTMLInputElement>('.punctuationModeButton'),
+showCheatsheetButton		= qs<HTMLInputElement>('.showCheatsheetButton'),
+keyboardDisplayToggle		= qs<HTMLElement>('.keyboardDisplayToggle'),
+playSoundOnClickButton      = qs<HTMLInputElement>('.playSoundOnClick'),
+playSoundOnErrorButton      = qs<HTMLInputElement>('.playSoundOnError');

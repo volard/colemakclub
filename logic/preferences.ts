@@ -1,22 +1,3 @@
-// preference menu dom elements
-var preferenceButton 		= qs<HTMLElement>('.preferenceButton'),
-preferenceMenu 				= qs<HTMLElement>('.preferenceMenu'),
-closePreferenceButton 		= qs<HTMLElement>('.closePreferenceButton'),
-capitalLettersAllowed 		= qs<HTMLInputElement>('.capitalLettersAllowed'),
-fullSentenceModeToggle		= qs<HTMLInputElement>('.fullSentenceMode'),
-fullSentenceModeLevelButton	= qs<HTMLElement>('.lvl8'),
-requireBackspaceCorrectionToggle = qs<HTMLInputElement>('.requireBackspaceCorrectionToggle'),
-wordLimitModeButton			= qs<HTMLInputElement>('.wordLimitModeButton'),
-wordLimitModeInput			= qs<HTMLInputElement>('.wordLimitModeInput'),
-timeLimitModeButton			= qs<HTMLInputElement>('.timeLimitModeButton'),
-timeLimitModeInput			= qs<HTMLInputElement>('.timeLimitModeInput'),
-wordScrollingModeButton		= qs<HTMLInputElement>('.wordScrollingModeButton'),
-punctuationModeButton       = qs<HTMLInputElement>('.punctuationModeButton'),
-showCheatsheetButton		= qs<HTMLInputElement>('.showCheatsheetButton'),
-keyboardDisplayToggle		= qs<HTMLElement>('.keyboardDisplayToggle'),
-playSoundOnClickButton      = qs<HTMLInputElement>('.playSoundOnClick'),
-playSoundOnErrorButton      = qs<HTMLInputElement>('.playSoundOnError');
-
 function openMenu() {
 	preferenceMenu.style.right = '0';
 	localStorage.setItem('preferenceMenu', 'open');
