@@ -75,13 +75,57 @@ function refreshCustomKeyActives(levelName: string): void {
 	}
 }
 
-function keyRow(key: Element): Element {
+function keyRow(key: Element): Element | null {
 	return key.parentElement;
 }
 
 function keyPositionInRow(key: Element): number {
-	const keys = Array.from(keyRow(key).children);
+	const row = keyRow(key);
+	if (!row) {
+		return -1;
+	}
+
+	const keys = Array.from(row.children);
 	return keys.indexOf(key);
+}
+
+function childElement(parent: Element | null, index: number): Element | null {
+	return parent?.children.item(index) ?? null;
+}
+
+function verticalKey(
+	currentKey: Element,
+	direction: "up" | "down",
+): Element | null {
+	const row = keyRow(currentKey);
+	const keyPosition = keyPositionInRow(currentKey);
+	if (!row || keyPosition < 0) {
+		return null;
+	}
+
+	const targetRow =
+		direction === "up" ? row.previousElementSibling : row.nextElementSibling;
+	return childElement(targetRow, keyPosition);
+}
+
+function normalizeNavigationTarget(
+	targetKey: Element,
+	currentKey: Element,
+): Element {
+	const row = keyRow(currentKey);
+	if (targetKey.classList.contains("finalKey")) {
+		return currentKey;
+	}
+
+	if (targetKey.classList.contains("rowEnd")) {
+		return childElement(row?.nextElementSibling ?? null, 1) ?? currentKey;
+	}
+
+	if (targetKey.classList.contains("rowStart")) {
+		return childElement(row?.previousElementSibling ?? null, 11) ?? currentKey;
+	}
+
+	return targetKey;
 }
 
 function cloneLayoutMap(layoutMap: LayoutMap): LayoutMap {
@@ -305,34 +349,22 @@ function loadCustomLevels(newCustomLevels: LevelDictionary): void {
 // Parameter is either left, right, up, or down
 function switchSelectedInputKey(direction: InputKeyDirection): void {
 	const currentKey = requireSelectedInputKey();
-	let k: Element; // the key to jump to
+	let nextKey: Element | null = null;
 	if (direction === "right") {
-		k = currentKey.nextElementSibling;
+		nextKey = currentKey.nextElementSibling;
 	} else if (direction === "left") {
-		k = currentKey.previousElementSibling;
+		nextKey = currentKey.previousElementSibling;
 	} else if (direction === "up") {
-		k =
-			keyRow(currentKey).previousElementSibling.children[
-				keyPositionInRow(currentKey)
-			];
+		nextKey = verticalKey(currentKey, "up");
 	} else if (direction === "down") {
-		k =
-			keyRow(currentKey).nextElementSibling.children[
-				keyPositionInRow(currentKey)
-			];
+		nextKey = verticalKey(currentKey, "down");
 	}
 
-	if (k.classList.contains("finalKey")) {
-		//if last valid key on keyboard, don't change keysz
-		k = currentKey;
-	} else if (k.classList.contains("rowEnd")) {
-		// if last valid key on row, move down a row
-		k = keyRow(currentKey).nextElementSibling.children[1];
-	} else if (k.classList.contains("rowStart")) {
-		// if first valid key on row, move up a row
-		k = keyRow(currentKey).previousElementSibling.children[11];
+	if (!nextKey) {
+		return;
 	}
 
+	const k = normalizeNavigationTarget(nextKey, currentKey);
 	selectInputKey(k);
 }
 
