@@ -25,7 +25,7 @@ body {
 body {
 	display: grid;
 	grid-template-columns: 9.5rem minmax(0, 1fr);
-	grid-template-rows: auto auto minmax(0, 1fr) auto;
+	grid-template-rows: auto minmax(0, 1fr) auto;
 	gap: var(--space-sm);
 	min-height: 100vh;
 	margin: 0;
@@ -97,7 +97,7 @@ a:visited {
 
 #selectors {
 	grid-column: 1;
-	grid-row: 2;
+	grid-row: 1;
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--space-xs);
@@ -231,12 +231,12 @@ input[type="number"] {
 
 nav {
 	grid-column: 1;
-	grid-row: 3;
+	grid-row: 2;
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-xs);
 	align-items: center;
-	justify-self: center;
+	justify-self: start;
 	align-self: center;
 	width: 5.5rem;
 	padding: 0;
@@ -268,30 +268,13 @@ nav button {
 
 #main {
 	grid-column: 2;
-	grid-row: 3;
+	grid-row: 2;
 	display: grid;
 	grid-template-rows: minmax(14rem, auto) auto;
 	gap: var(--space-sm);
 	align-content: center;
 	width: min(100%, 72rem);
 	margin: 0 auto;
-}
-
-h1 {
-	grid-column: 1 / -1;
-	grid-row: 1;
-	margin: 0;
-	color: var(--color-ink);
-	font-family: var(--font-display);
-	font-size: clamp(1.4rem, 3.2vw, 2.45rem);
-	font-weight: 650;
-	letter-spacing: 0;
-	text-align: center;
-	text-transform: none;
-}
-
-#layoutName {
-	color: var(--color-accent);
 }
 
 .typingArea {
@@ -812,17 +795,16 @@ input:checked + .slider::before {
 @media (max-width: 760px) {
 	body {
 		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+		grid-template-rows: auto auto minmax(0, 1fr) auto;
 		padding: var(--space-sm);
 	}
 
-	h1,
 	#selectors {
 		grid-column: 1;
 	}
 
 	#selectors {
-		grid-row: 2;
+		grid-row: 1;
 		width: calc(100% - 3.5rem);
 	}
 
@@ -832,7 +814,7 @@ input:checked + .slider::before {
 
 	nav {
 		grid-column: 1;
-		grid-row: 3;
+		grid-row: 2;
 		justify-self: stretch;
 		align-self: start;
 		align-items: center;
@@ -856,12 +838,12 @@ input:checked + .slider::before {
 
 	#main {
 		grid-column: 1;
-		grid-row: 4;
+		grid-row: 3;
 	}
 
 	.practiceToggles {
 		grid-column: 1;
-		grid-row: 6;
+		grid-row: 4;
 		justify-self: stretch;
 		justify-content: flex-start;
 	}
