@@ -6,7 +6,7 @@
 		"clean": "rm -rf dist",
 		"generate:data": "node scripts/generate-contributed-data.mjs",
 		"validate:data": "node scripts/generate-contributed-data.mjs --check",
-		"build:static": "mkdir -p dist/logic && cp index.html dist/ && cp -R img sound font dist/ && cp logic/*.css dist/logic/",
+		"build:static": "mkdir -p dist/logic dist/vendor && cp index.html dist/ && cp -R img sound font dist/ && cp logic/*.css dist/logic/ && cp node_modules/@hiseb/confetti/dist/confetti.min.js dist/vendor/confetti.min.js",
 		"build:ts": "tsc -p tsconfig.build.json",
 		"build": "npm run generate:data && npm run clean && npm run build:static && npm run build:ts",
 		"lint": "biome ci .",
@@ -18,5 +18,8 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.5.5",
 		"typescript": "^7.0.2"
+	},
+	"dependencies": {
+		"@hiseb/confetti": "^2.2.0"
 	}
 }

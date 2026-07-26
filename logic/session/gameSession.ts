@@ -9,6 +9,10 @@ import {
 	timeLimitModeInput,
 	wpmText,
 } from "../dom/elements.js";
+import {
+	celebratePerfectLevelCompletion,
+	hideLevelCompletionAction,
+} from "../ui/levelCompletion.js";
 import { addLineToPrompt } from "./promptRenderer.js";
 import { state } from "./state.js";
 import { resetTimeText, updateScoreText } from "./trainer.js";
@@ -75,6 +79,7 @@ export function reset(): void {
 
 	// no display for reset button during game
 	resetButton.classList.add("noDisplay");
+	hideLevelCompletionAction();
 
 	//set promptElement to visible
 	promptElement.classList.remove("noDisplay");
@@ -118,6 +123,8 @@ export function checkAnswer(): boolean {
 }
 
 export function endGame(): void {
+	const completedWithPerfectAccuracy = state.errors === 0;
+
 	// erase promptElement
 	promptElement.classList.toggle("noDisplay");
 
@@ -160,6 +167,9 @@ export function endGame(): void {
 
 	// update scoreText
 	updateScoreText();
+	if (completedWithPerfectAccuracy) {
+		celebratePerfectLevelCompletion();
+	}
 	// clear input field
 	input.value = "";
 	// set letter index (where in the word the user currently is)

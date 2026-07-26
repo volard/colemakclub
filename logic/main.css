@@ -353,11 +353,24 @@ nav button:hover {
 	font-size: clamp(1.25rem, 3vw, 2rem);
 }
 
-#resetButton {
+.endControls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs);
+	justify-content: center;
+}
+
+#resetButton,
+#nextLevelButton {
 	justify-self: center;
 	width: min(100%, 14rem);
 	margin: 0;
 	font-size: var(--text-lg);
+}
+
+#nextLevelButton {
+	border-color: var(--color-success);
+	color: var(--color-success);
 }
 
 #scoreAndClock {

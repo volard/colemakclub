@@ -1,5 +1,7 @@
-import { resetButton } from "../dom/elements.js";
+import { nextLevelButton, resetButton } from "../dom/elements.js";
 import { reset } from "../session/gameSession.js";
+import { state } from "../session/state.js";
+import { switchLevel } from "./layoutSelection.js";
 import { closeMenu } from "./preferences.js";
 
 export function startGlobalEvents(): void {
@@ -25,6 +27,10 @@ export function startGlobalEvents(): void {
 	resetButton.addEventListener("click", () => {
 		console.log("reset button called");
 		reset();
+	});
+
+	nextLevelButton.addEventListener("click", () => {
+		switchLevel(Math.min(state.currentLevel + 1, 7));
 	});
 
 	// fixes a small bug in mozilla

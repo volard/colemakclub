@@ -94,7 +94,10 @@
 			<div class='fade' id='fadeElement'>
 				<div class='noDisplay prompt'></div>
 			</div>
-			<button id="resetButton" class='noDisplay' type='button'>Reset</button>
+			<div class='endControls'>
+				<button id="resetButton" class='noDisplay' type='button'>Reset</button>
+				<button id="nextLevelButton" class='noDisplay' type='button'>Next Level</button>
+			</div>
 			<input id = 'userInput' type="paragraph" spellcheck="false">
 			<div id='scoreAndClock'>
 				<span id="scoreText">0/50</span>
@@ -123,6 +126,7 @@
 	</div>
 
 
+<script src="vendor/confetti.min.js"></script>
 <script type="module" src="logic/app.js"></script>
 </body>
 </html>

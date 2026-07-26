@@ -9,6 +9,8 @@ export var promptElement = qs<HTMLElement>(".prompt"),
 	//
 	resetButton = qs<HTMLElement>("#resetButton"),
 	//
+	nextLevelButton = qs<HTMLElement>("#nextLevelButton"),
+	//
 	accuracyText = qs<HTMLElement>("#accuracyText"),
 	//
 	wpmText = qs<HTMLElement>("#wpmText"),
