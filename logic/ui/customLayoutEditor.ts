@@ -21,6 +21,13 @@ import { updateCheatsheetStyling } from "./keyboardDisplay.js";
 
 type InputKeyDirection = "left" | "right" | "up" | "down";
 
+const keyDirections: Record<string, InputKeyDirection> = {
+	ArrowDown: "down",
+	ArrowLeft: "left",
+	ArrowRight: "right",
+	ArrowUp: "up",
+};
+
 function keyLabel(key: Element): HTMLElement {
 	return key.children[0] as HTMLElement;
 }
@@ -135,6 +142,10 @@ function deleteCustomKey(k: Element): void {
 	removeKeyFromLevels(k);
 }
 
+function isDeleteInput(e: KeyboardEvent): boolean {
+	return e.key === "Backspace" || e.key === "Delete";
+}
+
 // listener for custom layout ui open button
 openUIButton.addEventListener("click", () => {
 	startCustomKeyboardEditing();
@@ -232,7 +243,7 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 
 	// if key entered is not shift, control, space, caps, enter, backspace, escape,
 	// or delete, left or right arrows, update dom element and key mapping value
-	if (!isSpecialKey(e) && e.keyCode !== 46) {
+	if (!isSpecialKey(e) && e.key !== "Delete") {
 		const currentUILev = currentCustomLevelName();
 		keyLabel(k).innerHTML = e.key;
 
@@ -249,7 +260,7 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 
 		// switch to next input key
 		switchSelectedInputKey("right");
-	} else if (e.keyCode === 8 || e.keyCode === 46) {
+	} else if (isDeleteInput(e)) {
 		// switchSelectedInputKey('left');
 		// if backspace, remove letter from the ui element and the keyboard map
 		keyLabel(k).innerHTML = "_";
@@ -259,14 +270,8 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 		if (k.id) {
 			deleteCustomKey(k);
 		}
-	} else if (e.keyCode === 37) {
-		switchSelectedInputKey("left");
-	} else if (e.keyCode === 39) {
-		switchSelectedInputKey("right");
-	} else if (e.keyCode === 38) {
-		switchSelectedInputKey("up");
-	} else if (e.keyCode === 40) {
-		switchSelectedInputKey("down");
+	} else if (keyDirections[e.key]) {
+		switchSelectedInputKey(keyDirections[e.key]);
 	}
 
 	// clear input field
