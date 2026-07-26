@@ -29,6 +29,10 @@ function selectedInputKey(): Element | null {
 	return document.querySelector(".selectedInputKey");
 }
 
+function eventElementTarget(event: Event): Element | null {
+	return event.target instanceof Element ? event.target : null;
+}
+
 function requireSelectedInputKey(): Element {
 	return qs(".selectedInputKey");
 }
@@ -112,7 +116,11 @@ discardButton.addEventListener("click", () => {
 document.addEventListener(
 	"click",
 	(e) => {
-		const target = e.target as Element;
+		const target = eventElementTarget(e);
+		if (!target) {
+			return;
+		}
+
 		let k = target.closest(".cKey");
 		if (k) {
 			selectInputKey(k);
