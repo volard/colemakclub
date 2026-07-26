@@ -29,25 +29,25 @@
 	<button class='preferenceButton' type='button'></button>
 	<div class='preferenceMenu'>
 		<ul class='preferences'>
-			<li>Capital Letters Allowed<input class='capitalLettersAllowed' type="checkbox"autocomplete="off"></li>
-			<li>Require Backspace Correction<input class='requireBackspaceCorrectionToggle' type="checkbox" autocomplete="off" checked></li>
-			<li>Punctuation Allowed<input class='punctuationModeButton' type="checkbox"autocomplete="off"></li>
-			<li>Full Sentence Mode<input class='fullSentenceMode' type="checkbox"autocomplete="off"></li>
-			<li>Word Scrolling Mode
+			<li>Capital letters allowed<input class='capitalLettersAllowed' type="checkbox"autocomplete="off"></li>
+			<li>Require backspace correction<input class='requireBackspaceCorrectionToggle' type="checkbox" autocomplete="off" checked></li>
+			<li>Punctuation allowed<input class='punctuationModeButton' type="checkbox"autocomplete="off"></li>
+			<li>Full sentence mode<input class='fullSentenceMode' type="checkbox"autocomplete="off"></li>
+			<li>Word scrolling mode
 				<input class='wordScrollingModeButton' type="checkbox" autocomplete="off"checked>
 			</li>
 			<li>
-				Time Limit Mode
+				Time limit mode
 				<input class='timeLimitModeInput noDisplay' type="number" value="60"autocomplete="off">
 				<input class='timeLimitModeButton' type="checkbox"autocomplete="off">
 			</li>
 			<li>
-				Word Limit Mode
+				Word limit mode
 				<input class='wordLimitModeInput' type="number" value="50" step="10"autocomplete="off">
 				<input class='wordLimitModeButton' type="checkbox" autocomplete="off"checked>
 			</li>
-			<li>Play Sound On Click<input class='playSoundOnClick' type="checkbox" autocomplete="off"></li>
-			<li>Play Sound On Error<input class='playSoundOnError' type="checkbox" autocomplete="off"></li>
+			<li>Typing sounds<input class='playSoundOnClick' type="checkbox" autocomplete="off"></li>
+			<li>Play sound on error<input class='playSoundOnError' type="checkbox" autocomplete="off"></li>
 		</ul>
 		<a class='preferenceFooterLink' href='https://github.com/volard/colemakclub' target='_blank' rel='noreferrer'>GitHub repository</a>
 	</div>
@@ -73,6 +73,10 @@
 			<button class='exportWordsButton' type='button'>Export Words</button>
 			<button class='saveButton' type='button'>Save</button>
 		</div>
+		<p class='customContributionHint'>
+			Share a layout: export JSON and open a GitHub pull request; accepted layouts can include your repository credit.
+			<a href='https://github.com/volard/colemakclub' target='_blank' rel='noreferrer'>GitHub repository</a>
+		</p>
 		<input class='importLayoutInput' type="file" accept="application/json,.json">
 		<input class='importWordsInput' type="file" accept="application/json,.json">
 		<div id='inputKeyboard'></div>
@@ -122,6 +126,7 @@
 			<input class='showCheatsheetButton keyboardDisplayToggle' type="checkbox" autocomplete="off" checked aria-label="Keyboard Display">
 			<span>Keyboard Display</span>
 		</label>
+		<a class='customContributionLink noDisplay' href='https://github.com/volard/colemakclub' target='_blank' rel='noreferrer'>Contribute custom layout</a>
 		<button class='openUIButton' type='button' aria-label='Edit custom layout'></button>
 	</div>
 

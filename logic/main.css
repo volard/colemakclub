@@ -206,6 +206,11 @@ select {
 	text-align: right;
 }
 
+.customContributionLink {
+	color: var(--color-accent);
+	font-size: var(--text-xs);
+}
+
 input[type="checkbox"] {
 	width: 1.1rem;
 	height: 1.1rem;
@@ -741,6 +746,17 @@ input:checked + .slider::before {
 	justify-content: flex-end;
 	width: 100%;
 	margin: 0;
+}
+
+.customContributionHint {
+	margin: var(--space-sm) 0 0;
+	color: var(--color-ink-2);
+	font-size: var(--text-sm);
+	line-height: 1.4;
+}
+
+.customContributionHint a {
+	white-space: nowrap;
 }
 
 .saveButton,

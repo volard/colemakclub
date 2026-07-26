@@ -122,10 +122,12 @@ export function updateLayoutUI(): void {
 
 	if (state.currentLayout === "custom") {
 		openUIButton.style.display = "block";
+		qs(".customContributionLink").classList.remove("noDisplay");
 		startCustomKeyboardEditing();
 	} else {
 		customInput.style.transform = "translate(-50%, -50%) scaleX(0)";
 		openUIButton.style.display = "none";
+		qs(".customContributionLink").classList.add("noDisplay");
 	}
 
 	for (let i = 1; i <= 6; i++) {
