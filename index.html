@@ -3,6 +3,7 @@
 <head>
 	<title>Typing Club - Learn keyboard fast. A free, easy way to learn to touch type a Qwerty, Azerty, Colemak, Workman, language or other custom keyboard layouts.</title>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="Colemak Club - Learn Colemak fast. A free, easy way to learn to touch type the Colemak layout, Colemak-DH, Dvorak, and other custom keyboard layouts. The best, most customizable typing tutor and keyboard trainer available. Also works for workman, qwerty, and azerty">
 	<meta name="author" content="Layout Academy">
 
@@ -12,7 +13,6 @@
 <body>
 
 	<h1><span id="layoutName">Typing</span> Club</h1>
-
 	<div id='selectors'>
 		<div>
 			<select id='layout' autocomplete="off"></select>
@@ -113,14 +113,12 @@
 
 	<div class='practiceToggles'>
 		<label class='inlineToggle' id='mappingToggle'>
-			<span>Keyboard Mapping</span>
 			<input type="checkbox"  autocomplete="off" aria-label="Keyboard Mapping">
-			<span  class="slider"></span>
+			<span>Keyboard Mapping</span>
 		</label>
 		<label class='inlineToggle'>
-			<span>Keyboard Display</span>
 			<input class='showCheatsheetButton keyboardDisplayToggle' type="checkbox" autocomplete="off" checked aria-label="Keyboard Display">
-			<span class='slider'></span>
+			<span>Keyboard Display</span>
 		</label>
 		<button class='openUIButton' type='button' aria-label='Edit custom layout'></button>
 	</div>

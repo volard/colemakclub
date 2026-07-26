@@ -17,11 +17,16 @@ import { state } from "../session/state.js";
 import { startCustomKeyboardEditing } from "./customLayoutEditor.js";
 
 export function updateCheatsheetVisibility(): void {
+	const cheatsheet = qs(".cheatsheet");
+	const cheatsheetContainer = qs(".cheatsheetContainer");
+
 	if (state.showCheatsheet) {
-		qs(".cheatsheet").classList.remove("noDisplay");
+		cheatsheet.classList.remove("noDisplay");
+		cheatsheetContainer.classList.remove("noDisplay");
 		keyboardDisplayToggle.setAttribute("aria-pressed", "true");
 	} else {
-		qs(".cheatsheet").classList.add("noDisplay");
+		cheatsheet.classList.add("noDisplay");
+		cheatsheetContainer.classList.add("noDisplay");
 		keyboardDisplayToggle.setAttribute("aria-pressed", "false");
 	}
 	showCheatsheetButton.checked = state.showCheatsheet;
