@@ -1,130 +1,130 @@
-import { layoutMaps, levelDictionaries } from '../data/layoutData.js';
-import { qs, qsa } from '../dom/dom.js';
-import { ansiDivs, isoDivs, orthoDivs } from '../dom/keyboardDivs.js';
+import { layoutMaps, levelDictionaries } from "../data/layoutData.js";
+import { qs, qsa } from "../dom/dom.js";
+import { ansiDivs, isoDivs, orthoDivs } from "../dom/keyboardDivs.js";
 import {
 	customInput,
 	customUIKeyInput,
 	keyboardDisplayToggle,
 	openUIButton,
 	showCheatsheetButton,
-} from '../dom/elements.js';
-import { state } from '../session/state.js';
-import { startCustomKeyboardEditing } from './customLayoutEditor.js';
+} from "../dom/elements.js";
+import { state } from "../session/state.js";
+import { startCustomKeyboardEditing } from "./customLayoutEditor.js";
 
 export function updateCheatsheetVisibility(): void {
-	if(state.showCheatsheet){
-		qs('.cheatsheet').classList.remove('noDisplay');
-		keyboardDisplayToggle.innerText = 'Hide Keyboard';
-		keyboardDisplayToggle.setAttribute('aria-pressed', 'true');
-	}else{
-		qs('.cheatsheet').classList.add('noDisplay');
-		keyboardDisplayToggle.innerText = 'Show Keyboard';
-		keyboardDisplayToggle.setAttribute('aria-pressed', 'false');
+	if (state.showCheatsheet) {
+		qs(".cheatsheet").classList.remove("noDisplay");
+		keyboardDisplayToggle.innerText = "Hide Keyboard";
+		keyboardDisplayToggle.setAttribute("aria-pressed", "true");
+	} else {
+		qs(".cheatsheet").classList.add("noDisplay");
+		keyboardDisplayToggle.innerText = "Show Keyboard";
+		keyboardDisplayToggle.setAttribute("aria-pressed", "false");
 	}
 	showCheatsheetButton.checked = state.showCheatsheet;
 }
 
 export function updateLayoutUI(): void {
 	switch (state.currentKeyboard) {
-		case 'ansi':
-			qs('.cheatsheet').innerHTML = ansiDivs;
-			layoutMaps.colemakdh.KeyZ = 'x';
-			layoutMaps.colemakdh.KeyX = 'c';
-			layoutMaps.colemakdh.KeyC = 'd';
-			layoutMaps.colemakdh.KeyV = 'v';
-			layoutMaps.colemakdh.KeyB = 'z';
+		case "ansi":
+			qs(".cheatsheet").innerHTML = ansiDivs;
+			layoutMaps.colemakdh.KeyZ = "x";
+			layoutMaps.colemakdh.KeyX = "c";
+			layoutMaps.colemakdh.KeyC = "d";
+			layoutMaps.colemakdh.KeyV = "v";
+			layoutMaps.colemakdh.KeyB = "z";
 
-			layoutMaps.tarmakdh.KeyZ = 'x';
-			layoutMaps.tarmakdh.KeyX = 'c';
-			layoutMaps.tarmakdh.KeyC = 'd';
-			layoutMaps.tarmakdh.KeyV = 'v';
-			layoutMaps.tarmakdh.KeyB = 'z';
-			levelDictionaries.tarmakdh.lvl1 = 'qwagv';
-			levelDictionaries.tarmakdh.lvl3 = 'ftbzxc';
+			layoutMaps.tarmakdh.KeyZ = "x";
+			layoutMaps.tarmakdh.KeyX = "c";
+			layoutMaps.tarmakdh.KeyC = "d";
+			layoutMaps.tarmakdh.KeyV = "v";
+			layoutMaps.tarmakdh.KeyB = "z";
+			levelDictionaries.tarmakdh.lvl1 = "qwagv";
+			levelDictionaries.tarmakdh.lvl3 = "ftbzxc";
 
-			layoutMaps.canary.KeyZ = 'j';
-			layoutMaps.canary.KeyX = 'v';
-			layoutMaps.canary.KeyC = 'd';
-			layoutMaps.canary.KeyV = 'g';
-			layoutMaps.canary.KeyB = 'q';
-			layoutMaps.canary.KeyN = 'm';
-			layoutMaps.canary.KeyG = 'b';
-			layoutMaps.canary.KeyH = 'f';
-			layoutMaps.canary.KeyT = 'k';
-			layoutMaps.canary.KeyU = 'x';
+			layoutMaps.canary.KeyZ = "j";
+			layoutMaps.canary.KeyX = "v";
+			layoutMaps.canary.KeyC = "d";
+			layoutMaps.canary.KeyV = "g";
+			layoutMaps.canary.KeyB = "q";
+			layoutMaps.canary.KeyN = "m";
+			layoutMaps.canary.KeyG = "b";
+			layoutMaps.canary.KeyH = "f";
+			layoutMaps.canary.KeyT = "k";
+			layoutMaps.canary.KeyU = "x";
 			break;
-		case 'iso':
-			qs('.cheatsheet').innerHTML = isoDivs;
-			layoutMaps.colemakdh.IntlBackslash = 'z';
-			layoutMaps.colemakdh.KeyZ = 'x';
-			layoutMaps.colemakdh.KeyX = 'c';
-			layoutMaps.colemakdh.KeyC = 'd';
-			layoutMaps.colemakdh.KeyV = 'v';
+		case "iso":
+			qs(".cheatsheet").innerHTML = isoDivs;
+			layoutMaps.colemakdh.IntlBackslash = "z";
+			layoutMaps.colemakdh.KeyZ = "x";
+			layoutMaps.colemakdh.KeyX = "c";
+			layoutMaps.colemakdh.KeyC = "d";
+			layoutMaps.colemakdh.KeyV = "v";
 			delete layoutMaps.colemakdh.KeyB;
 
-			layoutMaps.tarmakdh.IntlBackslash = 'z';
-			layoutMaps.tarmakdh.KeyZ = 'x';
-			layoutMaps.tarmakdh.KeyX = 'c';
-			layoutMaps.tarmakdh.KeyC = 'd';
-			layoutMaps.tarmakdh.KeyV = 'v';
+			layoutMaps.tarmakdh.IntlBackslash = "z";
+			layoutMaps.tarmakdh.KeyZ = "x";
+			layoutMaps.tarmakdh.KeyX = "c";
+			layoutMaps.tarmakdh.KeyC = "d";
+			layoutMaps.tarmakdh.KeyV = "v";
 			delete layoutMaps.tarmakdh.KeyB;
-			levelDictionaries.tarmakdh.lvl1 = 'qwagv';
-			levelDictionaries.tarmakdh.lvl3 = 'ftbzxc';
+			levelDictionaries.tarmakdh.lvl1 = "qwagv";
+			levelDictionaries.tarmakdh.lvl3 = "ftbzxc";
 
-			layoutMaps.canary.IntlBackslash = 'q';
-			layoutMaps.canary.KeyZ = 'j';
-			layoutMaps.canary.KeyX = 'v';
-			layoutMaps.canary.KeyC = 'd';
-			layoutMaps.canary.KeyV = 'g';
+			layoutMaps.canary.IntlBackslash = "q";
+			layoutMaps.canary.KeyZ = "j";
+			layoutMaps.canary.KeyX = "v";
+			layoutMaps.canary.KeyC = "d";
+			layoutMaps.canary.KeyV = "g";
 			delete layoutMaps.canary.KeyB;
-			layoutMaps.canary.KeyN = 'm';
-			layoutMaps.canary.KeyG = 'b';
-			layoutMaps.canary.KeyH = 'f';
-			layoutMaps.canary.KeyT = 'k';
-			layoutMaps.canary.KeyU = 'x';
+			layoutMaps.canary.KeyN = "m";
+			layoutMaps.canary.KeyG = "b";
+			layoutMaps.canary.KeyH = "f";
+			layoutMaps.canary.KeyT = "k";
+			layoutMaps.canary.KeyU = "x";
 			break;
-		case 'ortho':
-			qs('.cheatsheet').innerHTML = orthoDivs;
-			layoutMaps.colemakdh.KeyZ = 'z';
-			layoutMaps.colemakdh.KeyX = 'x';
-			layoutMaps.colemakdh.KeyC = 'c';
-			layoutMaps.colemakdh.KeyV = 'd';
-			layoutMaps.colemakdh.KeyB = 'v';
+		case "ortho":
+			qs(".cheatsheet").innerHTML = orthoDivs;
+			layoutMaps.colemakdh.KeyZ = "z";
+			layoutMaps.colemakdh.KeyX = "x";
+			layoutMaps.colemakdh.KeyC = "c";
+			layoutMaps.colemakdh.KeyV = "d";
+			layoutMaps.colemakdh.KeyB = "v";
 
-			layoutMaps.tarmakdh.KeyZ = 'z';
-			layoutMaps.tarmakdh.KeyX = 'x';
-			layoutMaps.tarmakdh.KeyC = 'c';
-			layoutMaps.tarmakdh.KeyV = 'd';
-			layoutMaps.tarmakdh.KeyB = 'v';
-			levelDictionaries.tarmakdh.lvl1 = 'qwagzxc';
-			levelDictionaries.tarmakdh.lvl3 = 'ftbv';
+			layoutMaps.tarmakdh.KeyZ = "z";
+			layoutMaps.tarmakdh.KeyX = "x";
+			layoutMaps.tarmakdh.KeyC = "c";
+			layoutMaps.tarmakdh.KeyV = "d";
+			layoutMaps.tarmakdh.KeyB = "v";
+			levelDictionaries.tarmakdh.lvl1 = "qwagzxc";
+			levelDictionaries.tarmakdh.lvl3 = "ftbv";
 
-			layoutMaps.canary.KeyZ = 'q';
-			layoutMaps.canary.KeyX = 'j';
-			layoutMaps.canary.KeyC = 'v';
-			layoutMaps.canary.KeyV = 'd';
-			layoutMaps.canary.KeyB = 'k';
-			layoutMaps.canary.KeyN = 'x';
-			layoutMaps.canary.KeyG = 'g';
-			layoutMaps.canary.KeyH = 'm';
-			layoutMaps.canary.KeyT = 'b';
-			layoutMaps.canary.KeyU = 'f';
+			layoutMaps.canary.KeyZ = "q";
+			layoutMaps.canary.KeyX = "j";
+			layoutMaps.canary.KeyC = "v";
+			layoutMaps.canary.KeyV = "d";
+			layoutMaps.canary.KeyB = "k";
+			layoutMaps.canary.KeyN = "x";
+			layoutMaps.canary.KeyG = "g";
+			layoutMaps.canary.KeyH = "m";
+			layoutMaps.canary.KeyT = "b";
+			layoutMaps.canary.KeyU = "f";
 			break;
 	}
 
-	if(state.currentLayout == 'custom') {
-		openUIButton.style.display = 'block';
+	if (state.currentLayout == "custom") {
+		openUIButton.style.display = "block";
 		startCustomKeyboardEditing();
-	}else {
-		customInput.style.transform = 'scaleX(0)';
-		openUIButton.style.display = 'none';
+	} else {
+		customInput.style.transform = "scaleX(0)";
+		openUIButton.style.display = "none";
 	}
 
 	for (let i = 1; i <= 6; i++) {
-		if(state.currentLayout == 'tarmak' || state.currentLayout == 'tarmakdh') {
-			qs('.lvl'+i).innerHTML = 'Step '+(i-1);
+		if (state.currentLayout == "tarmak" || state.currentLayout == "tarmakdh") {
+			qs(".lvl" + i).innerHTML = "Step " + (i - 1);
 		} else {
-			qs('.lvl'+i).innerHTML = 'Level '+i;
+			qs(".lvl" + i).innerHTML = "Level " + i;
 		}
 	}
 
@@ -133,68 +133,87 @@ export function updateLayoutUI(): void {
 	console.log(state.currentKeyboard);
 	state.letterDictionary = levelDictionaries[state.currentLayout];
 
-	if(state.currentLayout == 'custom'){
+	if (state.currentLayout == "custom") {
 		customUIKeyInput.focus();
 	}
 }
 
 export function updateCheatsheetStyling(level: number): void {
-	const allKeys = qsa('.key');
-	for(const n of allKeys) {
-		n.classList.add('inactive');
-		n.classList.remove('active');
-		n.classList.remove('homeRow');
-		n.classList.remove('currentLevelKeys');
-		n.classList.remove('punctuation');
-		n.innerHTML=`
+	const allKeys = qsa(".key");
+	for (const n of allKeys) {
+		n.classList.add("inactive");
+		n.classList.remove("active");
+		n.classList.remove("homeRow");
+		n.classList.remove("currentLevelKeys");
+		n.classList.remove("punctuation");
+		n.innerHTML = `
 			<span class='letter'></span>
-		`
+		`;
 
 		const objKeys = Object.keys(state.letterDictionary);
-		const showOnlyCurrentLevelKeys = state.currentLayout == 'armenian' && level < 7;
+		const showOnlyCurrentLevelKeys =
+			state.currentLayout == "armenian" && level < 7;
 
-		for(let i = 0; i < level; i++) {
+		for (let i = 0; i < level; i++) {
 			const letter = state.keyboardMap[n.id];
 			let shiftLetter = "";
-			if(state.keyboardMap.shiftLayer != 'default' && state.keyboardMap.shiftLayer[n.id]) {
+			if (
+				state.keyboardMap.shiftLayer != "default" &&
+				state.keyboardMap.shiftLayer[n.id]
+			) {
 				shiftLetter = state.keyboardMap.shiftLayer[n.id];
 			}
 
-			const lettersToCheck = state.letterDictionary[objKeys[i]]+state.punctuation;
-			const displayLetter = getDisplayLetter(letter, shiftLetter, lettersToCheck);
+			const lettersToCheck =
+				state.letterDictionary[objKeys[i]] + state.punctuation;
+			const displayLetter = getDisplayLetter(
+				letter,
+				shiftLetter,
+				lettersToCheck,
+			);
 
-			if(lettersToCheck.includes(letter) || lettersToCheck.includes(shiftLetter)){
-				if(showOnlyCurrentLevelKeys && i < level-1) {
+			if (
+				lettersToCheck.includes(letter) ||
+				lettersToCheck.includes(shiftLetter)
+			) {
+				if (showOnlyCurrentLevelKeys && i < level - 1) {
 					continue;
 				}
-				n.innerHTML=`
-					<span class='letter'>`+ displayLetter + `</span>
-				`
-				n.classList.remove('inactive');
-				if(state.punctuation.includes(displayLetter)){
-					n.classList.remove('active');
-					n.classList.add('punctuation');
-				}else if(i==0){
-					n.classList.add('homeRow');
-				}else if(i==6){
+				n.innerHTML =
+					`
+					<span class='letter'>` +
+					displayLetter +
+					`</span>
+				`;
+				n.classList.remove("inactive");
+				if (state.punctuation.includes(displayLetter)) {
+					n.classList.remove("active");
+					n.classList.add("punctuation");
+				} else if (i == 0) {
+					n.classList.add("homeRow");
+				} else if (i == 6) {
 					// all words selected
-				}else if(i == level-1){
-					n.classList.remove('active');
-					n.classList.add('currentLevelKeys');
-				}else {
-					n.classList.add('active');
+				} else if (i == level - 1) {
+					n.classList.remove("active");
+					n.classList.add("currentLevelKeys");
+				} else {
+					n.classList.add("active");
 				}
 			}
 		}
 	}
 }
 
-function getDisplayLetter(letter: string, shiftLetter: string, lettersToCheck: string): string {
-	if(lettersToCheck.includes(letter)) {
+function getDisplayLetter(
+	letter: string,
+	shiftLetter: string,
+	lettersToCheck: string,
+): string {
+	if (lettersToCheck.includes(letter)) {
 		return letter;
 	}
-	if(shiftLetter && lettersToCheck.includes(shiftLetter)) {
+	if (shiftLetter && lettersToCheck.includes(shiftLetter)) {
 		return shiftLetter;
 	}
-	return '';
+	return "";
 }

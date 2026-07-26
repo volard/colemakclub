@@ -1,6 +1,11 @@
-import { layoutMaps, levelDictionaries, type LayoutMap, type LevelDictionary } from '../data/layoutData.js';
+import {
+	layoutMaps,
+	levelDictionaries,
+	type LayoutMap,
+	type LevelDictionary,
+} from "../data/layoutData.js";
 
-export type KeyboardType = 'ansi' | 'iso' | 'ortho';
+export type KeyboardType = "ansi" | "iso" | "ortho";
 export type CustomKeyboardState = Record<string, unknown>;
 export type CustomLevelsState = Record<string, string>;
 
@@ -47,9 +52,12 @@ export interface AppState {
 	initialCustomLevelsState: CustomLevelsState;
 }
 
-export function readBooleanSetting(key: string, defaultValue: boolean): boolean {
+export function readBooleanSetting(
+	key: string,
+	defaultValue: boolean,
+): boolean {
 	const value = localStorage.getItem(key);
-	return value === null ? defaultValue : value === 'true';
+	return value === null ? defaultValue : value === "true";
 }
 
 export function writeBooleanSetting(key: string, value: boolean): void {
@@ -62,21 +70,21 @@ export function readNumberSetting(key: string, defaultValue: number): number {
 }
 
 export function readLayoutSetting(): string {
-	const value = localStorage.getItem('currentLayout') || 'colemak';
+	const value = localStorage.getItem("currentLayout") || "colemak";
 	return parseLayoutName(value);
 }
 
 export function parseLayoutName(value: string): string {
-	return layoutMaps[value] ? value : 'colemak';
+	return layoutMaps[value] ? value : "colemak";
 }
 
 export function readKeyboardSetting(): KeyboardType {
-	const value = localStorage.getItem('currentKeyboard');
+	const value = localStorage.getItem("currentKeyboard");
 	return parseKeyboardType(value);
 }
 
 export function parseKeyboardType(value: string | null): KeyboardType {
-	return value == 'iso' || value == 'ortho' || value == 'ansi' ? value : 'ansi';
+	return value == "iso" || value == "ortho" || value == "ansi" ? value : "ansi";
 }
 
 export function createInitialState(): AppState {
@@ -84,30 +92,36 @@ export function createInitialState(): AppState {
 	return {
 		promptOffset: 0,
 		score: 0,
-		scoreMax: readNumberSetting('scoreMax', 50),
+		scoreMax: readNumberSetting("scoreMax", 50),
 		seconds: 0,
 		minutes: 0,
 		gameOn: false,
 		correct: 0,
 		errors: 0,
-		currentLevel: readNumberSetting('currentLevel', 1),
-		correctAnswer: '',
+		currentLevel: readNumberSetting("currentLevel", 1),
+		correctAnswer: "",
 		letterIndex: 0,
-		onlyLower: readBooleanSetting('onlyLower', true),
-		answerString: '',
+		onlyLower: readBooleanSetting("onlyLower", true),
+		answerString: "",
 		currentLayout,
 		currentKeyboard: readKeyboardSetting(),
 		keyboardMap: layoutMaps[currentLayout],
 		letterDictionary: levelDictionaries[currentLayout],
 		shiftDown: false,
 		fullSentenceMode: false,
-		fullSentenceModeEnabled: readBooleanSetting('fullSentenceModeEnabled', false),
-		requireBackspaceCorrection: readBooleanSetting('requireBackspaceCorrection', true),
-		timeLimitMode: readBooleanSetting('timeLimitMode', false),
-		wordScrollingMode: readBooleanSetting('wordScrollingMode', true),
-		showCheatsheet: readBooleanSetting('showCheatsheet', true),
-		playSoundOnClick: readBooleanSetting('playSoundOnClick', false),
-		playSoundOnError: readBooleanSetting('playSoundOnError', false),
+		fullSentenceModeEnabled: readBooleanSetting(
+			"fullSentenceModeEnabled",
+			false,
+		),
+		requireBackspaceCorrection: readBooleanSetting(
+			"requireBackspaceCorrection",
+			true,
+		),
+		timeLimitMode: readBooleanSetting("timeLimitMode", false),
+		wordScrollingMode: readBooleanSetting("wordScrollingMode", true),
+		showCheatsheet: readBooleanSetting("showCheatsheet", true),
+		playSoundOnClick: readBooleanSetting("playSoundOnClick", false),
+		playSoundOnError: readBooleanSetting("playSoundOnError", false),
 		deleteFirstLine: false,
 		deleteLatestWord: false,
 		sentenceStartIndex: -1,
@@ -118,7 +132,7 @@ export function createInitialState(): AppState {
 		idCount: 0,
 		answerWordArray: [],
 		answerLetterArray: [],
-		punctuation: localStorage.getItem('punctuation') || '',
+		punctuation: localStorage.getItem("punctuation") || "",
 		requiredLetters: [],
 		initialCustomKeyboardState: {},
 		initialCustomLevelsState: {},

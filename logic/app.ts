@@ -1,4 +1,4 @@
-import { customLayout } from './dom/keyboardDivs.js';
+import { customLayout } from "./dom/keyboardDivs.js";
 import {
 	capitalLettersAllowed,
 	customInput,
@@ -17,16 +17,25 @@ import {
 	wordLimitModeButton,
 	wordLimitModeInput,
 	wordScrollingModeButton,
-} from './dom/elements.js';
-import { state } from './session/state.js';
-import { createTestSets } from './session/trainer.js';
-import { reset } from './session/gameSession.js';
-import { startGameClock } from './session/gameClock.js';
-import { startTypingInput } from './session/typingInput.js';
-import { switchLevel } from './ui/layoutSelection.js';
-import { openMenu, toggleFullSentenceModeUI, toggleTimeLimitModeUI, toggleWordScrollingModeUI } from './ui/preferences.js';
-import { updateCheatsheetStyling, updateCheatsheetVisibility, updateLayoutUI } from './ui/keyboardDisplay.js';
-import { startGlobalEvents } from './ui/globalEvents.js';
+} from "./dom/elements.js";
+import { state } from "./session/state.js";
+import { createTestSets } from "./session/trainer.js";
+import { reset } from "./session/gameSession.js";
+import { startGameClock } from "./session/gameClock.js";
+import { startTypingInput } from "./session/typingInput.js";
+import { switchLevel } from "./ui/layoutSelection.js";
+import {
+	openMenu,
+	toggleFullSentenceModeUI,
+	toggleTimeLimitModeUI,
+	toggleWordScrollingModeUI,
+} from "./ui/preferences.js";
+import {
+	updateCheatsheetStyling,
+	updateCheatsheetVisibility,
+	updateLayoutUI,
+} from "./ui/keyboardDisplay.js";
+import { startGlobalEvents } from "./ui/globalEvents.js";
 
 start();
 init();
@@ -37,7 +46,7 @@ function start() {
 	//qs('.cheatsheet').innerHTML = keyboardDivs;
 	inputKeyboard.innerHTML = customLayout;
 	// state.scoreMax = wordLimitModeInput.value;
-	customInput.style.display = 'flex';
+	customInput.style.display = "flex";
 
 	if (!state.wordScrollingMode) {
 		toggleWordScrollingModeUI();
@@ -52,9 +61,9 @@ function start() {
 	}
 
 	// if true, user keyboard input will be mapped to the chosen layout. No mapping otherwise
-	if (localStorage.getItem('keyRemapping') === 'true') {
+	if (localStorage.getItem("keyRemapping") === "true") {
 		mappingStatusButton.checked = true;
-		mappingStatusText.innerText = 'on';
+		mappingStatusText.innerText = "on";
 	}
 
 	layout.value = state.currentLayout;
@@ -71,7 +80,7 @@ function start() {
 	playSoundOnClickButton.checked = state.playSoundOnClick;
 	playSoundOnErrorButton.checked = state.playSoundOnError;
 
-	if (localStorage.getItem('preferenceMenu')) {
+	if (localStorage.getItem("preferenceMenu")) {
 		openMenu();
 	}
 
@@ -85,7 +94,6 @@ function start() {
 
 	updateLayoutUI();
 }
-
 
 // some of the stuff in this function should probably be put into reset and we should examine when reset is called
 // the rest should be in start(), which works like an actual init function should

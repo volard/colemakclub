@@ -1,7 +1,7 @@
-import { wordSources } from '../data/wordData.js';
-import { state } from './state.js';
+import { wordSources } from "../data/wordData.js";
+import { state } from "./state.js";
 
-type LevelId = 'lvl1' | 'lvl2' | 'lvl3' | 'lvl4' | 'lvl5' | 'lvl6' | 'lvl7';
+type LevelId = "lvl1" | "lvl2" | "lvl3" | "lvl4" | "lvl5" | "lvl6" | "lvl7";
 
 type WordSource = {
 	alphabet: string;
@@ -20,7 +20,11 @@ export var wordLists: Record<LevelId, string[]> = {
 
 export var customList: string[] = [];
 
-export function getPosition(target: string, subString: string, n: number): number {
+export function getPosition(
+	target: string,
+	subString: string,
+	n: number,
+): number {
 	return target.split(subString, n).join(subString).length;
 }
 
@@ -40,11 +44,12 @@ export function containsAll(target: string, pattern: string[]): boolean {
 	return value >= pattern.length;
 }
 
-export function clearLists(): void {
+export function clearLists(): void {}
 
-}
-
-export function generateList(lettersToInclude: string, requiredLetters: string): string[] {
+export function generateList(
+	lettersToInclude: string,
+	requiredLetters: string,
+): string[] {
 	const sourceMap = wordSources as Record<string, WordSource>;
 	const wordSource = sourceMap[state.currentLayout] || sourceMap.default;
 	const alphabet = wordSource.alphabet;
@@ -60,7 +65,10 @@ export function generateList(lettersToInclude: string, requiredLetters: string):
 	const wordList: string[] = [];
 
 	sourceList.forEach((word) => {
-		if (!contains(word.toLowerCase(), excludes) && contains(word, requiredLetters.split(''))) {
+		if (
+			!contains(word.toLowerCase(), excludes) &&
+			contains(word, requiredLetters.split(""))
+		) {
 			wordList.push(word);
 		}
 	});
