@@ -54,7 +54,6 @@ import {
 	selectInputKey,
 	switchSelectedInputKey,
 } from "./customEditorDom.js";
-import { updateCheatsheetStyling } from "./keyboardDisplay.js";
 
 const keyDirections: Record<string, InputKeyDirection> = {
 	ArrowDown: "down",
@@ -87,7 +86,6 @@ function refreshCustomEditorFromState(): void {
 	refreshCustomKeyActives(
 		levelDictionaries.custom[currentCustomLevelName()] ?? "",
 	);
-	updateCheatsheetStyling(state.currentLevel);
 }
 
 function readJsonFileInput(
@@ -257,9 +255,6 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 
 		assignCustomKey(k.id ? keyMapCode(k) : null, e.key, currentUILev);
 		refreshCustomWordAlphabet();
-
-		// this updates the main keyboard in real time. Could be ommited if performance needs a boost
-		updateCheatsheetStyling(state.currentLevel);
 
 		// switch to next input key
 		switchSelectedInputKey("right");

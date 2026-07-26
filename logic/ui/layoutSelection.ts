@@ -7,7 +7,6 @@ import {
 	keyboard,
 	layout,
 	mappingStatusButton,
-	mappingStatusText,
 } from "../dom/elements.js";
 import { reset } from "../session/gameSession.js";
 import {
@@ -135,12 +134,8 @@ export function switchLevel(lev: number) {
 // listener for keyboard mapping toggle switch
 mappingStatusButton.addEventListener("click", () => {
 	if (localStorage.getItem("keyRemapping") === "true") {
-		// change the status text
-		mappingStatusText.innerText = "off";
 		writeBooleanSetting("keyRemapping", false);
 	} else {
-		// change the status text
-		mappingStatusText.innerText = "on";
 		writeBooleanSetting("keyRemapping", true);
 	}
 

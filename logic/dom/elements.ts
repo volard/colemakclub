@@ -39,13 +39,11 @@ export var buttons = qs<HTMLElement>("nav").children,
 	select = qs<HTMLSelectElement>("select"),
 	layout = qs<HTMLSelectElement>("#layout"),
 	keyboard = qs<HTMLSelectElement>("#keyboard"),
-	mappingStatusButton = qs<HTMLInputElement>("#mappingToggle label input"),
-	mappingStatusText = qs<HTMLElement>("#mappingToggle h6 span");
+	mappingStatusButton = qs<HTMLInputElement>("#mappingToggle input");
 
 // preference menu
 export var preferenceButton = qs<HTMLElement>(".preferenceButton"),
 	preferenceMenu = qs<HTMLElement>(".preferenceMenu"),
-	closePreferenceButton = qs<HTMLElement>(".closePreferenceButton"),
 	capitalLettersAllowed = qs<HTMLInputElement>(".capitalLettersAllowed"),
 	fullSentenceModeToggle = qs<HTMLInputElement>(".fullSentenceMode"),
 	fullSentenceModeLevelButton = qs<HTMLElement>(".lvl8"),

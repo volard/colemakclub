@@ -11,6 +11,8 @@
 </head>
 <body>
 
+	<h1><span id="layoutName">Typing</span> Club</h1>
+
 	<div id='selectors'>
 		<div>
 			<select id='layout' autocomplete="off"></select>
@@ -27,7 +29,6 @@
 
 	<button class='preferenceButton' type='button'></button>
 	<div class='preferenceMenu'>
-		<button class='closePreferenceButton' type='button'></button>
 		<ul class='preferences'>
 			<li>Capital Letters Allowed<input class='capitalLettersAllowed' type="checkbox"autocomplete="off"></li>
 			<li>Require Backspace Correction<input class='requireBackspaceCorrectionToggle' type="checkbox" autocomplete="off" checked></li>
@@ -37,14 +38,15 @@
 				<input class='wordScrollingModeButton' type="checkbox" autocomplete="off"checked>
 			</li>
 			<li>
+				Time Limit Mode
 				<input class='timeLimitModeInput noDisplay' type="number" value="60"autocomplete="off">
-				Time Limit Mode<input class='timeLimitModeButton' type="checkbox"autocomplete="off">
+				<input class='timeLimitModeButton' type="checkbox"autocomplete="off">
 			</li>
 			<li>
+				Word Limit Mode
 				<input class='wordLimitModeInput' type="number" value="50" step="10"autocomplete="off">
-				Word Limit Mode <input class='wordLimitModeButton' type="checkbox" autocomplete="off"checked>
+				<input class='wordLimitModeButton' type="checkbox" autocomplete="off"checked>
 			</li>
-			<li>Show Cheatsheet<input class='showCheatsheetButton' type="checkbox" autocomplete="off" checked></li>
 			<li>Play Sound On Click<input class='playSoundOnClick' type="checkbox" autocomplete="off"></li>
 			<li>Play Sound On Error<input class='playSoundOnError' type="checkbox" autocomplete="off"></li>
 		</ul>
@@ -89,8 +91,6 @@
 
 	<section id="main">
 
-		<h1><span id="layoutName">Typing</span> Club</h1>
-
 		<div class='typingArea'>
 			<div class='fade' id='fadeElement'>
 				<div class='noDisplay prompt'></div>
@@ -108,19 +108,21 @@
 		</div>
 		<div class='cheatsheetContainer'>
 			<div class='cheatsheet'></div>
-			<div class='keyboardControls'>
-				<button class='keyboardDisplayToggle' type='button'>Hide Keyboard</button>
-				<button class='openUIButton' type='button'></button>
-			</div>
 		</div>
 	</section>
 
-	<div  id='mappingToggle'>
-		<h6>Keyboard Mapping: <span>off</span></h6>
-		<label class="switch" >
+	<div class='practiceToggles'>
+		<label class='inlineToggle' id='mappingToggle'>
+			<span>Keyboard Mapping</span>
 			<input type="checkbox"  autocomplete="off" aria-label="Keyboard Mapping">
- 			<span  class="slider"></span>
+			<span  class="slider"></span>
 		</label>
+		<label class='inlineToggle'>
+			<span>Keyboard Display</span>
+			<input class='showCheatsheetButton keyboardDisplayToggle' type="checkbox" autocomplete="off" checked aria-label="Keyboard Display">
+			<span class='slider'></span>
+		</label>
+		<button class='openUIButton' type='button' aria-label='Edit custom layout'></button>
 	</div>
 
 

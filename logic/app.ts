@@ -8,7 +8,6 @@ import {
 	keyboard,
 	layout,
 	mappingStatusButton,
-	mappingStatusText,
 	playSoundOnClickButton,
 	playSoundOnErrorButton,
 	punctuationModeButton,
@@ -67,7 +66,6 @@ function start() {
 	// if true, user keyboard input will be mapped to the chosen layout. No mapping otherwise
 	if (localStorage.getItem("keyRemapping") === "true") {
 		mappingStatusButton.checked = true;
-		mappingStatusText.innerText = "on";
 	}
 
 	layout.value = state.currentLayout;

@@ -19,11 +19,9 @@ import { startCustomKeyboardEditing } from "./customLayoutEditor.js";
 export function updateCheatsheetVisibility(): void {
 	if (state.showCheatsheet) {
 		qs(".cheatsheet").classList.remove("noDisplay");
-		keyboardDisplayToggle.innerText = "Hide Keyboard";
 		keyboardDisplayToggle.setAttribute("aria-pressed", "true");
 	} else {
 		qs(".cheatsheet").classList.add("noDisplay");
-		keyboardDisplayToggle.innerText = "Show Keyboard";
 		keyboardDisplayToggle.setAttribute("aria-pressed", "false");
 	}
 	showCheatsheetButton.checked = state.showCheatsheet;

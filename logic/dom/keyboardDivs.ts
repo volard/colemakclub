@@ -103,7 +103,7 @@ export var isoDivs = `
 		<div class="key" id='KeyP'><span class="letter"></span></div>
 		<div class="key" id='BracketLeft'><span class="letter"></span></div>
 		<div class="key" id='BracketRight'><span class="letter"></span></div>
-		<div class="onepointfiveu">
+		<div class="onepointfiveu isoEnterKey">
 			<div class="key" id='ISOEnterTop'></div>
 			<div class="key" id='ISOEnterBot'></div>
 		</div>

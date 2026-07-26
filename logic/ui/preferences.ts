@@ -2,12 +2,10 @@ import { init } from "../app.js";
 import { inputNumber, qs } from "../dom/dom.js";
 import {
 	capitalLettersAllowed,
-	closePreferenceButton,
 	customInput,
 	fullSentenceModeLevelButton,
 	fullSentenceModeToggle,
 	input,
-	keyboardDisplayToggle,
 	playSoundOnClickButton,
 	playSoundOnErrorButton,
 	preferenceButton,
@@ -62,11 +60,6 @@ document.addEventListener("keydown", (e) => {
 // listener for preference menu button
 preferenceButton.addEventListener("click", () => {
 	openMenu();
-});
-
-// listener for preference menu close button
-closePreferenceButton.addEventListener("click", () => {
-	closeMenu();
 });
 
 // capital letters allowed
@@ -235,12 +228,6 @@ punctuationModeButton.addEventListener("click", () => {
 
 // show cheatsheet toggle
 showCheatsheetButton.addEventListener("click", () => {
-	state.showCheatsheet = !state.showCheatsheet;
-	writeBooleanSetting("showCheatsheet", state.showCheatsheet);
-	updateCheatsheetVisibility();
-});
-
-keyboardDisplayToggle.addEventListener("click", () => {
 	state.showCheatsheet = !state.showCheatsheet;
 	writeBooleanSetting("showCheatsheet", state.showCheatsheet);
 	updateCheatsheetVisibility();
