@@ -45,6 +45,15 @@ function currentCustomLevelName(): string {
 	return qs(".currentCustomUILevel").innerHTML;
 }
 
+function keyRow(key: Element): Element {
+	return key.parentElement;
+}
+
+function keyPositionInRow(key: Element): number {
+	const keys = Array.from(keyRow(key).children);
+	return keys.indexOf(key);
+}
+
 function cloneLayoutMap(layoutMap: LayoutMap): LayoutMap {
 	return {
 		...layoutMap,
@@ -284,58 +293,36 @@ function loadCustomLevels(newCustomLevels: LevelDictionary): void {
 // switches the focus to the next input key, determined by the direction parameter
 // Parameter is either left, right, up, or down
 function switchSelectedInputKey(direction: InputKeyDirection): void {
+	const currentKey = requireSelectedInputKey();
 	let k: Element; // the key to jump to
 	if (direction === "right") {
-		k = requireSelectedInputKey().nextElementSibling;
+		k = currentKey.nextElementSibling;
 	} else if (direction === "left") {
-		k = requireSelectedInputKey().previousElementSibling;
+		k = currentKey.previousElementSibling;
 	} else if (direction === "up") {
-		let keyPosition = 0;
-		const currentKey = requireSelectedInputKey();
-		for (let i = 0; i < currentKey.parentElement.children.length; i++) {
-			if (currentKey.parentElement.children[i] === currentKey) {
-				keyPosition = i;
-				break;
-			}
-		}
 		k =
-			requireSelectedInputKey().parentElement.previousElementSibling.children[
-				keyPosition
+			keyRow(currentKey).previousElementSibling.children[
+				keyPositionInRow(currentKey)
 			];
 	} else if (direction === "down") {
-		let keyPosition = 0;
-		const currentKey = requireSelectedInputKey();
-		for (let i = 0; i < currentKey.parentElement.children.length; i++) {
-			if (currentKey.parentElement.children[i] === currentKey) {
-				keyPosition = i;
-				break;
-			}
-		}
 		k =
-			requireSelectedInputKey().parentElement.nextElementSibling.children[
-				keyPosition
+			keyRow(currentKey).nextElementSibling.children[
+				keyPositionInRow(currentKey)
 			];
 	}
 
 	if (k.classList.contains("finalKey")) {
 		//if last valid key on keyboard, don't change keysz
-		k = requireSelectedInputKey();
+		k = currentKey;
 	} else if (k.classList.contains("rowEnd")) {
 		// if last valid key on row, move down a row
-		k = requireSelectedInputKey().parentElement.nextElementSibling.children[1];
+		k = keyRow(currentKey).nextElementSibling.children[1];
 	} else if (k.classList.contains("rowStart")) {
 		// if first valid key on row, move up a row
-		k =
-			requireSelectedInputKey().parentElement.previousElementSibling
-				.children[11];
+		k = keyRow(currentKey).previousElementSibling.children[11];
 	}
 
-	clearSelectedInput();
-	k.classList.add("selectedInputKey");
-	if (keyLabel(k).innerHTML === "") {
-		keyLabel(k).innerHTML = "_";
-	}
-	keyLabel(k).classList.add("pulse");
+	selectInputKey(k);
 }
 
 // remove 'selectedInputKey' from any keys previously clicked
