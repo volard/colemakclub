@@ -41,6 +41,10 @@ function keyMapCode(key: Element): string {
 	return key.id.replace("custom", "").replace("shift", "");
 }
 
+function keyLetter(key: Element): string {
+	return keyLabel(key).innerHTML;
+}
+
 function currentCustomLevelName(): string {
 	return qs(".currentCustomUILevel").innerHTML;
 }
@@ -87,6 +91,48 @@ function cloneLevelDictionary(
 	levelDictionary: LevelDictionary,
 ): LevelDictionary {
 	return { ...levelDictionary };
+}
+
+function addLetterToLevels(levelName: string, letter: string): void {
+	levelDictionaries.custom[levelName] += letter;
+	levelDictionaries.custom.lvl7 += letter;
+}
+
+// given a key object, k, remove a value of the letter on k from all levels
+function removeKeyFromLevels(k: Element): void {
+	const letter = keyLetter(k);
+	for (const lvl of Object.keys(levelDictionaries.custom)) {
+		levelDictionaries.custom[lvl] = levelDictionaries.custom[lvl].replace(
+			letter,
+			"",
+		);
+	}
+}
+
+function clearCustomKeyMapping(k: Element): void {
+	const keyCode = keyMapCode(k);
+	layoutMaps.custom[keyCode] = " ";
+	getEditableShiftLayer(layoutMaps.custom)[keyCode] = " ";
+}
+
+function assignCustomKey(k: Element, letter: string, levelName: string): void {
+	if (k.id) {
+		const keyCode = keyMapCode(k);
+		if (!state.shiftDown) {
+			layoutMaps.custom[keyCode] = letter;
+		}
+
+		getEditableShiftLayer(layoutMaps.custom)[keyCode] = letter.toUpperCase();
+	}
+
+	addLetterToLevels(levelName, letter);
+}
+
+function deleteCustomKey(k: Element): void {
+	if (k.id) {
+		clearCustomKeyMapping(k);
+	}
+	removeKeyFromLevels(k);
 }
 
 // listener for custom layout ui open button
@@ -180,7 +226,7 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 	const k = requireSelectedInputKey();
 
 	// if there was already a value for this key, remove it from all levels
-	if (keyLabel(k).innerHTML !== "_") {
+	if (keyLetter(k) !== "_") {
 		removeKeyFromLevels(k);
 	}
 
@@ -196,22 +242,7 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 		// }
 		k.classList.add("active");
 
-		// new keyMapping Data
-		if (k.id) {
-			const keyCode = keyMapCode(k);
-			if (!state.shiftDown) {
-				layoutMaps.custom[keyCode] = e.key;
-			}
-
-			getEditableShiftLayer(layoutMaps.custom)[keyCode] = e.key.toUpperCase();
-		}
-
-		//new levels data
-		levelDictionaries.custom[currentUILev] += e.key;
-		levelDictionaries.custom.lvl7 += e.key;
-		//console.log('new key ' + currentUILev + e.key);
-
-		// associate the key element with the current selected level
+		assignCustomKey(k, e.key, currentUILev);
 
 		// this updates the main keyboard in real time. Could be ommited if performance needs a boost
 		updateCheatsheetStyling(state.currentLevel);
@@ -221,16 +252,12 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 	} else if (e.keyCode === 8 || e.keyCode === 46) {
 		// switchSelectedInputKey('left');
 		// if backspace, remove letter from the ui element and the keyboard map
-		const keyCode = keyMapCode(k);
 		keyLabel(k).innerHTML = "_";
 		k.classList.remove("active");
-		getEditableShiftLayer(layoutMaps.custom)[keyCode] = " ";
 
 		// remove deleted letter from keymapping and levels
 		if (k.id) {
-			//console.log('key added to mapping ' + e.key);
-			layoutMaps.custom[keyCode] = " ";
-			removeKeyFromLevels(k);
+			deleteCustomKey(k);
 		}
 	} else if (e.keyCode === 37) {
 		switchSelectedInputKey("left");
@@ -245,22 +272,6 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 	// clear input field
 	customUIKeyInput.value = "";
 });
-
-// given a key object, k, remove a value of the letter on k from all levels
-function removeKeyFromLevels(k: Element): void {
-	const lvls = Object.keys(levelDictionaries.custom);
-	for (const lvl of lvls) {
-		const keyCode = keyMapCode(k);
-		//console.log(levelDictionaries.custom.lvl[keyCode]);
-		// replace any instances of letter previously found on key
-		levelDictionaries.custom[lvl] = levelDictionaries.custom[lvl].replace(
-			keyLabel(k).innerHTML,
-			"",
-		);
-		// replace mapping for letter previously found on key
-		layoutMaps.custom[keyCode] = " ";
-	}
-}
 
 // sets the custom keyboard layout to be equal to the json parameter passed in
 function loadCustomLayout(newCustomLayout: LayoutMap): void {
