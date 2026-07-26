@@ -126,14 +126,14 @@ export function startCustomKeyboardEditing(): void {
 		levelDictionaries.custom,
 	);
 	// customInput.style.display = 'flex';
-	customInput.style.transform = "scaleX(1)";
+	customInput.style.transform = "translate(-50%, -50%) scaleX(1)";
 	const k = qs(".defaultSelectedKey");
 	selectInputKey(k);
 }
 
 // listener for the custom layout ui 'done' button
 saveButton.addEventListener("click", () => {
-	customInput.style.transform = "scaleX(0)";
+	customInput.style.transform = "translate(-50%, -50%) scaleX(0)";
 	// remove active class from current key
 	clearSelectedInput();
 	saveCustomLayoutToStorage();
@@ -143,7 +143,7 @@ saveButton.addEventListener("click", () => {
 
 // listener for the custom layout ui 'done' button
 discardButton.addEventListener("click", () => {
-	customInput.style.transform = "scaleX(0)";
+	customInput.style.transform = "translate(-50%, -50%) scaleX(0)";
 	// remove active class from current key
 	clearSelectedInput();
 

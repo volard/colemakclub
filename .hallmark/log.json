@@ -1,0 +1,10 @@
+[
+	{
+		"date": "2026-07-26",
+		"scope": "app",
+		"macrostructure": "Workbench",
+		"theme": "custom graphite workbench",
+		"enrichment": "none",
+		"brief": "Typing trainer app redesign"
+	}
+]

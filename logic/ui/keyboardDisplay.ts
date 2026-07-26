@@ -121,7 +121,7 @@ export function updateLayoutUI(): void {
 		openUIButton.style.display = "block";
 		startCustomKeyboardEditing();
 	} else {
-		customInput.style.transform = "scaleX(0)";
+		customInput.style.transform = "translate(-50%, -50%) scaleX(0)";
 		openUIButton.style.display = "none";
 	}
 

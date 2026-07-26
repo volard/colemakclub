@@ -39,7 +39,7 @@ export function openMenu() {
 }
 
 export function closeMenu() {
-	preferenceMenu.style.right = "-37vh";
+	preferenceMenu.style.right = "-24rem";
 	localStorage.removeItem("preferenceMenu");
 }
 
@@ -50,8 +50,8 @@ document.addEventListener("keydown", (e) => {
 		closeMenu();
 
 		// close custom ui menu
-		if (customInput.style.transform !== "scaleX(0)") {
-			customInput.style.transform = "scaleX(0)";
+		if (customInput.style.transform !== "translate(-50%, -50%) scaleX(0)") {
+			customInput.style.transform = "translate(-50%, -50%) scaleX(0)";
 			// remove active class from current key
 			clearSelectedInput();
 			init();
