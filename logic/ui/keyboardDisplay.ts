@@ -162,8 +162,6 @@ export function updateCheatsheetStyling(level: number): void {
 		`;
 
 		const objKeys = Object.keys(state.letterDictionary);
-		const showOnlyCurrentLevelKeys =
-			state.currentLayout === "armenian" && level < 7;
 
 		for (let i = 0; i < level; i++) {
 			const letter = getKeyLetter(state.keyboardMap, n.id);
@@ -182,9 +180,6 @@ export function updateCheatsheetStyling(level: number): void {
 				shiftLetter !== "" && lettersToCheck.includes(shiftLetter);
 
 			if (matchesLetter || matchesShiftLetter) {
-				if (showOnlyCurrentLevelKeys && i < level - 1) {
-					continue;
-				}
 				n.innerHTML =
 					`
 					<span class='letter'>` +
