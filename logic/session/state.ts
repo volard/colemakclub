@@ -84,7 +84,7 @@ export function readKeyboardSetting(): KeyboardType {
 }
 
 export function parseKeyboardType(value: string | null): KeyboardType {
-	return value == "iso" || value == "ortho" || value == "ansi" ? value : "ansi";
+	return value === "iso" || value === "ortho" || value === "ansi" ? value : "ansi";
 }
 
 export function createInitialState(): AppState {

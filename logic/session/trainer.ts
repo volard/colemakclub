@@ -23,7 +23,7 @@ export function generateLine(maxWords: number): string {
 	if (state.fullSentenceMode) {
 		// let rand = Math.floor(Math.random()*35);
 		const rand = 0;
-		if (state.sentenceStartIndex == -1) {
+		if (state.sentenceStartIndex === -1) {
 			state.sentenceStartIndex = getPosition(sentence, ".", rand) + 1;
 			state.sentenceEndIndex =
 				sentence
@@ -110,7 +110,7 @@ export function generateLine(maxWords: number): string {
 				// remove any new key letters from our required list
 				removeIncludedLetters(state.requiredLetters, wordToAdd);
 				// if we have used all required letters, reset it
-				if (state.requiredLetters.length == 0) {
+				if (state.requiredLetters.length === 0) {
 					state.requiredLetters = startingLetters.split("");
 				}
 			}
@@ -132,7 +132,7 @@ export function generateLine(maxWords: number): string {
 		let wordsCreated = 0;
 		if (
 			levelDictionaries[state.currentLayout][`lvl${state.currentLevel}`]
-				.length == 0
+				.length === 0
 		) {
 			str = "";
 		} else {
@@ -188,8 +188,8 @@ function containsUpperCase(word: string): boolean {
 	let result = false;
 	word.split("").forEach((letter) => {
 		if (
-			letter.toLowerCase() != letter.toUpperCase() &&
-			letter == letter.toUpperCase()
+			letter.toLowerCase() !== letter.toUpperCase() &&
+			letter === letter.toUpperCase()
 		) {
 			result = true;
 		}
@@ -209,7 +209,7 @@ export function createTestSets(): void {
 		// if 'all words' on a custom layout, don't add letters from the dictionary, because
 		// level 7 contains the whole alphabet, and the user might not have asigned every letter to
 		// a key. Instead, this level should be the same as the previous, just with every letter required
-		if (state.currentLayout != "custom" || i != 6) {
+		if (state.currentLayout !== "custom" || i !== 6) {
 			requiredLetters =
 				levelDictionaries[state.currentLayout][`lvl${i + 1}`] +
 				state.punctuation;
@@ -237,7 +237,7 @@ export function handleCorrectWord(): void {
 	state.answerWordArray.shift();
 
 	if (
-		promptElement.children[0].children.length - 1 == 0 ||
+		promptElement.children[0].children.length - 1 === 0 ||
 		state.wordIndex >= promptElement.children[0].children.length - 1
 	) {
 		console.log(`new line ${promptElement}`);

@@ -112,7 +112,7 @@ export function updateLayoutUI(): void {
 			break;
 	}
 
-	if (state.currentLayout == "custom") {
+	if (state.currentLayout === "custom") {
 		openUIButton.style.display = "block";
 		startCustomKeyboardEditing();
 	} else {
@@ -121,7 +121,7 @@ export function updateLayoutUI(): void {
 	}
 
 	for (let i = 1; i <= 6; i++) {
-		if (state.currentLayout == "tarmak" || state.currentLayout == "tarmakdh") {
+		if (state.currentLayout === "tarmak" || state.currentLayout === "tarmakdh") {
 			qs(`.lvl${i}`).innerHTML = `Step ${i - 1}`;
 		} else {
 			qs(`.lvl${i}`).innerHTML = `Level ${i}`;
@@ -133,7 +133,7 @@ export function updateLayoutUI(): void {
 	console.log(state.currentKeyboard);
 	state.letterDictionary = levelDictionaries[state.currentLayout];
 
-	if (state.currentLayout == "custom") {
+	if (state.currentLayout === "custom") {
 		customUIKeyInput.focus();
 	}
 }
@@ -152,13 +152,13 @@ export function updateCheatsheetStyling(level: number): void {
 
 		const objKeys = Object.keys(state.letterDictionary);
 		const showOnlyCurrentLevelKeys =
-			state.currentLayout == "armenian" && level < 7;
+			state.currentLayout === "armenian" && level < 7;
 
 		for (let i = 0; i < level; i++) {
 			const letter = state.keyboardMap[n.id];
 			let shiftLetter = "";
 			if (
-				state.keyboardMap.shiftLayer != "default" &&
+				state.keyboardMap.shiftLayer !== "default" &&
 				state.keyboardMap.shiftLayer[n.id]
 			) {
 				shiftLetter = state.keyboardMap.shiftLayer[n.id];
@@ -189,11 +189,11 @@ export function updateCheatsheetStyling(level: number): void {
 				if (state.punctuation.includes(displayLetter)) {
 					n.classList.remove("active");
 					n.classList.add("punctuation");
-				} else if (i == 0) {
+				} else if (i === 0) {
 					n.classList.add("homeRow");
-				} else if (i == 6) {
+				} else if (i === 6) {
 					// all words selected
-				} else if (i == level - 1) {
+				} else if (i === level - 1) {
 					n.classList.remove("active");
 					n.classList.add("currentLevelKeys");
 				} else {

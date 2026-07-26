@@ -7,7 +7,7 @@ export function removeLatestPromptWord(): void {
 	// delete last line fromt promptElement and set the offset back to 0
 	const firstPromptLine = promptElement.firstChild as HTMLElement;
 	firstPromptLine.removeChild(firstPromptLine.firstChild as ChildNode);
-	if (firstPromptLine.children.length == 0) {
+	if (firstPromptLine.children.length === 0) {
 		promptElement.removeChild(firstPromptLine);
 	}
 	state.promptOffset = 0;
@@ -37,10 +37,10 @@ export function convertLineToHTML(letters: string): string {
 		//console.log(letters[i]);
 
 		// if last word in the list, close out the final word span tag
-		if (i == letters.length) {
+		if (i === letters.length) {
 			promptString += "</span> </span>";
 			state.idCount++;
-		} else if (letters[i] == " ") {
+		} else if (letters[i] === " ") {
 			// if letter is a space, that means we have a new word
 			//console.log('new word');
 			state.idCount++;

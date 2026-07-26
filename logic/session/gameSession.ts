@@ -81,7 +81,7 @@ export function reset(): void {
 
 	for (let i = 1; i <= 3; i++) {
 		addLineToPrompt();
-		if (i == 1) {
+		if (i === 1) {
 			state.correctAnswer = state.answerWordArray[0];
 		}
 	}
@@ -104,7 +104,7 @@ export function checkAnswerToIndex(): boolean {
 	// console.log('checking input ' +inputVal.slice(0,state.letterIndex) + "!");
 	// console.log(state.correctAnswer.slice(0,state.letterIndex)+ "!");
 	return (
-		inputVal.slice(0, state.letterIndex) ==
+		inputVal.slice(0, state.letterIndex) ===
 		state.correctAnswer.slice(0, state.letterIndex)
 	);
 }
@@ -114,7 +114,7 @@ export function checkAnswer(): boolean {
 	// user input
 	const inputVal = input.value;
 
-	return inputVal == state.correctAnswer;
+	return inputVal === state.correctAnswer;
 }
 
 export function endGame(): void {

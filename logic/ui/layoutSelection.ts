@@ -43,12 +43,12 @@ for (const button of buttons) {
 		const levelText = b.innerHTML.replace(/ /, "").toLowerCase();
 		// int representation of level we are choosing
 		let lev = Number(levelText[levelText.length - 1]);
-		if (state.currentLayout == "tarmak" || state.currentLayout == "tarmakdh") {
+		if (state.currentLayout === "tarmak" || state.currentLayout === "tarmakdh") {
 			lev++;
 		}
-		if (b.innerHTML == "All Words") {
+		if (b.innerHTML === "All Words") {
 			lev = 7;
-		} else if (b.innerHTML == "Full Sentences") {
+		} else if (b.innerHTML === "Full Sentences") {
 			lev = 8;
 		}
 		switchLevel(lev);
@@ -71,13 +71,13 @@ export function switchLevel(lev: number) {
 	qs(`.lvl${lev}`).classList.add("currentLevel");
 
 	// set full sentence mode to true
-	if (lev == 8) {
+	if (lev === 8) {
 		state.fullSentenceMode = true;
 	} else {
 		state.fullSentenceMode = false;
 	}
 
-	if (lev == 8) {
+	if (lev === 8) {
 		lev = 7;
 	}
 

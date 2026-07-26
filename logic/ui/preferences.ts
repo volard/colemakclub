@@ -46,11 +46,11 @@ export function closeMenu() {
 // close preference menu on escape key. While we're at it, also close custom
 // ui menu
 document.addEventListener("keydown", (e) => {
-	if (e.keyCode == 27) {
+	if (e.keyCode === 27) {
 		closeMenu();
 
 		// close custom ui menu
-		if (customInput.style.transform != "scaleX(0)") {
+		if (customInput.style.transform !== "scaleX(0)") {
 			customInput.style.transform = "scaleX(0)";
 			// remove active class from current key
 			clearSelectedInput();
@@ -122,7 +122,7 @@ export function toggleTimeLimitModeUI() {
 
 // time limit mode button; if this is checked, uncheck button for word limit and vice versa
 timeLimitModeButton.addEventListener("click", () => {
-	if (state.timeLimitMode == true) {
+	if (state.timeLimitMode === true) {
 		timeLimitModeButton.checked = true;
 	} else {
 		// change mode logic here
@@ -156,7 +156,7 @@ timeLimitModeInput.addEventListener("change", () => {
 // word Limit mode butto; if this is checked, uncheck button for time limit and vice versa
 // Toggle display of word limit mode input field
 wordLimitModeButton.addEventListener("click", () => {
-	if (state.timeLimitMode == false) {
+	if (state.timeLimitMode === false) {
 		wordLimitModeButton.checked = true;
 	} else {
 		// change mode logic here
@@ -219,7 +219,7 @@ wordScrollingModeButton.addEventListener("click", () => {
 punctuationModeButton.addEventListener("click", () => {
 	console.log("punctuation mode toggled");
 	// if turning punctuation mode on
-	if (state.punctuation == "") {
+	if (state.punctuation === "") {
 		state.punctuation = "'.-";
 	} else {
 		// if turning punctuation mode off

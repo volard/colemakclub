@@ -38,7 +38,7 @@ export function startTypingInput(): void {
 					// if shift key is pressed, get final input from
 					// keymap shift layer. If shiftlayer doesn't exist
 					// use a simple toUpperCase
-					if (state.keyboardMap.shiftLayer == "default") {
+					if (state.keyboardMap.shiftLayer === "default") {
 						input.value += state.keyboardMap[char].toUpperCase();
 					} else {
 						// get char from shiftLayer
@@ -57,7 +57,7 @@ export function startTypingInput(): void {
 			} else {
 				//console.log('special Key');
 			}
-			if (e.keyCode == 32) {
+			if (e.keyCode === 32) {
 				//console.log('space bar');
 				//input.value += " ";
 			}
@@ -117,7 +117,7 @@ export function startTypingInput(): void {
 		/*____________________accuracy checking____________________*/
 
 		// if we have a backspace, decrement letter index and role back the input value
-		if (e.keyCode == 8) {
+		if (e.keyCode === 8) {
 			//console.log('backspace');
 			if (!e.ctrlKey) {
 				input.value = input.value.substr(0, input.value.length - 1);
@@ -140,7 +140,7 @@ export function startTypingInput(): void {
 		if (checkAnswerToIndex()) {
 			input.style.color = "black";
 			// no points awarded for backspace
-			if (e.keyCode == 8) {
+			if (e.keyCode === 8) {
 				playClickSound();
 				// if backspace, color it grey again
 				if (e.ctrlKey) {
@@ -168,7 +168,7 @@ export function startTypingInput(): void {
 						).style.color = "gray";
 					}
 				}
-			} else if (!isSpecialKey(e) || e.keyCode == 32) {
+			} else if (!isSpecialKey(e) || e.keyCode === 32) {
 				playClickSound();
 				state.correct++;
 				// if letter (in the promp) exists, color it green
@@ -188,7 +188,7 @@ export function startTypingInput(): void {
 			console.log("error");
 			input.style.color = "red";
 			// no points awarded for backspace
-			if (e.keyCode == 8) {
+			if (e.keyCode === 8) {
 				playClickSound();
 				// if backspace, color it grey again
 				if (e.ctrlKey) {
@@ -216,7 +216,7 @@ export function startTypingInput(): void {
 						).style.color = "gray";
 					}
 				}
-			} else if (!isSpecialKey(e) || e.keyCode == 32) {
+			} else if (!isSpecialKey(e) || e.keyCode === 32) {
 				playErrorSound();
 				state.errors++;
 				if (
@@ -247,7 +247,7 @@ export function startTypingInput(): void {
 		// if on the last word, check every letter so we don't need a space to end the game
 		if (
 			!state.timeLimitMode &&
-			state.score == state.scoreMax - 1 &&
+			state.score === state.scoreMax - 1 &&
 			checkAnswer() &&
 			state.gameOn
 		) {

@@ -37,7 +37,7 @@ function selectInputKey(k) {
 	clearSelectedInput();
 
 	k.classList.add("selectedInputKey");
-	if (k.children[0].innerHTML == "") {
+	if (k.children[0].innerHTML === "") {
 		k.children[0].innerHTML = "_";
 	}
 	k.children[0].classList.add("pulse");
@@ -80,7 +80,7 @@ document.addEventListener(
 			clearSelectedInput();
 
 			k.classList.add("selectedInputKey");
-			if (k.children[0].innerHTML == "") {
+			if (k.children[0].innerHTML === "") {
 				k.children[0].innerHTML = "_";
 			}
 			k.children[0].classList.add("pulse");
@@ -107,7 +107,7 @@ document.addEventListener(
 			const allCKeys = qsa(".cKey");
 			for (const n of allCKeys) {
 				if (
-					n.children[0].innerHTML != "" &&
+					n.children[0].innerHTML !== "" &&
 					levelDictionaries["custom"][currentSelectedLevel.innerHTML].includes(
 						n.children[0].innerHTML,
 					)
@@ -128,13 +128,13 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 	const k = qs(".selectedInputKey");
 
 	// if there was already a value for this key, remove it from all levels
-	if (k.children[0].innerHTML != "_") {
+	if (k.children[0].innerHTML !== "_") {
 		removeKeyFromLevels(k);
 	}
 
 	// if key entered is not shift, control, space, caps, enter, backspace, escape,
 	// or delete, left or right arrows, update dom element and key mapping value
-	if (!isSpecialKey(e) && e.keyCode != 46) {
+	if (!isSpecialKey(e) && e.keyCode !== 46) {
 		const currentUILev = qs(".currentCustomUILevel").innerHTML;
 		k.children[0].innerHTML = e.key;
 
@@ -167,7 +167,7 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 
 		// switch to next input key
 		switchSelectedInputKey("right");
-	} else if (e.keyCode == 8 || e.keyCode == 46) {
+	} else if (e.keyCode === 8 || e.keyCode === 46) {
 		// switchSelectedInputKey('left');
 		// if backspace, remove letter from the ui element and the keyboard map
 		k.children[0].innerHTML = "_";
@@ -180,15 +180,15 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 			layoutMaps.custom[k.id] = " ";
 			removeKeyFromLevels(k);
 		}
-	} else if (e.keyCode == 37) {
+	} else if (e.keyCode === 37) {
 		switchSelectedInputKey("left");
-	} else if (e.keyCode == 39) {
+	} else if (e.keyCode === 39) {
 		console.log("right");
 		switchSelectedInputKey("right");
-	} else if (e.keyCode == 38) {
+	} else if (e.keyCode === 38) {
 		console.log("up");
 		switchSelectedInputKey("up");
-	} else if (e.keyCode == 40) {
+	} else if (e.keyCode === 40) {
 		console.log("down");
 		switchSelectedInputKey("down");
 	}
@@ -228,7 +228,7 @@ function loadCustomLayout(newCustomLayout) {
 		// if the value of the new layout key is not undefined, set it to the corresponding dom element
 		if (state.keyboardMap[currentKeyName]) {
 			// if key is blank, remove active styling
-			if (state.keyboardMap[currentKeyName] == " ") {
+			if (state.keyboardMap[currentKeyName] === " ") {
 				cKey.classList.remove("active");
 			}
 			cKey.innerHTML =
@@ -251,15 +251,15 @@ function loadCustomLevels(newCustomLevels) {
 // Parameter is either left, right, up, or down
 function switchSelectedInputKey(direction) {
 	let k; // the key to jump to
-	if (direction == "right") {
+	if (direction === "right") {
 		k = qs(".selectedInputKey").nextElementSibling;
-	} else if (direction == "left") {
+	} else if (direction === "left") {
 		k = qs(".selectedInputKey").previousElementSibling;
-	} else if (direction == "up") {
+	} else if (direction === "up") {
 		let keyPosition;
 		const currentKey = qs(".selectedInputKey");
 		for (let i = 0; i < currentKey.parentElement.children.length; i++) {
-			if (currentKey.parentElement.children[i] == currentKey) {
+			if (currentKey.parentElement.children[i] === currentKey) {
 				console.log(`found! ${i}`);
 				keyPosition = i;
 				break;
@@ -269,11 +269,11 @@ function switchSelectedInputKey(direction) {
 			qs(".selectedInputKey").parentElement.previousElementSibling.children[
 				keyPosition
 			];
-	} else if (direction == "down") {
+	} else if (direction === "down") {
 		let keyPosition;
 		const currentKey = qs(".selectedInputKey");
 		for (let i = 0; i < currentKey.parentElement.children.length; i++) {
-			if (currentKey.parentElement.children[i] == currentKey) {
+			if (currentKey.parentElement.children[i] === currentKey) {
 				console.log(`found! ${i}`);
 				keyPosition = i;
 				break;
@@ -299,7 +299,7 @@ function switchSelectedInputKey(direction) {
 
 	clearSelectedInput();
 	k.classList.add("selectedInputKey");
-	if (k.children[0].innerHTML == "") {
+	if (k.children[0].innerHTML === "") {
 		k.children[0].innerHTML = "_";
 	}
 	k.children[0].classList.add("pulse");
@@ -312,7 +312,7 @@ export function clearSelectedInput() {
 		k.classList.remove("selectedInputKey");
 		k.children[0].classList.remove("pulse");
 		console.log(k.children[0].innerHTML);
-		if (k.children[0].innerHTML == "_") {
+		if (k.children[0].innerHTML === "_") {
 			k.children[0].innerHTML = "";
 		}
 	}
