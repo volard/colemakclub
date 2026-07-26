@@ -1,4 +1,5 @@
 import { init } from "../app.js";
+import { layoutNames } from "../data/layoutData.js";
 import { qs } from "../dom/dom.js";
 import {
 	buttons,
@@ -17,6 +18,25 @@ import {
 } from "../session/state.js";
 import { clearCurrentLevelStyle } from "../session/trainer.js";
 import { updateCheatsheetStyling, updateLayoutUI } from "./keyboardDisplay.js";
+
+function syncLayoutOptions(): void {
+	const currentOptions = new Set(
+		Array.from(layout.options).map((option) => option.value),
+	);
+
+	for (const [layoutId, layoutName] of Object.entries(layoutNames)) {
+		if (currentOptions.has(layoutId)) {
+			continue;
+		}
+
+		const option = document.createElement("option");
+		option.value = layoutId;
+		option.textContent = layoutName;
+		layout.append(option);
+	}
+}
+
+syncLayoutOptions();
 
 // listens for layout change
 layout.addEventListener("change", () => {

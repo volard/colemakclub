@@ -1,6 +1,7 @@
 import {
 	contributedAlphabets,
 	contributedLayoutMaps,
+	contributedLayoutNames,
 	contributedLevelDictionaries,
 } from "./generated/contributedData.js";
 
@@ -13,6 +14,21 @@ export interface LayoutMap {
 	shiftLayer: ShiftLayer;
 	[key: string]: string | ShiftLayer;
 }
+
+export var layoutNames: Record<string, string> = {
+	colemak: "Colemak",
+	colemakdh: "Colemak-DH",
+	tarmak: "Tarmak",
+	tarmakdh: "Tarmak-DH",
+	azerty: "AZERTY",
+	dvorak: "Dvorak",
+	lefthandeddvorak: "Left-handed Dvorak",
+	qwerty: "QWERTY",
+	workman: "Workman",
+	canary: "Canary",
+	custom: "Custom",
+	...contributedLayoutNames,
+};
 
 export function getKeyLetter(layoutMap: LayoutMap, keyCode: string): string {
 	const value = layoutMap[keyCode];
