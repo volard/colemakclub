@@ -12,6 +12,13 @@ import {
 	saveCustomLayoutToStorage,
 } from "../customLayout/customLayoutState.js";
 import {
+	applyCustomWordDefinition,
+	createCustomWordDefinition,
+	parseCustomWordDefinition,
+	refreshCustomWordAlphabet,
+	saveCustomWordsToStorage,
+} from "../customLayout/customWordState.js";
+import {
 	getKeyLetter,
 	type LayoutMap,
 	type LevelDictionary,
@@ -24,8 +31,11 @@ import {
 	customUIKeyInput,
 	discardButton,
 	exportLayoutButton,
+	exportWordsButton,
 	importLayoutButton,
 	importLayoutInput,
+	importWordsButton,
+	importWordsInput,
 	openUIButton,
 	saveButton,
 } from "../dom/elements.js";
@@ -80,6 +90,29 @@ function refreshCustomEditorFromState(): void {
 	updateCheatsheetStyling(state.currentLevel);
 }
 
+function readJsonFileInput(
+	input: HTMLInputElement,
+	onJson: (value: unknown) => void,
+): void {
+	const file = input.files?.[0];
+	if (!file) {
+		return;
+	}
+
+	const reader = new FileReader();
+	reader.addEventListener("load", () => {
+		try {
+			onJson(JSON.parse(String(reader.result)));
+		} catch (error) {
+			alert(error instanceof Error ? error.message : "Invalid JSON");
+		} finally {
+			input.value = "";
+			customUIKeyInput.focus();
+		}
+	});
+	reader.readAsText(file);
+}
+
 // listener for custom layout ui open button
 openUIButton.addEventListener("click", () => {
 	startCustomKeyboardEditing();
@@ -104,6 +137,7 @@ saveButton.addEventListener("click", () => {
 	// remove active class from current key
 	clearSelectedInput();
 	saveCustomLayoutToStorage();
+	saveCustomWordsToStorage();
 	init();
 });
 
@@ -125,40 +159,45 @@ exportLayoutButton.addEventListener("click", () => {
 	customUIKeyInput.focus();
 });
 
+exportWordsButton.addEventListener("click", () => {
+	downloadJson("custom-words.json", createCustomWordDefinition());
+	customUIKeyInput.focus();
+});
+
 importLayoutButton.addEventListener("click", () => {
 	importLayoutInput.click();
 });
 
+importWordsButton.addEventListener("click", () => {
+	importWordsInput.click();
+});
+
 importLayoutInput.addEventListener("change", () => {
-	const file = importLayoutInput.files?.[0];
-	if (!file) {
-		return;
-	}
-
-	const reader = new FileReader();
-	reader.addEventListener("load", () => {
-		try {
-			const definition = parseCustomLayoutDefinition(
-				JSON.parse(String(reader.result)),
-			);
-			if (!definition) {
-				throw new Error("Invalid custom layout JSON");
-			}
-
-			applyCustomLayoutDefinition(definition);
-			saveCustomLayoutToStorage();
-			refreshCustomEditorFromState();
-			init();
-		} catch (error) {
-			alert(
-				error instanceof Error ? error.message : "Invalid custom layout JSON",
-			);
-		} finally {
-			importLayoutInput.value = "";
-			customUIKeyInput.focus();
+	readJsonFileInput(importLayoutInput, (json) => {
+		const definition = parseCustomLayoutDefinition(json);
+		if (!definition) {
+			throw new Error("Invalid custom layout JSON");
 		}
+
+		applyCustomLayoutDefinition(definition);
+		refreshCustomWordAlphabet();
+		saveCustomLayoutToStorage();
+		refreshCustomEditorFromState();
+		init();
 	});
-	reader.readAsText(file);
+});
+
+importWordsInput.addEventListener("change", () => {
+	readJsonFileInput(importWordsInput, (json) => {
+		const definition = parseCustomWordDefinition(json);
+		if (!definition) {
+			throw new Error("Invalid custom words JSON");
+		}
+
+		applyCustomWordDefinition(definition);
+		saveCustomWordsToStorage();
+		init();
+	});
 });
 
 document.addEventListener(
@@ -198,16 +237,16 @@ document.addEventListener(
 // input key, and setting the new value
 customUIKeyInput.addEventListener("keydown", (e) => {
 	const k = requireSelectedInputKey();
-
-	// if there was already a value for this key, remove it from all levels
-	if (keyLetter(k) !== "_") {
-		deleteCustomKey(null, keyLetter(k));
-	}
+	const previousLetter = keyLetter(k);
 
 	// if key entered is not shift, control, space, caps, enter, backspace, escape,
 	// or delete, left or right arrows, update dom element and key mapping value
 	if (!isSpecialKey(e) && e.key !== "Delete") {
 		const currentUILev = currentCustomLevelName();
+		if (previousLetter !== "_") {
+			deleteCustomKey(null, previousLetter);
+		}
+
 		keyLabel(k).innerHTML = e.key;
 
 		// // if we are not already on shift layer, add to dom element shift layer
@@ -217,6 +256,7 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 		k.classList.add("active");
 
 		assignCustomKey(k.id ? keyMapCode(k) : null, e.key, currentUILev);
+		refreshCustomWordAlphabet();
 
 		// this updates the main keyboard in real time. Could be ommited if performance needs a boost
 		updateCheatsheetStyling(state.currentLevel);
@@ -229,10 +269,8 @@ customUIKeyInput.addEventListener("keydown", (e) => {
 		keyLabel(k).innerHTML = "_";
 		k.classList.remove("active");
 
-		// remove deleted letter from keymapping and levels
-		if (k.id) {
-			deleteCustomKey(keyMapCode(k), keyLetter(k));
-		}
+		deleteCustomKey(k.id ? keyMapCode(k) : null, previousLetter);
+		refreshCustomWordAlphabet();
 	} else if (keyDirections[e.key]) {
 		switchSelectedInputKey(keyDirections[e.key]);
 	}

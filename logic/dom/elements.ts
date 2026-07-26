@@ -28,6 +28,9 @@ export var customInput = qs<HTMLElement>(".customInput"),
 	importLayoutButton = qs<HTMLElement>(".importLayoutButton"),
 	exportLayoutButton = qs<HTMLElement>(".exportLayoutButton"),
 	importLayoutInput = qs<HTMLInputElement>(".importLayoutInput"),
+	importWordsButton = qs<HTMLElement>(".importWordsButton"),
+	exportWordsButton = qs<HTMLElement>(".exportWordsButton"),
+	importWordsInput = qs<HTMLInputElement>(".importWordsInput"),
 	openUIButton = qs<HTMLElement>(".openUIButton"),
 	customUIKeyInput = qs<HTMLInputElement>("#customUIKeyInput");
 

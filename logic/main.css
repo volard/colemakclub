@@ -616,7 +616,9 @@ input:checked + .slider:before {
 .saveButton,
 .discardButton,
 .importLayoutButton,
-.exportLayoutButton {
+.exportLayoutButton,
+.importWordsButton,
+.exportWordsButton {
 	font-size: 1.2vmax;
 
 	min-height: 2.8vmax;
@@ -627,11 +629,14 @@ input:checked + .slider:before {
 .saveButton:hover,
 .discardButton:hover,
 .importLayoutButton:hover,
-.exportLayoutButton:hover {
+.exportLayoutButton:hover,
+.importWordsButton:hover,
+.exportWordsButton:hover {
 	transform: scale(1.05);
 }
 
-.importLayoutInput {
+.importLayoutInput,
+.importWordsInput {
 	display: none;
 }
 
