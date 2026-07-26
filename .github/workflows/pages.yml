@@ -40,11 +40,17 @@ jobs:
       - name: Validate Pages artifact
         run: |
           test -f dist/index.html
-          test -f dist/logic/layoutData.js
-          test -f dist/logic/wordData.js
-          test -f dist/logic/wordList.js
-          test -f dist/logic/keyboardDivs.js
-          test -f dist/logic/trainer.js
+          test -f dist/logic/data/layoutData.js
+          test -f dist/logic/data/wordData.js
+          test -f dist/logic/dom/dom.js
+          test -f dist/logic/dom/elements.js
+          test -f dist/logic/dom/keyboardDivs.js
+          test -f dist/logic/session/state.js
+          test -f dist/logic/session/wordList.js
+          test -f dist/logic/session/trainer.js
+          test -f dist/logic/session/typingInput.js
+          test -f dist/logic/ui/preferences.js
+          test -f dist/logic/ui/keyboardDisplay.js
           test -f dist/logic/app.js
 
       - name: Setup Pages
