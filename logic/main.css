@@ -134,6 +134,18 @@ select {
 	list-style: none;
 }
 
+.preferenceFooterLink {
+	position: absolute;
+	right: 1.5vh;
+	bottom: 2vh;
+	color: var(--accent-color);
+	font-size: 1.5vh;
+}
+
+.preferenceFooterLink:hover {
+	color: var(--secondary-accent-color);
+}
+
 input[type="checkbox"] {
 	width: 2vh;
 	height: 2vh;
