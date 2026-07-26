@@ -595,10 +595,10 @@ input:checked + .slider::before {
 }
 
 .inactive {
-	border-color: color-mix(in oklch, var(--color-rule) 42%, var(--color-paper));
-	background: color-mix(in oklch, var(--color-paper) 76%, black);
+	border-color: color-mix(in oklch, var(--color-rule) 28%, var(--color-paper));
+	background: color-mix(in oklch, var(--color-paper) 82%, black);
 	color: transparent;
-	opacity: 0.38;
+	opacity: 0.32;
 	filter: none;
 }
 

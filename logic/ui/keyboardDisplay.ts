@@ -177,10 +177,11 @@ export function updateCheatsheetStyling(level: number): void {
 				lettersToCheck,
 			);
 
-			if (
-				lettersToCheck.includes(letter) ||
-				lettersToCheck.includes(shiftLetter)
-			) {
+			const matchesLetter = letter !== "" && lettersToCheck.includes(letter);
+			const matchesShiftLetter =
+				shiftLetter !== "" && lettersToCheck.includes(shiftLetter);
+
+			if (matchesLetter || matchesShiftLetter) {
 				if (showOnlyCurrentLevelKeys && i < level - 1) {
 					continue;
 				}
