@@ -17,6 +17,18 @@ function getPromptElement(): HTMLElement {
 	return promptElement as unknown as HTMLElement;
 }
 
+function currentLevelKey(): string {
+	return `lvl${state.currentLevel}`;
+}
+
+function currentLevelLetters(): string {
+	return levelDictionaries[state.currentLayout][currentLevelKey()];
+}
+
+function currentWordList(): string[] {
+	return wordLists[currentLevelKey()];
+}
+
 export function generateLine(maxWords: number): string {
 	let str = "";
 
@@ -56,10 +68,8 @@ export function generateLine(maxWords: number): string {
 		return str;
 	}
 
-	if (wordLists[`lvl${state.currentLevel}`].length > 0) {
-		const startingLetters =
-			levelDictionaries[state.currentLayout][`lvl${state.currentLevel}`] +
-			state.punctuation;
+	if (currentWordList().length > 0) {
+		const startingLetters = currentLevelLetters() + state.punctuation;
 
 		//requiredLetters = startingLetters.split('');
 
@@ -74,17 +84,13 @@ export function generateLine(maxWords: number): string {
 				break;
 			}
 
-			const rand = Math.floor(
-				Math.random() * wordLists[`lvl${state.currentLevel}`].length,
-			);
-			let wordToAdd = wordLists[`lvl${state.currentLevel}`][rand];
+			const rand = Math.floor(Math.random() * currentWordList().length);
+			let wordToAdd = currentWordList()[rand];
 
 			//console.log('in circuit ' + circuitBreaker);
 			if (circuitBreaker > 12000) {
 				if (circuitBreaker > 30000) {
-					str +=
-						levelDictionaries[state.currentLayout][`lvl${state.currentLevel}`] +
-						" ";
+					str += `${currentLevelLetters()} `;
 					i += wordToAdd.length;
 					wordsCreated++;
 					circuitBreaker = 0;
@@ -130,10 +136,7 @@ export function generateLine(maxWords: number): string {
 		// if there are no words with the required letters, all words should be set to the
 		// current list of required letters
 		let wordsCreated = 0;
-		if (
-			levelDictionaries[state.currentLayout][`lvl${state.currentLevel}`]
-				.length === 0
-		) {
+		if (currentLevelLetters().length === 0) {
 			str = "";
 		} else {
 			for (let i = 0; i < state.lineLength; ) {
@@ -160,12 +163,9 @@ function randomLetterJumble(): string {
 	let jumble = "";
 	for (let i = 0; i < randWordLength; i++) {
 		const rand = Math.floor(
-			Math.random() *
-				levelDictionaries[state.currentLayout][`lvl${state.currentLevel}`]
-					.length,
+			Math.random() * currentLevelLetters().length,
 		);
-		jumble +=
-			levelDictionaries[state.currentLayout][`lvl${state.currentLevel}`][rand];
+		jumble += currentLevelLetters()[rand];
 	}
 
 	return jumble;
