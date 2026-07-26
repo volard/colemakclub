@@ -258,12 +258,25 @@ nav button {
 	line-height: 1.15;
 	font-size: var(--text-sm);
 	text-align: center;
+	transition:
+		border-color var(--dur-medium) var(--ease-out),
+		background var(--dur-medium) var(--ease-out),
+		color var(--dur-medium) var(--ease-out),
+		transform var(--dur-medium) var(--ease-out),
+		box-shadow var(--dur-medium) var(--ease-out);
+}
+
+nav button:hover {
+	color: var(--color-ink);
+	background: color-mix(in oklch, var(--color-accent) 7%, var(--color-paper-2));
+	transform: translateX(0.15rem);
 }
 
 .currentLevel {
 	border-color: var(--color-accent);
-	background: color-mix(in oklch, var(--color-accent) 12%, transparent);
-	color: var(--color-accent);
+	background: var(--color-paper-2);
+	color: var(--color-ink);
+	box-shadow: inset 0 0 0 1px var(--color-accent);
 }
 
 .lvl8 {
@@ -506,6 +519,12 @@ input:checked + .slider::before {
 	background: var(--color-paper);
 	color: var(--color-ink-2);
 	vertical-align: top;
+	transition:
+		border-color var(--dur-medium) var(--ease-out),
+		background var(--dur-medium) var(--ease-out),
+		color var(--dur-medium) var(--ease-out),
+		opacity var(--dur-medium) var(--ease-out),
+		box-shadow var(--dur-medium) var(--ease-out);
 }
 
 .letter {
@@ -576,17 +595,20 @@ input:checked + .slider::before {
 }
 
 .inactive {
-	border-color: var(--color-rule);
+	border-color: color-mix(in oklch, var(--color-rule) 42%, var(--color-paper));
+	background: color-mix(in oklch, var(--color-paper) 76%, black);
 	color: transparent;
-	opacity: 0.45;
+	opacity: 0.38;
 	filter: none;
 }
 
 .currentLevelKeys {
 	border-color: var(--color-success);
 	color: var(--color-success);
-	background: color-mix(in oklch, var(--color-success) 8%, var(--color-paper));
+	background: color-mix(in oklch, var(--color-success) 13%, var(--color-paper));
 	filter: none;
+	box-shadow: 0 0 0.65rem
+		color-mix(in oklch, var(--color-success) 18%, transparent);
 }
 
 .homeRow {
@@ -602,7 +624,11 @@ input:checked + .slider::before {
 .active {
 	border-color: var(--color-accent-2);
 	color: var(--color-accent-2);
-	background: color-mix(in oklch, var(--color-accent-2) 8%, var(--color-paper));
+	background: color-mix(
+		in oklch,
+		var(--color-accent-2) 10%,
+		var(--color-paper)
+	);
 	filter: none;
 }
 
