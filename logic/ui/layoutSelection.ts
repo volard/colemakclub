@@ -19,19 +19,36 @@ import {
 import { clearCurrentLevelStyle } from "../session/trainer.js";
 import { updateCheatsheetStyling, updateLayoutUI } from "./keyboardDisplay.js";
 
-function syncLayoutOptions(): void {
-	const currentOptions = new Set(
-		Array.from(layout.options).map((option) => option.value),
+const preferredLayoutOrder = [
+	"colemak",
+	"colemakdh",
+	"tarmak",
+	"tarmakdh",
+	"azerty",
+	"dvorak",
+	"lefthandeddvorak",
+	"qwerty",
+	"workman",
+	"canary",
+	"armenian",
+	"custom",
+];
+
+function orderedLayoutIds(): string[] {
+	const knownIds = new Set(Object.keys(layoutNames));
+	const preferredIds = preferredLayoutOrder.filter((layoutId) =>
+		knownIds.delete(layoutId),
 	);
+	return preferredIds.concat(Array.from(knownIds).sort());
+}
 
-	for (const [layoutId, layoutName] of Object.entries(layoutNames)) {
-		if (currentOptions.has(layoutId)) {
-			continue;
-		}
+function syncLayoutOptions(): void {
+	layout.replaceChildren();
 
+	for (const layoutId of orderedLayoutIds()) {
 		const option = document.createElement("option");
 		option.value = layoutId;
-		option.textContent = layoutName;
+		option.textContent = layoutNames[layoutId];
 		layout.append(option);
 	}
 }

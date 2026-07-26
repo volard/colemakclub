@@ -19,9 +19,9 @@ const outputFile = path.join(
 
 async function readJsonFiles(directory) {
 	const filenames = await readdir(directory);
-	const jsonFilenames = filenames.filter((filename) =>
-		filename.endsWith(".json"),
-	);
+	const jsonFilenames = filenames
+		.filter((filename) => filename.endsWith(".json"))
+		.sort();
 	return Promise.all(
 		jsonFilenames.map(async (filename) => ({
 			filename,
