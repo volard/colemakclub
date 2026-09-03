@@ -30,6 +30,7 @@ const preferredLayoutOrder = [
 	"workman",
 	"canary",
 	"armenian",
+	"georgian",
 	"custom",
 ];
 

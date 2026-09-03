@@ -14,10 +14,14 @@
 	--color-focus: oklch(80% 0.2 205);
 
 	--font-display:
-		"Noto Sans Armenian", Inter, ui-sans-serif, system-ui, sans-serif;
+		"Noto Sans Georgian", "Noto Sans Armenian", Inter, ui-sans-serif, system-ui,
+		sans-serif;
 	--font-body:
-		"Noto Sans Armenian", Inter, ui-sans-serif, system-ui, sans-serif;
-	--font-mono: "Noto Sans Armenian", "SFMono-Regular", Consolas, monospace;
+		"Noto Sans Georgian", "Noto Sans Armenian", Inter, ui-sans-serif, system-ui,
+		sans-serif;
+	--font-mono:
+		"Noto Sans Georgian", "Noto Sans Armenian", "SFMono-Regular", Consolas,
+		monospace;
 
 	--space-2xs: 0.5rem;
 	--space-xs: 0.75rem;
